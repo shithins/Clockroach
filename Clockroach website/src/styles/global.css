@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ─── Base Styles ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: #07091a;
+  color: #f1f5f9;
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  scrollbar-width: none; /* Hide standard Firefox scrollbar */
+}
+
+::-webkit-scrollbar {
+  display: none; /* Hide Chrome/Safari scrollbar */
+}
+
+/* ─── Animations Keyframes ─── */
+@keyframes legL {
+  to { transform: rotate(20deg); }
+}
+
+@keyframes legR {
+  to { transform: rotate(-20deg); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .3; transform: scale(.6); }
+}
+
+@keyframes gring {
+  0%, 100% { opacity: .5; }
+  50% { opacity: 1; }
+}
+
+@keyframes twink {
+  0%, 100% { opacity: .1; transform: scale(1); }
+  50% { opacity: .7; transform: scale(1.6); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: .6; }
+  50% { opacity: 1; }
+}
+
+/* ─── Typography Utility ─── */
+.jk {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.mn {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ─── Glassmorphism & Shadow Utilities ─── */
+.glass {
+  background: rgba(9, 14, 28, 0.72);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  border-radius: 14px;
+}
+
+.glass2 {
+  background: rgba(9, 14, 28, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(99, 102, 241, 0.16);
+  border-radius: 12px;
+}
+
+/* Text glow effects */
+.gi {
+  text-shadow: 0 0 38px rgba(99, 102, 241, .9), 0 0 76px rgba(99, 102, 241, .4);
+}
+
+.ge {
+  text-shadow: 0 0 30px rgba(16, 185, 129, .9);
+}
+
+.ga {
+  text-shadow: 0 0 30px rgba(245, 158, 11, .9);
+}
+
+.gv {
+  text-shadow: 0 0 30px rgba(139, 92, 246, .9);
+}
+
+/* Box glow/shadow effects */
+.bgi {
+  box-shadow: 0 0 36px rgba(99, 102, 241, .4), 0 0 72px rgba(99, 102, 241, .15), inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+
+.bge {
+  box-shadow: 0 0 30px rgba(16, 185, 129, .38), 0 0 60px rgba(16, 185, 129, .14);
+}
+
+/* ─── Custom Cockroach Cursor ─── */
+.custom-cursor-active,
+.custom-cursor-active a,
+.custom-cursor-active button,
+.custom-cursor-active input,
+.custom-cursor-active select,
+.custom-cursor-active label,
+.custom-cursor-active [role="button"] {
+  cursor: none !important;
+}

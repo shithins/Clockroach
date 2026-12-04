@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ClockroachSite from '../components/ClockroachSite';
+---
+
+<Layout 
+  title="Free Time Tracker for Companies | Open-Source & Self-Hosted"
+  description="Clockroach is a free time tracker for companies — an open-source Chrome extension that connects to your own Supabase or Google Sheets. No third-party servers."
+  ogTitle="Clockroach – Free Time Tracker for Companies"
+  ogDescription="The free time tracker for companies that want to own their data. Open source, self-hosted, GDPR-ready. Connects directly to your Supabase or Google Sheets."
+>
+  <!-- React component runs purely on client-side for animated dashboard rendering -->
+  <ClockroachSite client:only="react" />
+
+  <!-- AEO / SEO Structured Data for AI engines and Google Search -->
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Clockroach",
+        "headline": "The Free Time Tracker for Companies That Own Their Data",
+        "description": "Clockroach is a free time tracker for companies — an open-source Chrome extension that connects to your own Supabase or Google Sheets. No third-party servers.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Chrome Browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is there a truly free time tracker for companies with no seat limits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — Clockroach is free and open source with no per-seat pricing, because there's no vendor infrastructure to fund."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does a self-hosted time tracker work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instead of storing time entries on a company's servers, Clockroach writes each entry directly to a Supabase database or Google Sheet that you own and control."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Clockroach GDPR-compliant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because time data is written directly to infrastructure you control, Clockroach avoids the third-party data-processing questions that come with most SaaS time trackers."
+            }
+          }
+        ]
+      }
+    ]
+  })} />
+</Layout>

@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="About Clockroach — Free Time Tracker for Companies (Self-Hosted)"
+  description="Learn why Clockroach was built: a free time tracker for companies that connects directly to your own Supabase or Google Sheets."
+>
+  <Header activePage="about" />
+  
+  <!-- Subtle Background elements similar to homepage -->
+  <div class="fixed inset-0 z-0 opacity-60 pointer-events-none" style="background-image: linear-gradient(rgba(99,102,241,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.04) 1px,transparent 1px); background-size: 52px 52px;"></div>
+  <div class="fixed top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-500/5 blur-[120px] pointer-events-none z-0"></div>
+  
+  <main class="relative z-10 flex-1 max-w-4xl mx-auto px-6 pt-28 pb-16">
+    <div class="mn inline-flex items-center gap-6 px-3 py-1 rounded-full mb-6 bg-indigo-500/10 border border-indigo-500/28">
+      <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+      <span class="text-indigo-300 text-[0.65rem] tracking-widest font-bold uppercase">Our Philosophy</span>
+    </div>
+    
+    <h1 class="text-4xl md:text-5xl font-black text-white leading-tight mb-8">
+      The Free Time Tracker <br/>
+      <span class="gi text-indigo-400">for Companies That Own Their Data</span>
+    </h1>
+
+    <div class="space-y-8 text-slate-400 font-light leading-relaxed text-[0.95rem]">
+      <section class="glass p-6 md:p-8 space-y-4">
+        <h2 class="text-xl font-bold text-white mb-2 mn text-indigo-300">Why Clockroach Exists</h2>
+        <p>
+          Traditional time tracking apps are built on central servers. They track your active window, monitor your screen, record your keystrokes, and store this sensitive data on third-party servers. Your work patterns and employee productivity metrics are stored database rows owned by someone else.
+        </p>
+        <p>
+          <strong>Clockroach changes this completely.</strong> We believe that tracking project work hours should not mean compromising employee privacy. Your time tracking logs are your own business.
+        </p>
+      </section>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass p-6 space-y-3">
+          <div class="text-2xl">🔒</div>
+          <h3 class="font-bold text-white text-[1.1rem]">Direct Connections</h3>
+          <p class="text-[0.85rem] text-slate-400">
+            Clockroach links directly from your Chrome extension to your own database. We are never in the middle. Your Supabase URL and Google Sheets keys never touch any server but your own.
+          </p>
+        </div>
+        
+        <div class="glass p-6 space-y-3">
+          <div class="text-2xl">⚡</div>
+          <h3 class="font-bold text-white text-[1.1rem]">High Performance</h3>
+          <p class="text-[0.85rem] text-slate-400">
+            Built with pure, lightweight vanilla JS in the extension and optimized static builds for pages. It uses less than 2MB of memory and syncs logs in under 100ms.
+          </p>
+        </div>
+      </div>
+
+      <section class="glass p-6 md:p-8 space-y-4">
+        <h2 class="text-xl font-bold text-white mb-2 mn text-indigo-300">Open Source & Free Forever</h2>
+        <p>
+          Clockroach is open-source. Anyone can audit the Chrome Extension files, examine the Google Apps Script connector, or look at the Supabase schema setup.
+        </p>
+        <p>
+          Because there are no middlemen servers to maintain, there is no subscription fee, no user limits, and no payload restrictions.
+        </p>
+      </section>
+
+      <section class="p-6 text-center space-y-4">
+        <h2 class="text-lg font-bold text-white mn">Created by theblackit.com</h2>
+        <p class="text-[0.85rem] max-w-lg mx-auto">
+          Clockroach is built and maintained by <a href="https://theblackit.com" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">theblackit.com</a>. We build developer tooling and privacy-focused business solutions.
+        </p>
+      </section>
+    </div>
+  </main>
+  
+  <Footer />
+</Layout>

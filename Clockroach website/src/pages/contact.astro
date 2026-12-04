@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Contact Support — Clockroach Free Time Tracker for Companies"
+  description="Get support, submit feature requests, or ask enterprise setup questions for Clockroach time tracker."
+>
+  <Header activePage="contact" />
+  
+  <div class="fixed inset-0 z-0 opacity-60 pointer-events-none" style="background-image: linear-gradient(rgba(99,102,241,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.04) 1px,transparent 1px); background-size: 52px 52px;"></div>
+  <div class="fixed top-[20%] right-[-10%] w-[45%] h-[45%] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none z-0"></div>
+  
+  <main class="relative z-10 flex-1 max-w-4xl mx-auto px-6 pt-28 pb-16 w-full">
+    <div class="mn inline-flex items-center gap-6 px-3 py-1 rounded-full mb-6 bg-emerald-500/10 border border-emerald-500/28">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+      <span class="text-emerald-300 text-[0.65rem] tracking-widest font-bold uppercase">Get In Touch</span>
+    </div>
+    
+    <h1 class="text-4xl md:text-5xl font-black text-white leading-tight mb-8">
+      Contact & <br/>
+      <span class="ge text-emerald-400">Support.</span>
+    </h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <!-- GitHub Support -->
+      <div class="glass p-6 space-y-4 flex flex-col justify-between">
+        <div>
+          <div class="text-2xl mb-2">📁</div>
+          <h3 class="font-bold text-white text-[1rem]">GitHub Issues</h3>
+          <p class="text-[0.8rem] text-slate-400 mt-1">
+            Found a bug or have a feature idea? Open an issue on our GitHub repository for tracking.
+          </p>
+        </div>
+        <a 
+          href="https://github.com" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="inline-block mt-4 text-[0.78rem] font-bold text-white text-center py-2 px-4 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/30 transition-colors"
+        >
+          Open GitHub Issue
+        </a>
+      </div>
+
+      <!-- Email Support -->
+      <div class="glass p-6 space-y-4 flex flex-col justify-between">
+        <div>
+          <div class="text-2xl mb-2">✉️</div>
+          <h3 class="font-bold text-white text-[1rem]">Direct Email</h3>
+          <p class="text-[0.8rem] text-slate-400 mt-1">
+            For business inquiries, customized schemas, or private setup support.
+          </p>
+        </div>
+        <a 
+          href="mailto:support@theblackit.com" 
+          class="inline-block mt-4 text-[0.78rem] font-bold text-white text-center py-2 px-4 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/30 transition-colors"
+        >
+          support@theblackit.com
+        </a>
+      </div>
+
+      <!-- Docs Redirect -->
+      <div class="glass p-6 space-y-4 flex flex-col justify-between">
+        <div>
+          <div class="text-2xl mb-2">📖</div>
+          <h3 class="font-bold text-white text-[1rem]">Setup Guides</h3>
+          <p class="text-[0.8rem] text-slate-400 mt-1">
+            Most setup issues are easily solved by reading our comprehensive Google Sheets and Supabase guides.
+          </p>
+        </div>
+        <a 
+          href="/setup" 
+          class="inline-block mt-4 text-[0.78rem] font-bold text-white text-center py-2 px-4 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/30 transition-colors"
+        >
+          Read the Docs
+        </a>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="glass p-6 md:p-8">
+      <h2 class="text-xl font-bold text-white mb-6 mn text-emerald-300">Send us a Message</h2>
+      
+      <form class="space-y-6" onsubmit="event.preventDefault(); alert('Message sent successfully! (Demo Mode)');">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col gap-2">
+            <label for="name" class="mn text-[0.68rem] text-slate-500 uppercase tracking-wider font-bold">Your Name</label>
+            <input 
+              type="text" 
+              id="name" 
+              required
+              class="w-full bg-[#0a0f21]/70 border border-indigo-500/20 rounded-lg py-2.5 px-4 text-white text-[0.9rem] focus:outline-none focus:border-indigo-400 transition-colors"
+              placeholder="Alex Chen"
+            />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="email" class="mn text-[0.68rem] text-slate-500 uppercase tracking-wider font-bold">Email Address</label>
+            <input 
+              type="email" 
+              id="email" 
+              required
+              class="w-full bg-[#0a0f21]/70 border border-indigo-500/20 rounded-lg py-2.5 px-4 text-white text-[0.9rem] focus:outline-none focus:border-indigo-400 transition-colors"
+              placeholder="alex@company.com"
+            />
+          </div>
+        </div>
+        
+        <div class="flex flex-col gap-2">
+          <label for="message" class="mn text-[0.68rem] text-slate-500 uppercase tracking-wider font-bold">Message</label>
+          <textarea 
+            id="message" 
+            rows="5"
+            required
+            class="w-full bg-[#0a0f21]/70 border border-indigo-500/20 rounded-lg py-2.5 px-4 text-white text-[0.9rem] focus:outline-none focus:border-indigo-400 transition-colors resize-none"
+            placeholder="How can we help you setup Clockroach..."
+          ></textarea>
+        </div>
+
+        <button 
+          type="submit" 
+          class="jk bge px-6 py-2.5 rounded-lg font-bold text-white text-[0.88rem] bg-gradient-to-r from-emerald-500 to-emerald-600 transition-all hover:shadow-emerald-500/20 cursor-pointer"
+        >
+          Send Message
+        </button>
+      </form>
+    </div>
+  </main>
+  
+  <Footer />
+</Layout>

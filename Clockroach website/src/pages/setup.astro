@@ -1,0 +1,156 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Content as SetupMd } from '../../../SETUP.md';
+---
+
+<Layout 
+  title="Setup Guide — Free Time Tracker for Companies | Clockroach"
+  description="Step-by-step company setup guide for Clockroach. Connect your team directly to your own Supabase or Google Sheets backend in under 10 minutes."
+>
+  <Header activePage="setup" />
+  
+  <div class="fixed inset-0 z-0 opacity-60 pointer-events-none" style="background-image: linear-gradient(rgba(99,102,241,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.04) 1px,transparent 1px); background-size: 52px 52px;"></div>
+  <div class="fixed top-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-violet-500/5 blur-[120px] pointer-events-none z-0"></div>
+  
+  <main class="relative z-10 flex-1 max-w-4xl mx-auto px-6 pt-28 pb-16 w-full">
+    <div class="mn inline-flex items-center gap-6 px-3 py-1 rounded-full mb-6 bg-violet-500/10 border border-violet-500/28">
+      <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
+      <span class="text-violet-300 text-[0.65rem] tracking-widest font-bold uppercase">Documentation</span>
+    </div>
+    
+    <!-- Render the imported Markdown inside a glass card with custom markdown styles -->
+    <article class="glass p-6 md:p-10 markdown-body">
+      <SetupMd />
+    </article>
+  </main>
+  
+  <Footer />
+</Layout>
+
+<style is:global>
+  /* ─── Scoped Markdown Rendering Styles ─── */
+  .markdown-body h1 {
+    font-size: clamp(2rem, 3.5vw, 2.5rem);
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  
+  .markdown-body h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+    padding-bottom: 0.5rem;
+  }
+  
+  .markdown-body h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #c7d2fe;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  
+  .markdown-body p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #94a3b8;
+    margin-bottom: 1.25rem;
+    font-weight: 300;
+  }
+  
+  .markdown-body code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    background: rgba(9, 14, 28, 0.7);
+    padding: 0.18rem 0.38rem;
+    border-radius: 6px;
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    color: #a5b4fc;
+  }
+  
+  .markdown-body pre {
+    background: #050913 !important;
+    border: 1px solid rgba(99, 102, 241, 0.22);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+  }
+  
+  .markdown-body pre code {
+    background: transparent;
+    padding: 0;
+    border: none;
+    color: #f1f5f9;
+    font-size: 0.8rem;
+  }
+  
+  .markdown-body ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
+    color: #94a3b8;
+  }
+  
+  .markdown-body ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
+    color: #94a3b8;
+  }
+  
+  .markdown-body li {
+    margin-bottom: 0.5rem;
+    font-size: 0.92rem;
+    font-weight: 300;
+  }
+  
+  .markdown-body strong {
+    font-weight: 600;
+    color: #ffffff;
+  }
+  
+  .markdown-body a {
+    color: #818cf8;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .markdown-body a:hover {
+    text-decoration: underline;
+  }
+
+  /* Table styling inside Markdown */
+  .markdown-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.88rem;
+    text-align: left;
+  }
+
+  .markdown-body th {
+    background: rgba(99, 102, 241, 0.08);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-bottom: 2px solid rgba(99, 102, 241, 0.2);
+  }
+
+  .markdown-body td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+    color: #94a3b8;
+  }
+</style>

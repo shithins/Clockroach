@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+	ogTitle?: string;
+	ogDescription?: string;
+}
+
+const { 
+	title = "Free Time Tracker for Companies | Open-Source & Self-Hosted", 
+	description = "Clockroach is a free time tracker for companies — an open-source Chrome extension that connects to your own Supabase or Google Sheets. No third-party servers.",
+	ogTitle = "Clockroach – Free Time Tracker for Companies",
+	ogDescription = "The free time tracker for companies that want to own their data. Open source, self-hosted, GDPR-ready. Connects directly to your Supabase or Google Sheets."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<!-- SEO Meta Tags -->
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:title" content={ogTitle} />
+		<meta property="og:description" content={ogDescription} />
+		<meta property="og:type" content="website" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={ogTitle} />
+		<meta name="twitter:description" content={ogDescription} />
+	</head>
+	<body class="bg-[#07091a] text-[#f1f5f9] min-h-screen flex flex-col">
+		<slot />
+	</body>
+</html>
