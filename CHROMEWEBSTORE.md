@@ -1,5 +1,7 @@
 # Chrome Web Store submission — Clockroach
 
+> Readable PDF: [docs/CHROMEWEBSTORE.pdf](docs/CHROMEWEBSTORE.pdf)
+
 **Package:** `clockroach-2.0.0.zip`  
 **Version:** 2.0.0 (current public listing: 1.4)  
 **Last updated:** 2026-12-07  
