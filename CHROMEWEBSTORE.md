@@ -120,6 +120,17 @@ $10 one-time Team licence unlocks unlimited workspaces, manager tools, worksheet
 reminders and approvals. No subscription and no per-seat fee. Checkout is outside
 the extension; the extension verifies the offline key locally.
 
+## Reviewer instructions
+
+1. Install the extension and click the toolbar icon.
+2. On the workspace setup screen choose **Explore with demo data**.
+3. Start a task, pause/resume, then use **Switch** and **Resume previous**.
+4. Open the side panel, the employee dashboard, and the admin demo to verify the
+   main surfaces. No Clockroach account, server, or network setup is required.
+
+`<all_urls>` is used only to call the database URL chosen by the workspace
+admin. The opt-in floating pill content script does not read page content.
+
 ## Distribution
 
 - Visibility: Public
