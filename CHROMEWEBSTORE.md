@@ -50,8 +50,8 @@ Pricing:
   personal dashboard and history, offline-safe entries, team setup and CSV of
   your own time.
 • Team: $10 one-time. Unlimited workspaces, manager reports, daily worksheet
-  and check-in, smart reminders, weekly approvals, advanced exports, employee
-  dashboard and the desktop app.
+  and check-in, smart reminders, weekly approvals, advanced exports and the
+  desktop app. The personal employee dashboard is included free.
 
 Requires Chrome 116+ (side panel and Document Picture-in-Picture).
 
