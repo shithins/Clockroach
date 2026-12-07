@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clockroach pricing</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="35" r="24" stroke="#F2F5F2" stroke-width="5"/><g stroke="#F2F5F2" stroke-width="4.5" stroke-linecap="round" fill="none"><path d="M24 15 C21 9 16 6 11 7"/><path d="M40 15 C43 9 48 6 53 7"/></g><circle cx="10" cy="6.5" r="2.6" fill="#F2F5F2"/><circle cx="54" cy="6.5" r="2.6" fill="#F2F5F2"/><path d="M21 36 L29 44 L45 23" stroke="#17B26A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Clockroach
+    </a>
+    <nav><a href="index.html">Home</a><a href="join.html">Join</a><a href="https://github.com/shithins/Clockroach#readme">Docs</a></nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <span class="pill">Simple pricing</span>
+      <h1>Pay once. Own the database.</h1>
+      <p class="lead">No subscriptions, no per-seat fees, no data on our servers.</p>
+    </div>
+
+    <div class="section grid">
+      <div class="card">
+        <h3>Free</h3>
+        <div class="price">$0<small> forever</small></div>
+        <ul class="list">
+          <li>Unlimited employees</li>
+          <li>1 workspace (one company database)</li>
+          <li>Timer, projects, pause/resume</li>
+          <li>Personal dashboard + history</li>
+          <li>Offline-safe entries</li>
+          <li>Team setup + invite links</li>
+          <li>CSV export of your own time</li>
+        </ul>
+        <p style="margin-top:16px;"><a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/clockroach/acnlacpclalmgflndfbgmnfdlgbgeeja" target="_blank" rel="noopener">Add to Chrome</a></p>
+      </div>
+
+      <div class="card" style="border-color:rgba(23,178,106,.5);">
+        <h3>Team licence</h3>
+        <div class="price">$10<small> once</small></div>
+        <p class="doc">One-time. Unlimited workspaces.</p>
+        <ul class="list">
+          <li>Unlimited employees</li>
+          <li>Daily worksheet + check-in</li>
+          <li>Smart reminders</li>
+          <li>Manager reports + analytics</li>
+          <li>Weekly timesheet approvals</li>
+          <li>Advanced exports</li>
+          <li>Desktop app + always-on-top widget</li>
+          <li>Priority email support</li>
+        </ul>
+        <p style="margin-top:16px;"><a class="btn btn-primary" id="buyBtn" target="_blank" rel="noopener">Get the Team licence — $10</a></p>
+        <p class="doc">One-time. Unlimited workspaces. No subscription, no per-seat fees.</p>
+        <p class="doc" id="buyNote">Checkout opens on a secure third-party page. You receive a license key by email; activation is offline.</p>
+      </div>
+    </div>
+
+    <div class="section card">
+      <h2>How activation works</h2>
+      <ol style="margin-left:18px; color:var(--muted); font-size:14px; line-height:1.8;">
+        <li>Buy the license; you get a key by email.</li>
+        <li>Open Clockroach → Admin Panel → Settings → License &amp; Billing.</li>
+        <li>Paste the key. It is verified on your device with a public key — no license server, no phone-home.</li>
+      </ol>
+    </div>
+
+    <div class="section grid">
+      <div class="card">
+        <h3>Why so cheap?</h3>
+        <p>You bring the database, so serving your workspace costs us nothing. We charge once for the software, not rent for your data.</p>
+      </div>
+      <div class="card">
+        <h3>Why $10?</h3>
+        <p>It covers payment fees and support without becoming a subscription. The extension stays free; you pay once for the manager view and the desktop app.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>Clockroach · Your data, your database.</footer>
+  <script>
+    // Replace with the real checkout URL once Lemon Squeezy / Paddle is set up.
+    const CHECKOUT_URL = '';
+    const btn = document.getElementById('buyBtn');
+    if (CHECKOUT_URL) {
+      btn.href = CHECKOUT_URL;
+    } else {
+      btn.href = '#';
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.getElementById('buyNote').textContent =
+          'Checkout is not live yet. Contact shithin@clockroach.work and we will send a payment link.';
+      });
+    }
+  </script>
+</body>
+</html>

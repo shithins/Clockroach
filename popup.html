@@ -9,26 +9,30 @@
     <!-- Header with Clockroach Brand & Theme Toggle -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
       <div style="display: flex; align-items: center; gap: 8px;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-emerald)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
-          <!-- Antennas -->
-          <path d="M7 6C6 3 9 2 12 5" stroke="var(--accent-indigo)" />
-          <path d="M17 6C18 3 15 2 12 5" stroke="var(--accent-indigo)" />
-          <!-- Beetle Clock Shell -->
-          <circle cx="12" cy="13" r="6" />
-          <polyline points="12 10 12 13 14 14" />
-          <!-- Beetle/Cockroach legs -->
-          <line x1="6" y1="11" x2="4" y2="10" />
-          <line x1="6" y1="13" x2="4" y2="13" />
-          <line x1="6" y1="15" x2="4" y2="16" />
-          <line x1="18" y1="11" x2="20" y2="10" />
-          <line x1="18" y1="13" x2="20" y2="13" />
-          <line x1="18" y1="15" x2="20" y2="16" />
-        </svg>
-        <h1 style="margin: 0; font-size: 18px; font-weight: 800; background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-indigo) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Clockroach</h1>
+        <svg width="24" height="24" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <g fill="none" stroke="var(--text-primary)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M100 13 C146 12 185 48 187 96 C189 145 152 185 103 187 C54 189 15 152 13 103 C11 54 50 14 100 13 Z"/>
+          <path d="M100 22 L100 32"/><path d="M178 100 L168 100"/><path d="M100 178 L100 168"/><path d="M22 100 L32 100"/>
+          <path d="M80 92 C66 86 54 88 40 98"/><path d="M78 132 C62 132 48 138 34 150"/>
+          <path d="M120 92 C134 86 146 88 160 98"/><path d="M122 132 C138 132 152 138 166 150"/>
+          <path d="M100 82 C91 82 87 90 86 100 C83 124 85 152 92 166 C95 173 98 176 100 176 C102 176 105 173 108 166 C115 152 117 124 114 100 C113 90 109 82 100 82 Z"/>
+          <path d="M89 70 Q100 61 111 70 L110 83 Q100 90 90 83 Z"/><ellipse cx="100" cy="60" rx="11" ry="7"/>
+        </g>
+        <g fill="none" stroke="var(--brand)" stroke-width="9" stroke-linecap="round">
+          <path d="M93 50 C82 32 70 20 58 15"/><path d="M107 50 C118 32 130 20 142 15"/>
+        </g>
+        <circle cx="100" cy="100" r="3" fill="var(--brand)"/>
+      </svg>
+        <h1 style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em;">Clockroach</h1>
       </div>
-      <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Light/Dark Theme">
-        <svg id="themeToggleIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-      </button>
+      <div style="display: flex; align-items: center; gap: 2px;">
+        <button id="openSidePanelBtn" class="theme-toggle-btn" title="Open tracker panel" aria-label="Open tracker panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="14" y1="4" x2="14" y2="20"></line></svg>
+        </button>
+        <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Light/Dark Theme">
+          <svg id="themeToggleIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
     </div>
 
     <div id="loadingState" class="status">Connecting to database...</div>
@@ -178,6 +182,49 @@
       </div>
     </div>
 
+    <!-- JOIN WORKSPACE VIEW (no workspace yet) -->
+    <div id="joinView" style="display:none;">
+      <h2 style="font-size:18px; color:var(--text-primary); margin-bottom:6px;">Join your team's workspace</h2>
+      <p class="status" style="text-align:left; margin:0 0 16px; line-height:1.5;">
+        Open the invitation link your admin sent you. Clockroach connects automatically — no code to paste.
+      </p>
+
+      <button id="joinHowBtn" class="btn-primary" type="button" style="width:100%;">Paste invitation link</button>
+      <div style="text-align:center; margin-top:10px;">
+        <a id="joinHelpLink" style="font-size:11px; color:var(--text-secondary); cursor:pointer; text-decoration:underline;">How do I join?</a>
+      </div>
+      <div id="joinHowBox" class="setup-guide-box" style="display:none;">
+        <div class="setup-guide-title">Three steps</div>
+        <div class="setup-step">
+          <span class="setup-step-num">1</span>
+          <div class="setup-step-desc">Install Clockroach and pin it to your toolbar.</div>
+        </div>
+        <div class="setup-step">
+          <span class="setup-step-num">2</span>
+          <div class="setup-step-desc">Open the invitation link in your welcome email or chat message.</div>
+        </div>
+        <div class="setup-step">
+          <span class="setup-step-num">3</span>
+          <div class="setup-step-desc">Confirm the workspace name, then sign in with your email and password.</div>
+        </div>
+      </div>
+
+      <button id="demoBtn" class="btn-secondary" type="button" style="width:100%; margin-top:10px;">Explore with demo data</button>
+      <p class="status" style="text-align:left; font-size:10px; margin:6px 0 0;">
+        Sample company. No setup, no real database, nothing saved to your company workspace.
+      </p>
+
+      <details class="join-details" id="joinDetails">
+        <summary>I have an invitation code</summary>
+        <textarea id="joinCodeInput" placeholder="Paste the invitation code or link…" style="width:100%; height:64px; font-family:var(--font-mono); font-size:10px; margin-top:8px; resize:none;"></textarea>
+        <button id="joinCodeBtn" class="btn-primary" type="button" style="width:100%; margin-top:8px;">Join workspace</button>
+      </details>
+
+      <div style="text-align:center; margin-top:18px; font-size:11px; color:var(--text-secondary); border-top:1px solid var(--border-color); padding-top:14px;">
+        Manager? <a id="joinSetupLink" style="color:var(--accent-indigo); cursor:pointer; text-decoration:underline;">Set up a new workspace</a>
+      </div>
+    </div>
+
     <!-- UNIFIED SIGN IN / AUTH VIEW -->
     <div id="unifiedAuthView" style="display:none; padding: 12px 0;">
       <!-- Google Sign In Button (Sheets) -->
@@ -239,6 +286,8 @@
         <a id="guideLink" class="header-link" style="display:none;" title="How to use Clockroach">Guide</a>
         <a id="sheetLink" class="header-link" target="_blank" style="display:none;" title="Open Google Sheet">Google Sheet</a>
         <a id="adminLink" class="header-link" style="display:none;">Admin Panel</a>
+        <a id="upgradeLink" class="header-link" style="display:none;" title="Unlock Team reports, approvals and desktop app">Team</a>
+        <a id="demoResetLink" class="header-link" style="display:none;" title="Reset the sample data">Reset demo</a>
         <button id="resetBackendBtn" class="header-link" title="Reset Backend selection" style="display:none;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <circle cx="12" cy="12" r="3"></circle>
@@ -263,10 +312,15 @@
             <div id="timerDisplay" class="timer-display">00:00:00</div>
           </div>
           <div id="runningTaskLabel" class="running-task-badge"></div>
+          <button id="resumePreviousRunning" class="previous-task-btn" type="button" style="display:none;"></button>
         </div>
 
         <!-- Start form -->
         <div id="startForm">
+          <button id="quickStartBtn" class="btn-secondary" type="button" style="width:100%; display:none; justify-content:flex-start; gap:8px; margin-bottom:12px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span id="quickStartLabel">Start last task</span>
+          </button>
           <label>Project</label>
           <select id="projectSelect"></select>
 
@@ -280,15 +334,23 @@
           </button>
         </div>
 
-        <!-- Stop button -->
-        <button class="btn-stop" id="stopBtn" style="display:none; margin-top: 14px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect></svg>
-          Stop Timer
-        </button>
+        <!-- Running controls -->
+        <div id="timerControls" class="timer-controls" style="display:none;">
+          <button class="btn-secondary" id="pauseBtn" type="button">
+            <svg id="pauseIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line></svg>
+            <span id="pauseLabel">Pause</span>
+          </button>
+          <button class="btn-secondary" id="switchBtn" type="button" title="Stop this entry and choose the next task">Switch</button>
+          <button class="btn-stop" id="stopBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect></svg>
+            Stop Timer
+          </button>
+        </div>
       </div>
 
       <!-- Dashboard Tab View -->
       <div id="dashboardView" style="display:none;">
+        <button id="openEmployeeDashboard" class="btn-secondary" type="button" style="width:100%; margin-bottom:12px;">Open full dashboard ↗</button>
         <!-- Stats Summary Card -->
         <div class="stats-summary-card">
           <div class="stat-box">
@@ -341,12 +403,36 @@
             <button id="cancelEditBtn" class="btn-secondary" style="flex: 1; padding: 8px 12px;">Cancel</button>
           </div>
         </div>
+        <label class="overlay-toggle" style="display:flex; align-items:center; gap:8px; margin-top:14px; font-size:11px; color:var(--text-secondary); text-transform:none; letter-spacing:0; font-weight:500;">
+          <input type="checkbox" id="overlayToggle" style="width:auto; margin:0;">
+          Floating timer on web pages
+        </label>
       </div>
 
     </div>
   </div>
 
+  <!-- Join-workspace confirmation -->
+  <div id="joinConfirmModal" class="edit-modal" style="display:none;">
+    <div class="edit-modal-content">
+      <h3>Join workspace</h3>
+      <p id="joinConfirmName" class="status" style="text-align:left; font-size:13px; color:var(--text-primary); margin:0 0 4px;"></p>
+      <p id="joinConfirmHost" class="status" style="text-align:left; font-size:10px; margin:0 0 14px;"></p>
+      <div style="display:flex; gap:8px;">
+        <button id="joinAcceptBtn" class="btn-primary" type="button" style="flex:1;">Join</button>
+        <button id="joinCancelBtn" class="btn-secondary" type="button" style="flex:1;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack"></div>
+
   <script src="config.js"></script>
+  <script src="demo-backend.js"></script>
+  <script src="timer-core.js"></script>
+  <script src="timer-actions.js"></script>
+  <script src="offline.js"></script>
+  <script src="license.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

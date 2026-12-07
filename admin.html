@@ -13,22 +13,21 @@
         <!-- Brand Header with Toggle -->
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-emerald)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
-              <!-- Antennas -->
-              <path d="M7 6C6 3 9 2 12 5" stroke="var(--accent-indigo)" />
-              <path d="M17 6C18 3 15 2 12 5" stroke="var(--accent-indigo)" />
-              <!-- Shell -->
-              <circle cx="12" cy="13" r="6" />
-              <polyline points="12 10 12 13 14 14" />
-              <!-- Legs -->
-              <line x1="6" y1="11" x2="4" y2="10" />
-              <line x1="6" y1="13" x2="4" y2="13" />
-              <line x1="6" y1="15" x2="4" y2="16" />
-              <line x1="18" y1="11" x2="20" y2="10" />
-              <line x1="18" y1="13" x2="20" y2="13" />
-              <line x1="18" y1="15" x2="20" y2="16" />
-            </svg>
-            <h1 style="font-size: 19px; font-weight: 800; background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-indigo) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0;">Clockroach</h1>
+            <svg width="24" height="24" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <g fill="none" stroke="var(--text-primary)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M100 13 C146 12 185 48 187 96 C189 145 152 185 103 187 C54 189 15 152 13 103 C11 54 50 14 100 13 Z"/>
+          <path d="M100 22 L100 32"/><path d="M178 100 L168 100"/><path d="M100 178 L100 168"/><path d="M22 100 L32 100"/>
+          <path d="M80 92 C66 86 54 88 40 98"/><path d="M78 132 C62 132 48 138 34 150"/>
+          <path d="M120 92 C134 86 146 88 160 98"/><path d="M122 132 C138 132 152 138 166 150"/>
+          <path d="M100 82 C91 82 87 90 86 100 C83 124 85 152 92 166 C95 173 98 176 100 176 C102 176 105 173 108 166 C115 152 117 124 114 100 C113 90 109 82 100 82 Z"/>
+          <path d="M89 70 Q100 61 111 70 L110 83 Q100 90 90 83 Z"/><ellipse cx="100" cy="60" rx="11" ry="7"/>
+        </g>
+        <g fill="none" stroke="var(--brand)" stroke-width="9" stroke-linecap="round">
+          <path d="M93 50 C82 32 70 20 58 15"/><path d="M107 50 C118 32 130 20 142 15"/>
+        </g>
+        <circle cx="100" cy="100" r="3" fill="var(--brand)"/>
+      </svg>
+        <h1 style="margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em;">Clockroach</h1>
           </div>
           <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Light/Dark Theme">
             <svg id="themeToggleIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
@@ -39,6 +38,10 @@
           <div class="tab active" data-tab="reports">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
             Reports & Analytics
+          </div>
+          <div class="tab" data-tab="timesheets">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="M9 16l2 2 4-4"></path></svg>
+            Timesheets
           </div>
           <div class="tab" data-tab="employees">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
@@ -58,22 +61,29 @@
           </div>
           <div class="tab" data-tab="nest">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-            Pest Control (Settings)
+            Settings
           </div>
         </div>
         
         <!-- Workspace Invite Code -->
         <div id="supaInviteContainer" style="display: none; margin-top: auto; padding-top: 24px; border-top: 1px solid var(--border-color);">
-          <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; display: block; margin-bottom: 6px;">Workspace Invite Code</label>
+          <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 6px;">Workspace Invite Code</label>
           <div style="background-color: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px;">
-            <div id="supaInviteCode" style="font-family: monospace; font-size: 9px; word-break: break-all; color: var(--text-primary); max-height: 80px; overflow-y: auto; user-select: all; line-height: 1.4;"></div>
-            <button class="btn-primary" id="copyInviteBtn" style="padding: 6px; font-size: 11px; font-weight: 600; width: 100%;">Copy Code</button>
+            <button class="btn-primary" id="copyInviteLinkBtn" style="padding: 6px; font-size: 11px; font-weight: 600; width: 100%;">Copy invite link</button>
+            <div id="supaInviteCode" style="font-family: monospace; font-size: 9px; word-break: break-all; color: var(--text-secondary); max-height: 80px; overflow-y: auto; user-select: all; line-height: 1.4;"></div>
+            <button class="btn-secondary" id="copyInviteBtn" style="padding: 6px; font-size: 11px; font-weight: 600; width: 100%;">Copy code only</button>
           </div>
         </div>
       </div>
 
       <!-- MAIN CONTENT PANEL -->
       <div class="main-content">
+
+        <div id="planBanner" style="display:none; margin-bottom:18px; padding:14px 16px; border-radius:12px; background:rgba(23,178,106,.08); border:1px solid rgba(23,178,106,.28); color:var(--text-secondary); font-size:12px; line-height:1.55;">
+          <strong style="color:var(--text-primary);">Free plan:</strong> time tracking and team setup are included, with unlimited employees.
+          <strong style="color:var(--text-primary);">Reports, timesheet approvals, advanced exports, the daily worksheet, smart reminders and the desktop app</strong> are part of the $10 one-time Team licence.
+          <a id="planBannerLink" href="https://clockroach.work/pricing" target="_blank" rel="noopener" style="color:var(--accent-emerald); font-weight:700; text-decoration:none; white-space:nowrap;">See Team licence →</a>
+        </div>
         
         <!-- REPORTS & ANALYTICS -->
         <div class="tab-content active" id="tab-reports">
@@ -176,6 +186,13 @@
             </div>
           </div>
 
+          <!-- HOURS BY DAY CHART -->
+          <div class="card" id="chartCard" style="display: none;">
+            <h2>Hours by day</h2>
+            <div class="chart" id="hoursChart"></div>
+            <div class="chart-legend" id="hoursLegend"></div>
+          </div>
+
           <!-- DETAILED TIME LOGS -->
           <div class="card" id="detailCard" style="display: none;">
             <h2 style="font-size: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 12px;">Detailed Time Log Entries</h2>
@@ -190,6 +207,33 @@
                   <th class="sortable" data-sort="duration">Duration</th>
                 </tr>
               </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TIMESHEETS -->
+        <div class="tab-content" id="tab-timesheets">
+          <div class="card">
+            <h2>Weekly timesheet approval</h2>
+            <p class="status" style="text-align:left; margin-bottom:12px;">Pick a person and week, review the entries, then approve the week.</p>
+            <div class="row">
+              <div>
+                <label>Employee</label>
+                <select id="tsEmployee"><option value="">Select an employee</option></select>
+              </div>
+              <div>
+                <label>Week starting (Monday)</label>
+                <input type="date" id="tsWeekStart">
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button class="btn-primary" id="tsLoadBtn" type="button">Load week</button>
+              <button class="btn-primary" id="tsApproveBtn" type="button" style="display:none;">Approve week</button>
+            </div>
+            <div id="tsSummary" class="status" style="text-align:left; margin-top:12px;"></div>
+            <table id="tsTable" style="display:none;">
+              <thead><tr><th>Date</th><th>Project</th><th>Task</th><th>Duration</th><th>Approved</th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
@@ -405,7 +449,7 @@
               </div>
 
               <!-- Item 2: Notifications Schedule -->
-              <div class="accordion-item">
+              <div class="accordion-item" id="notificationSettingsItem">
                 <div class="accordion-header">
                   <span>Global Notification Schedule</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -465,7 +509,63 @@
                 </div>
               </div>
 
-              <!-- Item 3: System Security & Danger Zone -->
+              <!-- Item 3: Smart reminders -->
+              <div class="accordion-item" id="reminderSettingsItem">
+                <div class="accordion-header">
+                  <span>Smart reminders (forgot start / stop / switch)</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="accordion-body">
+                  <p class="status" style="text-align:left; margin-bottom:14px; font-size:12px;">
+                    These fire as desktop notifications, even when the popup is closed. Employees can snooze each one.
+                  </p>
+                  <div class="row">
+                    <div><label>Work day starts</label><input type="time" id="reminderWorkStart" value="09:00"></div>
+                    <div><label>Work day ends</label><input type="time" id="reminderWorkEnd" value="18:00"></div>
+                  </div>
+                  <div class="row">
+                    <div><label>Forgot to start — after (min)</label><input type="number" id="reminderStartAfter" min="5" max="240" value="30"></div>
+                    <div><label>Forgot to start</label><label style="display:flex;align-items:center;gap:8px;margin:6px 0;text-transform:none;font-weight:500;"><input type="checkbox" id="reminderStartEnabled" style="width:auto;"> Enabled</label></div>
+                  </div>
+                  <div class="row">
+                    <div><label>Forgot to stop — after (min)</label><input type="number" id="reminderStopAfter" min="15" max="480" value="120"></div>
+                    <div><label>Forgot to stop</label><label style="display:flex;align-items:center;gap:8px;margin:6px 0;text-transform:none;font-weight:500;"><input type="checkbox" id="reminderStopEnabled" style="width:auto;"> Enabled</label></div>
+                  </div>
+                  <div class="row">
+                    <div><label>Forgot to switch — every (min)</label><input type="number" id="reminderSwitchEvery" min="30" max="480" value="120"></div>
+                    <div><label>Forgot to switch</label><label style="display:flex;align-items:center;gap:8px;margin:6px 0;text-transform:none;font-weight:500;"><input type="checkbox" id="reminderSwitchEnabled" style="width:auto;"> Enabled</label></div>
+                  </div>
+                  <div class="row">
+                    <div><label>Daily summary time</label><input type="time" id="reminderSummaryTime" value="18:00"></div>
+                    <div><label>Daily summary</label><label style="display:flex;align-items:center;gap:8px;margin:6px 0;text-transform:none;font-weight:500;"><input type="checkbox" id="reminderSummaryEnabled" style="width:auto;" checked> Enabled</label></div>
+                  </div>
+                  <button class="btn-primary" id="saveRemindersBtn" type="button" style="margin-top:12px;">Save reminder settings</button>
+                </div>
+              </div>
+
+              <!-- Item 4: License & Billing -->
+              <div class="accordion-item">
+                <div class="accordion-header">
+                  <span>License &amp; Billing</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="accordion-body">
+                  <p class="status" style="text-align:left; margin-bottom:12px; font-size:12px;">
+                    Free plan: core time tracking and team setup, with unlimited employees. The $10 one-time Team licence adds unlimited workspaces, manager reports, daily worksheet, smart reminders, timesheet approvals, advanced exports and the desktop app.
+                  </p>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <input id="licenseKeyInput" type="text" placeholder="Paste your license key" style="flex:1; min-width:200px;">
+                    <button class="btn-primary" id="activateLicenseBtn" type="button">Activate</button>
+                  </div>
+                  <div id="licenseStatus" class="status" style="text-align:left; margin-top:10px;"></div>
+                  <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+                    <a id="pricingLink" class="btn-secondary" target="_blank" rel="noopener" style="text-decoration:none; display:inline-flex; align-items:center; padding:9px 14px; border-radius:8px;">Get Team licence — $10</a>
+                    <button class="btn-secondary" id="deactivateLicenseBtn" type="button" style="display:none;">Remove license</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 5: System Security & Danger Zone -->
               <div class="accordion-item">
                 <div class="accordion-header" style="color: var(--accent-rose);">
                   <span>Danger Zone (Delete Workspace)</span>
@@ -599,6 +699,9 @@
   </div>
 
   <script src="config.js"></script>
+  <script src="demo-backend.js"></script>
+  <script src="timer-core.js"></script>
+  <script src="license.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

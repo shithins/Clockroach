@@ -1,1 +1,17 @@
+
 .DS_Store
+.chrome-tmp*/
+tools/license/private-key.pem
+dist/
+clockroach-*.zip
+tests/e2e/artifacts/
+
+backups/
+
+desktop/node_modules/
+desktop/dist/
+
+# Paid desktop app source lives in a private repo; do not publish it with the extension.
+desktop/
+
+clockroach-site-*.zip

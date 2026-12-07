@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My dashboard — Clockroach</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="employee-body">
+  <div class="employee-shell">
+    <header class="employee-head">
+      <div class="employee-brand">
+        <img src="icons/icon-128.png" width="34" height="34" alt="">
+        <div>
+          <div class="employee-name">Clockroach</div>
+          <div class="employee-sub" id="empWorkspace">My dashboard</div>
+        </div>
+      </div>
+      <div class="employee-head-actions">
+        <span class="employee-who" id="empWho"></span>
+        <button class="btn-secondary" id="empOpenTracker" type="button">Open tracker</button>
+      </div>
+    </header>
+
+    <main class="employee-main">
+      <section class="employee-timer-card" id="empTimerCard">
+        <div class="employee-label" id="empStatus">No timer running</div>
+        <div class="employee-timer" id="empTimer">00:00:00</div>
+        <div class="employee-task" id="empTask">Start a task below, or resume your last one.</div>
+        <div class="employee-timer-actions" id="empRunningActions" style="display:none;">
+          <button class="btn-secondary" id="empPause" type="button">Pause</button>
+          <button class="btn-stop" id="empStop" type="button">Stop Timer</button>
+        </div>
+        <div class="employee-timer-actions" id="empIdleActions">
+          <button class="btn-start" id="empResumeLast" type="button">Resume last task</button>
+          <button class="btn-secondary" id="empNewTaskBtn" type="button">+ Start new task</button>
+        </div>
+        <p class="employee-hint" id="empError" style="display:none;"></p>
+      </section>
+
+      <section class="employee-card" id="empNewTaskCard" style="display:none;">
+        <div class="employee-card-head">
+          <h2>Start a new task</h2>
+          <button class="employee-textbtn" id="empCancelTask" type="button">Cancel</button>
+        </div>
+        <label for="empProject">Project</label>
+        <select id="empProject"></select>
+        <label for="empTaskInput">Task description</label>
+        <input id="empTaskInput" type="text" placeholder="What are you working on?">
+        <button class="btn-start" id="empStartTask" type="button">Start Timer</button>
+      </section>
+
+      <section class="employee-stats">
+        <div class="employee-stat">
+          <span class="employee-stat-label">Today</span>
+          <strong id="empTodayHours">0.00h</strong>
+          <span class="employee-stat-sub" id="empTodayCount">0 entries</span>
+        </div>
+        <div class="employee-stat">
+          <span class="employee-stat-label">This week</span>
+          <strong id="empWeekHours">0.00h</strong>
+          <span class="employee-stat-sub">Monday to today</span>
+        </div>
+        <div class="employee-stat">
+          <span class="employee-stat-label">This month</span>
+          <strong id="empMonthHours">0.00h</strong>
+          <span class="employee-stat-sub">Completed entries</span>
+        </div>
+      </section>
+
+      <section class="employee-card">
+        <div class="employee-card-head">
+          <h2>My recent entries</h2>
+          <span class="employee-muted">Only your time records</span>
+        </div>
+        <div id="empEntries" class="employee-entries">
+          <div class="employee-empty">Loading your entries…</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="demo-backend.js"></script>
+  <script src="timer-core.js"></script>
+  <script src="timer-actions.js"></script>
+  <script src="offline.js"></script>
+  <script src="license.js"></script>
+  <script src="employee.js"></script>
+</body>
+</html>

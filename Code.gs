@@ -1,4 +1,9 @@
 /**
+ * LEGACY BACKEND — NOT USED BY CLOCKROACH 2.0
+ * Deploy gas_backend.js instead (Extensions > Apps Script).
+ * This file is kept only as a reference for the old domain-specific API.
+ */
+/**
  * COMPANY TIME TRACKER — Backend API
  * ------------------------------------------------
  * Paste this into the Apps Script editor of a bound Google Sheet

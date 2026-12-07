@@ -1,6 +1,91 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
+/* ─── Clockroach logo palette ──────────────────────────────────────────────
+   Deep ink, paper, roach brown, copper, amber, signal green.
+   The :root overrides remap the old indigo/violet/cyan Tailwind utility
+   colours so existing components inherit the logo theme. */
+:root {
+  --ink: #0B1512;
+  --surface: #131C17;
+  --raised: #1A2620;
+  --paper: #F4F0E8;
+  --cream: #EFE3D0;
+  --brown: #6E3A24;
+  --copper: #B4532A;
+  --amber: #D9A066;
+  --green: #17B26A;
+  --green-soft: #4FD08A;
+  --muted: #9AA8A0;
+  --muted-2: #7E8C83;
+
+  --color-indigo-200: #EFE3D0;
+  --color-indigo-300: #D9A066;
+  --color-indigo-400: #C08552;
+  --color-indigo-500: #17B26A;
+  --color-indigo-600: #0E8C52;
+  --color-indigo-700: #0B6B40;
+
+  --color-slate-100: #F4F0E8;
+  --color-slate-200: #EFE3D0;
+  --color-slate-300: #D6D0C4;
+  --color-slate-400: #9AA8A0;
+  --color-slate-500: #7E8C83;
+  --color-slate-600: #7E8C83;
+  --color-slate-700: #5F6B63;
+  --color-slate-800: #2A352E;
+
+  --color-emerald-300: #4FD08A;
+  --color-emerald-400: #17B26A;
+  --color-emerald-500: #0E8C52;
+  --color-emerald-600: #0B6B40;
+
+  --color-cyan-300: #5FD39A;
+  --color-cyan-400: #17B26A;
+  --color-cyan-500: #0E8C52;
+
+  --color-violet-300: #E7C08A;
+  --color-violet-400: #D9A066;
+  --color-violet-500: #C08552;
+
+  --color-blue-300: #D9A066;
+  --color-blue-400: #C08552;
+  --color-blue-500: #B4532A;
+  --color-blue-600: #8E3B16;
+
+  --color-rose-300: #D9A066;
+  --color-rose-400: #C08552;
+  --color-rose-500: #B4532A;
+
+  --color-amber-300: #E7C08A;
+  --color-amber-400: #D9A066;
+  --color-amber-500: #C08552;
+
+  --color-red-400: #C0563A;
+  --color-red-500: #B4532A;
+  --color-red-600: #8E3B16;
+
+  --color-green-300: #4FD08A;
+  --color-green-400: #17B26A;
+  --color-green-500: #0E8C52;
+  --color-green-600: #0B6B40;
+
+  --color-teal-300: #5FD39A;
+  --color-teal-400: #17B26A;
+  --color-teal-500: #0E8C52;
+
+  --color-purple-300: #E7C08A;
+  --color-purple-400: #D9A066;
+  --color-purple-500: #C08552;
+
+  --color-pink-300: #E7C08A;
+  --color-pink-400: #D9A066;
+  --color-pink-500: #C08552;
+
+  --color-white: #F4F0E8;
+}
+
+
 /* ─── Base Styles ─── */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -10,8 +95,8 @@ html, body {
   margin: 0;
   width: 100%;
   min-height: 100%;
-  background-color: #07091a;
-  color: #f1f5f9;
+  background-color: var(--ink);
+  color: var(--paper);
   overflow-x: hidden;
   font-family: 'Plus Jakarta Sans', sans-serif;
   scrollbar-width: none; /* Hide standard Firefox scrollbar */
@@ -66,54 +151,63 @@ html, body {
 
 /* ─── Glassmorphism & Shadow Utilities ─── */
 .glass {
-  background: rgba(9, 14, 28, 0.72);
+  background: rgba(19, 28, 23, 0.82);
   backdrop-filter: blur(22px) saturate(170%);
   -webkit-backdrop-filter: blur(22px) saturate(170%);
-  border: 1px solid rgba(99, 102, 241, 0.22);
+  border: 1px solid rgba(217, 160, 102, 0.2);
   border-radius: 14px;
 }
 
 .glass2 {
-  background: rgba(9, 14, 28, 0.5);
+  background: rgba(19, 28, 23, 0.62);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(99, 102, 241, 0.16);
+  border: 1px solid rgba(23, 178, 106, 0.18);
   border-radius: 12px;
 }
 
 /* Text glow effects */
 .gi {
-  text-shadow: 0 0 38px rgba(99, 102, 241, .9), 0 0 76px rgba(99, 102, 241, .4);
+  text-shadow: 0 0 38px rgba(23, 178, 106, .55), 0 0 76px rgba(23, 178, 106, .22);
 }
 
 .ge {
-  text-shadow: 0 0 30px rgba(16, 185, 129, .9);
+  text-shadow: 0 0 30px rgba(23, 178, 106, .55);
 }
 
 .ga {
-  text-shadow: 0 0 30px rgba(245, 158, 11, .9);
+  text-shadow: 0 0 30px rgba(217, 160, 102, .5);
 }
 
 .gv {
-  text-shadow: 0 0 30px rgba(139, 92, 246, .9);
+  text-shadow: 0 0 30px rgba(217, 160, 102, .5);
 }
 
 /* Box glow/shadow effects */
 .bgi {
-  box-shadow: 0 0 36px rgba(99, 102, 241, .4), 0 0 72px rgba(99, 102, 241, .15), inset 0 1px 0 rgba(255, 255, 255, .09);
+  box-shadow: 0 0 36px rgba(23, 178, 106, .28), 0 0 72px rgba(23, 178, 106, .1), inset 0 1px 0 rgba(244, 240, 232, .08);
 }
 
 .bge {
-  box-shadow: 0 0 30px rgba(16, 185, 129, .38), 0 0 60px rgba(16, 185, 129, .14);
+  box-shadow: 0 0 30px rgba(23, 178, 106, .3), 0 0 60px rgba(23, 178, 106, .12);
 }
 
-/* ─── Custom Cockroach Cursor ─── */
-.custom-cursor-active,
-.custom-cursor-active a,
-.custom-cursor-active button,
-.custom-cursor-active input,
-.custom-cursor-active select,
-.custom-cursor-active label,
-.custom-cursor-active [role="button"] {
-  cursor: none !important;
+/* ─── Focus & motion accessibility ─── */
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(23, 178, 106, .35);
+  color: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

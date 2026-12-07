@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}svg{display:block}</style></head><body>
+<script>
+const s=Number(new URLSearchParams(location.search).get('s')||1024);
+document.body.innerHTML=`<svg width="${s}" height="${s}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<rect width="64" height="64" rx="14" fill="#0B1512"/>
+<g transform="translate(32 32) scale(0.80) translate(-32 -32)">
+  <circle cx="32" cy="35" r="24" stroke="#F4F2EC" stroke-width="5" fill="none"/>
+  <g stroke="#F4F2EC" stroke-width="4.5" stroke-linecap="round" fill="none">
+    <path d="M24 15 C21 9 16 6 11 7"/><path d="M40 15 C43 9 48 6 53 7"/>
+  </g>
+  <circle cx="10" cy="6.5" r="2.6" fill="#F4F2EC"/><circle cx="54" cy="6.5" r="2.6" fill="#F4F2EC"/>
+  <path d="M21 36 L29 44 L45 23" stroke="#17B26A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+</svg>`;
+</script></body></html>

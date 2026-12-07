@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin:0; padding:24px; background:#F4F2EC; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:#0B1512; }
+  .row { display:flex; gap:28px; align-items:end; margin-bottom:18px; }
+  .item { text-align:center; }
+  .item .box { display:flex; align-items:center; justify-content:center; }
+  .item .box svg { display:block; }
+  .cap { font-size:10px; color:#6C7A72; margin-top:6px; }
+  .zoom svg { image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="item"><div class="box" id="s16"></div><div class="cap">16</div></div>
+  <div class="item"><div class="box" id="s32"></div><div class="cap">32</div></div>
+  <div class="item"><div class="box" id="s48"></div><div class="cap">48</div></div>
+  <div class="item"><div class="box" id="s128"></div><div class="cap">128</div></div>
+</div>
+<script>
+const TILE = (size) => `
+<svg width="${size}" height="${size}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="14" fill="#0B1512"/>
+  <g transform="translate(32 32) scale(0.82) translate(-32 -32)">
+    <path d="M55.1 22.4 A25 25 0 1 1 41.6 8.9" stroke="#F4F2EC" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M22 36 L30 44 L51 15" stroke="#17B26A" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>`;
+for (const s of [16,32,48,128]) document.getElementById('s'+s).innerHTML = TILE(s);
+
+</script>
+</body>
+</html>

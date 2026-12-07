@@ -20,6 +20,16 @@ const isSheetValueActive = val => {
   return s === 'true' || s === 'yes' || s === 'active' || s === '1';
 };
 
+function escapeHtml(value) {
+  if (value === undefined || value === null) return '';
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 const HEADERS = {
   Employees: ['employee_id', 'email', 'name', 'department', 'role', 'active'],
   Departments: ['department_id', 'department_name', 'parent_department'],
@@ -173,8 +183,15 @@ async function init() {
 
       // Generate and display workspace invite code
       try {
-        const inviteData = { url: supabaseUrl, key: supabaseAnonKey };
-        const code = btoa(JSON.stringify(inviteData));
+        const storedSettings = await chrome.storage.local.get('company_settings');
+        const companyName = ((storedSettings.company_settings || [])
+          .find(s => s.setting_key === 'company_name') || {}).setting_value || '';
+        const bytes = new TextEncoder().encode(JSON.stringify({
+          v: 2, t: 'supabase', u: supabaseUrl, k: supabaseAnonKey, n: companyName
+        }));
+        let binary = '';
+        bytes.forEach(b => { binary += String.fromCharCode(b); });
+        const code = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         $('supaInviteCode').textContent = code;
         $('supaInviteContainer').style.display = 'block';
 
@@ -182,7 +199,13 @@ async function init() {
           navigator.clipboard.writeText(code);
           const btn = $('copyInviteBtn');
           btn.textContent = 'Copied!';
-          setTimeout(() => { btn.textContent = 'Copy Code'; }, 2000);
+          setTimeout(() => { btn.textContent = 'Copy code only'; }, 2000);
+        });
+        $('copyInviteLinkBtn').addEventListener('click', () => {
+          navigator.clipboard.writeText(`${JOIN_BASE_URL}#${code}`);
+          const btn = $('copyInviteLinkBtn');
+          btn.textContent = 'Link copied!';
+          setTimeout(() => { btn.textContent = 'Copy invite link'; }, 2000);
         });
       } catch (err) {
         console.error('Failed to generate invite code', err);
@@ -205,8 +228,9 @@ async function init() {
 
     currentEmployee = emp;
 
-    // Hide Pest Control tab for managers
+    // Managers are read-only: hide write controls and the settings tab.
     if (currentEmployee.role !== 'admin') {
+      document.body.classList.add('manager-view');
       const nestTab = document.querySelector('.tab[data-tab="nest"]');
       if (nestTab) nestTab.style.display = 'none';
     }
@@ -232,6 +256,8 @@ async function init() {
     });
 
     await populateFilterDropdowns();
+    await populateTimesheetEmployees();
+    await refreshLicenseUi();
   } catch (err) {
     alert(`Failed to load Admin Dashboard: ${err.message}`);
   }
@@ -295,26 +321,26 @@ async function refreshDepartments() {
     filteredDepts = formattedDepts.filter(d => d.name.toLowerCase() === mgrDept);
   }
 
-  const options = filteredDepts.map(d => `<option value="${d.name}">${d.displayName}</option>`).join('');
+  const options = filteredDepts.map(d => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.displayName)}</option>`).join('');
   $('empDept').innerHTML = options;
   $('taskDept').innerHTML = options;
   
   // Also populate the parent selection dropdown inside Departments tab
   $('deptParent').innerHTML = '<option value="">-- No Parent (Root Department) --</option>' + 
-    filteredDepts.map(d => `<option value="${d.name}">${d.displayName}</option>`).join('');
+    filteredDepts.map(d => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.displayName)}</option>`).join('');
 
   const deptCheckboxes = filteredDepts.map(d => `
     <label style="display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 13px; font-weight: normal; text-transform: none;">
       <input type="checkbox" name="projDeptCheck" value="${d.name}" style="width: auto;">
-      <span>${d.displayName}</span>
+      <span>${escapeHtml(d.displayName)}</span>
     </label>
   `).join('');
   $('projDeptsContainer').innerHTML = deptCheckboxes || '<span class="status">No departments available</span>';
 
   $('departmentsTable').querySelector('tbody').innerHTML = filteredDepts.map(d => `
     <tr>
-      <td style="font-weight: 500;">${d.name}</td>
-      <td>${d.parent ? `<span class="badge" style="background-color: var(--bg-tertiary);">${d.parent}</span>` : '<span style="color: var(--text-muted); font-size: 12px;">None (Root)</span>'}</td>
+      <td style="font-weight: 500;">${escapeHtml(d.name)}</td>
+      <td>${d.parent ? `<span class="badge" style="background-color: var(--bg-tertiary);">${escapeHtml(d.parent)}</span>` : '<span style="color: var(--text-muted); font-size: 12px;">None (Root)</span>'}</td>
       <td>
         <div style="display: flex; gap: 4px; align-items: center;">
           <button class="btn-secondary btn-edit-dept" data-id="${d.id}" style="margin: 0; padding: 6px 10px; font-size: 12px;">Edit</button>
@@ -343,6 +369,8 @@ $('addDeptBtn').addEventListener('click', async () => {
     $('deptParent').value = '';
     await refreshDepartments();
     await populateFilterDropdowns();
+    await populateTimesheetEmployees();
+    await refreshLicenseUi();
   } catch (err) {
     alert(`Error: ${err.message}`);
   } finally {
@@ -443,7 +471,7 @@ async function refreshEmployees() {
             <span style="font-size: 11px; font-weight: 500; padding: 1px 5px; border-radius: 4px; background: rgba(16, 185, 129, 0.15);">${durationText}</span>
           </div>
           <span style="font-size: 12px; color: var(--text-secondary); max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-            <strong>${trackingEntry.project_name || 'No Project'}</strong>: ${trackingEntry.task_description || 'No task description'}
+            <strong>${escapeHtml(trackingEntry.project_name || 'No Project')}</strong>: ${escapeHtml(trackingEntry.task_description || 'No task description')}
           </span>
         </div>
       `;
@@ -458,10 +486,10 @@ async function refreshEmployees() {
 
     return `
       <tr>
-        <td style="font-weight: 600; color: var(--text-primary);">${e.name}</td>
-        <td>${e.email}</td>
-        <td>${e.department}</td>
-        <td><span class="badge" style="background-color: var(--bg-tertiary);">${e.role}</span></td>
+        <td style="font-weight: 600; color: var(--text-primary);">${escapeHtml(e.name)}</td>
+        <td>${escapeHtml(e.email)}</td>
+        <td>${escapeHtml(e.department)}</td>
+        <td><span class="badge" style="background-color: var(--bg-tertiary);">${escapeHtml(e.role)}</span></td>
         <td><span class="badge ${statusClass}">${statusText}</span></td>
         <td>${activityHtml}</td>
         <td style="white-space: nowrap;">
@@ -501,7 +529,7 @@ $('addEmpBtn').addEventListener('click', async () => {
   const dept = $('empDept').value;
   const role = $('empRole').value;
   if (!email || !name) { alert('Email and name are required.'); return; }
-  
+
   const newId = Math.random().toString(36).substring(2, 10);
   
   $('addEmpBtn').disabled = true;
@@ -519,6 +547,7 @@ $('addEmpBtn').addEventListener('click', async () => {
     $('empName').value = '';
     await refreshEmployees();
     populateFilterDropdowns();
+    populateTimesheetEmployees();
 
     // Trigger Invitation Delivery (Only for Supabase; Sheets is fully handled on Apps Script backend)
     if (backendType === 'supabase') {
@@ -528,6 +557,7 @@ $('addEmpBtn').addEventListener('click', async () => {
         
         const method = getSettingVal('invitation_method') || 'mailto';
         const inviteCode = $('supaInviteCode').textContent || '';
+        const inviteLink = `${JOIN_BASE_URL}#${inviteCode}`;
         
         if (method === 'mailto') {
           const subject = encodeURIComponent("Welcome to Clockroach - Workspace Invitation");
@@ -537,8 +567,9 @@ $('addEmpBtn').addEventListener('click', async () => {
             `To get started:\n` +
             `1. Install the Clockroach Chrome Extension here:\n` +
             `https://chromewebstore.google.com/detail/clockroach/acnlacpclalmgflndfbgmnfdlgbgeeja\n\n` +
-            `2. Connect using this Workspace Invite Code:\n` +
-            `${inviteCode}\n\n` +
+            `2. Open this invitation link:\n` +
+            `${inviteLink}\n\n` +
+            `If the link does not open, paste this code into Clockroach:\n${inviteCode}\n\n` +
             `3. Sign up using your email: ${email}\n\n` +
             `Best regards,\n` +
             `Management`
@@ -549,7 +580,7 @@ $('addEmpBtn').addEventListener('click', async () => {
           const sender = getSettingVal('resend_sender') || 'onboarding@resend.dev';
           
           if (!apiKey) {
-            alert('Resend API key is not configured. Please set it up in "Pest Control" settings.');
+            alert('Resend API key is not configured. Please set it up in Settings → Smart reminders.');
           } else {
             const emailRes = await fetch('https://api.resend.com/emails', {
               method: 'POST',
@@ -569,10 +600,11 @@ $('addEmpBtn').addEventListener('click', async () => {
                     <p>To get started, follow these simple steps:</p>
                     <ol style="line-height: 1.6;">
                       <li>Install the <a href="https://chromewebstore.google.com/detail/clockroach/acnlacpclalmgflndfbgmnfdlgbgeeja" style="color: #6366f1; font-weight: 600; text-decoration: underline;">Clockroach Chrome Extension</a>.</li>
-                      <li>When prompted, paste this Workspace Invitation Code:
+                      <li>Open this invitation link:
                         <div style="background: #f1f5f9; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 11px; word-break: break-all; margin: 8px 0; border: 1px solid #cbd5e1;">
-                          ${inviteCode}
+                          <a href="${inviteLink}" style="color:#0A7A48;">${inviteLink}</a>
                         </div>
+                        <div style="font-size:11px;color:#64748b;">If it does not open, paste this code into Clockroach:<br>${inviteCode}</div>
                       </li>
                       <li>Sign up using your email: <strong>${email}</strong></li>
                     </ol>
@@ -636,8 +668,8 @@ async function refreshProjects() {
     const toggleBtnClass = active ? 'btn-deactivate' : 'btn-activate';
     return `
       <tr>
-        <td style="font-weight: 600;">${p.project_name}</td>
-        <td>${p.department}</td>
+        <td style="font-weight: 600;">${escapeHtml(p.project_name)}</td>
+        <td>${escapeHtml(p.department)}</td>
         <td><span class="badge ${statusClass}">${statusText}</span></td>
         <td>
           <div style="display: flex; gap: 4px; align-items: center;">
@@ -727,8 +759,8 @@ async function refreshTasks() {
   }
   $('tasksTable').querySelector('tbody').innerHTML = tasks.map(t => `
     <tr>
-      <td>${t.task_name}</td>
-      <td>${t.department}</td>
+      <td>${escapeHtml(t.task_name)}</td>
+      <td>${escapeHtml(t.department)}</td>
       <td>
         <div style="display: flex; gap: 4px; align-items: center;">
           <button class="btn-secondary btn-edit-task" data-id="${t.task_id}" style="margin: 0; padding: 6px 10px; font-size: 12px;">Edit</button>
@@ -781,21 +813,21 @@ async function removeTask(id) {
 async function populateFilterDropdowns() {
   const emps = await dbListAll('Employees');
   $('filterEmployee').innerHTML = '<option value="">All employees</option>' +
-    emps.map(e => `<option value="${e.email}">${e.name} (${e.email})</option>`).join('');
+    emps.map(e => `<option value="${escapeHtml(e.email)}">${escapeHtml(e.name)} (${escapeHtml(e.email)})</option>`).join('');
 
   const projects = await dbListAll('Projects');
   const dropdown = $('projectSelectDropdown');
   dropdown.innerHTML = projects.map(p => `
     <label class="multiselect-option">
       <input type="checkbox" name="filterProjectCheck" value="${p.project_id}" data-name="${p.project_name}">
-      <span>${p.project_name}</span>
+      <span>${escapeHtml(p.project_name)}</span>
     </label>
   `).join('');
   $('projectSelectTrigger').textContent = 'All projects';
 
   const depts = await dbListAll('Departments');
   $('filterDepartment').innerHTML = '<option value="">All departments</option>' +
-    depts.map(d => `<option value="${d.department_name}">${d.department_name}</option>`).join('');
+    depts.map(d => `<option value="${escapeHtml(d.department_name)}">${escapeHtml(d.department_name)}</option>`).join('');
 }
 
 // Multiselect togglers
@@ -878,6 +910,7 @@ async function runReport() {
 
     const totalSeconds = currentReportEntries.reduce((sum, e) => sum + getEntryDurationSeconds(e), 0);
     $('totalHoursLabel').textContent = `Total: ${formatSecondsToHMS(totalSeconds)}`;
+    renderHoursChart(currentReportEntries);
 
     // Group by employee
     const employeeSeconds = {};
@@ -886,7 +919,7 @@ async function runReport() {
     });
 
     $('byEmployeeTable').querySelector('tbody').innerHTML = Object.entries(employeeSeconds)
-      .map(([email, secs]) => `<tr><td>${email}</td><td><strong>${formatSecondsToHMS(secs)}</strong></td></tr>`).join('');
+      .map(([email, secs]) => `<tr><td>${escapeHtml(email)}</td><td><strong>${formatSecondsToHMS(secs)}</strong></td></tr>`).join('');
 
     // Group by project & contributors
     const projectSeconds = {};
@@ -909,7 +942,7 @@ async function runReport() {
       Object.entries(projectSeconds).forEach(([project, secs]) => {
         projectHtml += `
           <tr>
-            <td style="font-weight: 600; color: var(--text-primary);">${project}</td>
+            <td style="font-weight: 600; color: var(--text-primary);">${escapeHtml(project)}</td>
             <td><strong>${formatSecondsToHMS(secs)}</strong></td>
           </tr>
         `;
@@ -923,7 +956,7 @@ async function runReport() {
           Object.entries(contribs).forEach(([email, cSecs]) => {
             projectHtml += `
               <li class="contributor-item">
-                <span>${email}</span>
+                <span>${escapeHtml(email)}</span>
                 <span><strong>${formatSecondsToHMS(cSecs)}</strong></span>
               </li>
             `;
@@ -961,7 +994,7 @@ async function runReport() {
         <tr>
           <td>${date}</td>
           <td><strong>${formatSecondsToHMS(data.seconds)}</strong></td>
-          <td>${Array.from(data.tasks).join(', ') || '—'}</td>
+          <td>${escapeHtml(Array.from(data.tasks).join(', ')) || '—'}</td>
         </tr>
       `).join('');
       
@@ -977,6 +1010,45 @@ async function runReport() {
     alert(`Failed to compile report: ${err.message}`);
     $('totalHoursLabel').textContent = 'Error compiling report.';
   }
+}
+
+// ---------- REPORTS CHART ----------
+function renderHoursChart(entries) {
+  const card = $('chartCard');
+  const chart = $('hoursChart');
+  const legend = $('hoursLegend');
+  if (!card || !chart || !legend) return;
+
+  if (!entries.length) {
+    card.style.display = 'none';
+    return;
+  }
+  card.style.display = 'block';
+
+  const byDay = {};
+  entries.forEach(e => {
+    const key = new Date(e.start_time).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    byDay[key] = (byDay[key] || 0) + getEntryDurationSeconds(e);
+  });
+  const days = Object.entries(byDay).slice(-14);
+  const max = Math.max(...days.map(d => d[1]), 1);
+  chart.innerHTML = days.map(([label, secs]) => {
+    const pct = Math.max(2, Math.round((secs / max) * 100));
+    return `<div class="chart-bar" style="height:${pct}%" title="${escapeHtml(label)}: ${(secs / 3600).toFixed(1)}h"><span>${escapeHtml(label)}</span></div>`;
+  }).join('');
+
+  const byProject = {};
+  entries.forEach(e => {
+    const name = e.project_name || 'No Project';
+    byProject[name] = (byProject[name] || 0) + getEntryDurationSeconds(e);
+  });
+  const palette = ['var(--brand)', 'var(--lume)', '#818cf8', '#f472b6', '#38bdf8', '#a3a3a3'];
+  legend.innerHTML = Object.entries(byProject)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
+    .map(([name, secs], i) =>
+      `<span class="legend-item"><span class="legend-swatch" style="background:${palette[i % palette.length]}"></span>${escapeHtml(name)} · ${(secs / 3600).toFixed(1)}h</span>`
+    ).join('');
 }
 
 // ---------- SORTING ----------
@@ -1010,10 +1082,10 @@ function renderDetailTable(entries) {
     const secs = getEntryDurationSeconds(e);
     return `
       <tr>
-        <td style="font-weight: 500;">${e.employee_email}</td>
-        <td>${e.project_name}</td>
-        <td><span class="badge" style="background-color: var(--bg-secondary);">${e.department}</span></td>
-        <td>${e.task_description || '—'}</td>
+        <td style="font-weight: 500;">${escapeHtml(e.employee_email)}</td>
+        <td>${escapeHtml(e.project_name)}</td>
+        <td><span class="badge" style="background-color: var(--bg-secondary);">${escapeHtml(e.department)}</span></td>
+        <td>${escapeHtml(e.task_description || '—')}</td>
         <td style="color: var(--text-secondary);">${date}</td>
         <td><strong>${formatSecondsToHMS(secs)}</strong> (${Math.round(secs / 60)}m)</td>
       </tr>
@@ -1075,7 +1147,8 @@ $('exportCsvBtn').addEventListener('click', () => {
 // ---------- HELPERS ----------
 function getEntryDurationSeconds(e) {
   if (!e.end_time) return 0;
-  return Math.round((new Date(e.end_time) - new Date(e.start_time)) / 1000);
+  const paused = Number(e.paused_seconds) || 0;
+  return Math.max(0, Math.round((new Date(e.end_time) - new Date(e.start_time)) / 1000) - paused);
 }
 
 function formatSecondsToHMS(secs) {
@@ -1233,7 +1306,7 @@ async function openEditEmpModal(id) {
     };
   }).sort((a, b) => a.displayName.localeCompare(b.displayName));
 
-  const options = formattedDepts.map(d => `<option value="${d.name}">${d.displayName}</option>`).join('');
+  const options = formattedDepts.map(d => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.displayName)}</option>`).join('');
   $('editEmpDept').innerHTML = options;
   $('editEmpDept').value = matched.department;
 
@@ -1307,14 +1380,14 @@ async function stopEmployeeTimer(email) {
       return;
     }
 
-    const startTime = new Date(entry.start_time);
-    const endTime = new Date();
-    const durationMinutes = Math.round((endTime - startTime) / 60000);
+    const endTime = entry.paused_at ? new Date(entry.paused_at) : new Date();
+    const durationMinutes = ClockroachTimer.activeMinutes(entry, endTime.getTime());
 
     const updated = {
       ...entry,
       end_time: endTime.toISOString(),
-      duration_minutes: durationMinutes
+      duration_minutes: durationMinutes,
+      paused_at: null
     };
 
     await dbUpdate('TimeEntries', 'entry_id', entry.entry_id, entry._rowNum, updated);
@@ -1418,7 +1491,7 @@ async function openEditProjModal(id) {
     return `
       <label style="display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 13px; font-weight: normal; text-transform: none;">
         <input type="checkbox" name="editProjDeptCheck" value="${d.name}" ${isChecked} style="width: auto;">
-        <span>${d.displayName}</span>
+        <span>${escapeHtml(d.displayName)}</span>
       </label>
     `;
   }).join('');
@@ -1496,7 +1569,7 @@ async function openEditTaskModal(id) {
     };
   }).sort((a, b) => a.displayName.localeCompare(b.displayName));
 
-  const options = formattedDepts.map(d => `<option value="${d.name}">${d.displayName}</option>`).join('');
+  const options = formattedDepts.map(d => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.displayName)}</option>`).join('');
   $('editTaskDept').innerHTML = options;
   $('editTaskDept').value = matched.department;
 
@@ -1540,6 +1613,194 @@ $('saveEditTaskBtn').addEventListener('click', async () => {
     $('saveEditTaskBtn').disabled = false;
     $('saveEditTaskBtn').textContent = 'Save Changes';
   }
+});
+
+// ---------- TIMESHEETS ----------
+let timesheetEntries = [];
+
+function mondayOf(date) {
+  const d = new Date(date);
+  const day = d.getDay();
+  d.setDate(d.getDate() - (day === 0 ? 6 : day - 1));
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+function dateInputValue(date) {
+  const d = new Date(date);
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
+async function populateTimesheetEmployees() {
+  const select = $('tsEmployee');
+  if (!select) return;
+  let employees = await dbListAll('Employees');
+  if (currentEmployee && currentEmployee.role === 'manager') {
+    const dept = String(currentEmployee.department).toLowerCase();
+    employees = employees.filter(e => String(e.department).toLowerCase() === dept);
+  }
+  const current = select.value;
+  select.innerHTML = '<option value="">Select an employee</option>' +
+    employees.map(e => `<option value="${escapeHtml(e.email)}">${escapeHtml(e.name)} (${escapeHtml(e.email)})</option>`).join('');
+  if (current) select.value = current;
+}
+
+async function loadTimesheet() {
+  const email = $('tsEmployee').value;
+  const weekValue = $('tsWeekStart').value;
+  if (!email || !weekValue) {
+    alert('Choose an employee and a week first.');
+    return;
+  }
+  const start = new Date(`${weekValue}T00:00:00`);
+  const end = new Date(start);
+  end.setDate(end.getDate() + 7);
+
+  $('tsSummary').textContent = 'Loading…';
+  try {
+    const all = await dbListAll('TimeEntries');
+    timesheetEntries = all.filter(e => {
+      if (!e.end_time) return false;
+      if (String(e.employee_email).toLowerCase() !== email.toLowerCase()) return false;
+      const at = new Date(e.start_time);
+      return at >= start && at < end;
+    });
+
+    const totalSeconds = timesheetEntries.reduce((sum, e) => sum + getEntryDurationSeconds(e), 0);
+    const approved = timesheetEntries.filter(e => e.approved_at).length;
+    $('tsSummary').textContent = timesheetEntries.length
+      ? `${formatSecondsToHMS(totalSeconds)} across ${timesheetEntries.length} entries · ${approved} approved`
+      : 'No completed entries for that week.';
+
+    const tbody = $('tsTable').querySelector('tbody');
+    tbody.innerHTML = timesheetEntries.map(e => `
+      <tr>
+        <td>${escapeHtml(new Date(e.start_time).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }))}</td>
+        <td>${escapeHtml(e.project_name)}</td>
+        <td>${escapeHtml(e.task_description || '—')}</td>
+        <td><strong>${formatSecondsToHMS(getEntryDurationSeconds(e))}</strong></td>
+        <td>${e.approved_at ? '<span class="badge status-active">Approved</span>' : '<span class="badge">Pending</span>'}</td>
+      </tr>`).join('') || '<tr><td colspan="5" class="status">No entries.</td></tr>';
+    $('tsTable').style.display = timesheetEntries.length ? 'table' : 'none';
+    $('tsApproveBtn').style.display = (timesheetEntries.length && currentEmployee.role === 'admin') ? 'inline-flex' : 'none';
+  } catch (err) {
+    $('tsSummary').textContent = `Could not load the week: ${err.message}`;
+  }
+}
+
+async function approveWeek() {
+  if (!timesheetEntries.length) return;
+  if (!confirm(`Approve ${timesheetEntries.length} entr${timesheetEntries.length === 1 ? 'y' : 'ies'} for this week?`)) return;
+  $('tsApproveBtn').disabled = true;
+  try {
+    const now = new Date().toISOString();
+    for (const entry of timesheetEntries) {
+      const updated = { ...entry, approved_by: currentEmployee.email, approved_at: now };
+      await dbUpdate('TimeEntries', 'entry_id', entry.entry_id, entry._rowNum, updated);
+    }
+    await loadTimesheet();
+  } catch (err) {
+    alert(`Could not approve the week: ${err.message}`);
+  } finally {
+    $('tsApproveBtn').disabled = false;
+  }
+}
+
+$('tsLoadBtn').addEventListener('click', loadTimesheet);
+$('tsApproveBtn').addEventListener('click', approveWeek);
+$('tsWeekStart').value = dateInputValue(mondayOf(new Date()));
+
+// ---------- LICENSE ----------
+async function applyPlanGating(plan) {
+  const team = plan === 'pro';
+  const banner = $('planBanner');
+  const bannerLink = $('planBannerLink');
+  if (bannerLink) bannerLink.href = PRICING_URL;
+
+  const gatedTabs = ['reports', 'timesheets'];
+  gatedTabs.forEach(name => {
+    const tab = document.querySelector(`.tab[data-tab="${name}"]`);
+    if (tab) tab.style.display = team ? '' : 'none';
+    const content = $(`tab-${name}`);
+    if (content) {
+      if (!team) content.classList.remove('active');
+    }
+  });
+
+  if (banner) banner.style.display = team ? 'none' : 'block';
+  const reminderItem = $('reminderSettingsItem');
+  if (reminderItem) reminderItem.style.display = team ? '' : 'none';
+  const notificationItem = $('notificationSettingsItem');
+  if (notificationItem) notificationItem.style.display = team ? '' : 'none';
+
+  if (!team) {
+    const employeesTab = document.querySelector('.tab[data-tab="employees"]');
+    if (employeesTab && !employeesTab.classList.contains('active')) {
+      document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      employeesTab.classList.add('active');
+      $('tab-employees')?.classList.add('active');
+    }
+  }
+}
+
+async function refreshLicenseUi() {
+  const status = $('licenseStatus');
+  if (!status) return;
+  const plan = await ClockroachLicense.plan();
+  const license = await ClockroachLicense.getLicense();
+  let demo = false;
+  try {
+    const stored = await chrome.storage.local.get('demo_mode');
+    demo = !!stored.demo_mode;
+  } catch (err) { /* ignore */ }
+
+  let activeCount = 0;
+  try {
+    const allEmployees = await dbListAll('Employees');
+    activeCount = allEmployees.filter(e => isSheetValueActive(e.active)).length;
+  } catch (err) {
+    // Informational only; free tracking has no employee cap.
+  }
+
+  if (demo) {
+    status.textContent = 'Demo workspace — all Team features unlocked.';
+    status.style.color = 'var(--accent-emerald)';
+  } else if (plan === 'pro') {
+    status.textContent = `Team licence active${license && license.sub ? ` — ${license.sub}` : ''}. Unlimited employees, unlimited workspaces, reports, worksheet, reminders, approvals and desktop app.`;
+    status.style.color = 'var(--accent-emerald)';
+  } else {
+    status.textContent = `Free plan — ${activeCount} active employee${activeCount === 1 ? '' : 's'}. Core tracking and team setup included. Team licence ($10 one-time) unlocks unlimited workspaces, reports, worksheet, reminders, approvals and the desktop app.`;
+    status.style.color = 'var(--text-secondary)';
+  }
+  $('deactivateLicenseBtn').style.display = (plan === 'pro' && !demo) ? 'inline-flex' : 'none';
+  $('pricingLink').href = PRICING_URL;
+  await applyPlanGating(demo ? 'pro' : plan);
+}
+
+$('activateLicenseBtn').addEventListener('click', async () => {
+  const input = $('licenseKeyInput');
+  const key = input.value.trim();
+  if (!key) { alert('Paste a license key first.'); return; }
+  $('activateLicenseBtn').disabled = true;
+  try {
+    const payload = await ClockroachLicense.activate(key);
+    input.value = '';
+    await refreshLicenseUi();
+    alert(`License activated (${payload.plan}). Thank you!`);
+  } catch (err) {
+    alert(err.message);
+  } finally {
+    $('activateLicenseBtn').disabled = false;
+  }
+});
+
+$('deactivateLicenseBtn').addEventListener('click', async () => {
+  if (!confirm('Remove the license from this browser? The workspace returns to the free plan.')) return;
+  await ClockroachLicense.deactivate();
+  await refreshLicenseUi();
 });
 
 // ---------- PEST CONTROL (SETTINGS & COMPLIANCE) ----------
@@ -1589,6 +1850,17 @@ async function refreshNestTab() {
 
     $('nestNotifyEveningTime').value = getVal('notify_evening_time') || '18:00';
     $('nestNotifyEveningEnabled').checked = getVal('notify_evening_enabled') === 'true';
+
+    $('reminderWorkStart').value = getVal('reminder_work_start') || '09:00';
+    $('reminderWorkEnd').value = getVal('reminder_work_end') || '18:00';
+    $('reminderStartAfter').value = getVal('reminder_start_after_minutes') || '30';
+    $('reminderStartEnabled').checked = getVal('reminder_start_enabled') === 'true';
+    $('reminderStopAfter').value = getVal('reminder_stop_after_minutes') || '120';
+    $('reminderStopEnabled').checked = getVal('reminder_stop_enabled') === 'true';
+    $('reminderSwitchEvery').value = getVal('reminder_switch_every_minutes') || '120';
+    $('reminderSwitchEnabled').checked = getVal('reminder_switch_enabled') === 'true';
+    $('reminderSummaryTime').value = getVal('reminder_summary_time') || '18:00';
+    $('reminderSummaryEnabled').checked = getVal('reminder_summary_enabled') !== 'false';
 
     $('nestInviteMethod').value = getVal('invitation_method') || 'mailto';
     $('resendConfigContainer').style.display = $('nestInviteMethod').value === 'resend' ? 'flex' : 'none';
@@ -1662,7 +1934,7 @@ async function loadNestComplianceData() {
       return `
         <div>
           <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 2px;">
-            <span>${eh.name}</span>
+            <span>${escapeHtml(eh.name)}</span>
             <span>${hours}h / 20h</span>
           </div>
           <div style="width: 100%; height: 8px; border-radius: 4px; background: var(--bg-primary); overflow: hidden;">
@@ -1694,7 +1966,7 @@ async function loadNestComplianceData() {
       const hours = Math.round(ph.hours * 10) / 10;
       return `
         <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 500; border-bottom: 1px dashed var(--border-color); padding-bottom: 6px;">
-          <span style="font-weight: 600; color: var(--text-primary);">${ph.name}</span>
+          <span style="font-weight: 600; color: var(--text-primary);">${escapeHtml(ph.name)}</span>
           <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(244, 63, 94, 0.08); color: var(--accent-rose); font-weight: 600;">${hours} hours logged</span>
         </div>
       `;
@@ -1745,6 +2017,32 @@ $('saveNotificationsBtn').addEventListener('click', async () => {
   } finally {
     $('saveNotificationsBtn').disabled = false;
     $('saveNotificationsBtn').textContent = 'Save Notification Settings';
+  }
+});
+
+// Save smart reminder settings
+$('saveRemindersBtn').addEventListener('click', async () => {
+  $('saveRemindersBtn').disabled = true;
+  $('saveRemindersBtn').textContent = 'Saving...';
+  try {
+    await setCompanySetting('reminder_work_start', $('reminderWorkStart').value);
+    await setCompanySetting('reminder_work_end', $('reminderWorkEnd').value);
+    await setCompanySetting('reminder_start_after_minutes', $('reminderStartAfter').value);
+    await setCompanySetting('reminder_start_enabled', $('reminderStartEnabled').checked);
+    await setCompanySetting('reminder_stop_after_minutes', $('reminderStopAfter').value);
+    await setCompanySetting('reminder_stop_enabled', $('reminderStopEnabled').checked);
+    await setCompanySetting('reminder_switch_every_minutes', $('reminderSwitchEvery').value);
+    await setCompanySetting('reminder_switch_enabled', $('reminderSwitchEnabled').checked);
+    await setCompanySetting('reminder_summary_time', $('reminderSummaryTime').value);
+    await setCompanySetting('reminder_summary_enabled', $('reminderSummaryEnabled').checked);
+    const freshSettings = await dbListAll('CompanySettings');
+    await chrome.storage.local.set({ company_settings: freshSettings });
+    alert('Reminder settings saved. Employees get them at their next popup open.');
+  } catch (err) {
+    alert(`Error saving reminders: ${err.message}`);
+  } finally {
+    $('saveRemindersBtn').disabled = false;
+    $('saveRemindersBtn').textContent = 'Save reminder settings';
   }
 });
 

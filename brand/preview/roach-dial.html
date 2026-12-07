@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Space Grotesk';src:url('../../fonts/space-grotesk-300_700.woff2') format('woff2');font-weight:300 700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F4F2EC;font-family:'Space Grotesk',sans-serif;color:#0B1512;padding:30px}
+.grid{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.card{background:#fff;border:1px solid #E3E1D8;border-radius:14px;padding:18px;min-width:250px}
+.card.dark{background:#0B1512;border-color:#1F2B25;color:#F2F5F2}
+h2{font-size:12px;font-weight:600;margin-bottom:12px}
+.row{display:flex;align-items:end;gap:18px}
+.b96 svg{width:96px;height:96px}.b48 svg{width:48px;height:48px}.b32 svg{width:32px;height:32px}.b16 svg{width:16px;height:16px}
+.tile{width:96px;height:96px;border-radius:22px;background:#0B1512;display:flex;align-items:center;justify-content:center}
+.tile svg{width:70px;height:70px}
+.label{font-size:10px;color:#6C7A72;margin-top:10px}
+.card.dark .label{color:#7E9188}
+.word{display:flex;align-items:center;gap:12px;margin-top:6px}
+.word svg{width:38px;height:38px}.word b{font-size:26px;letter-spacing:-.03em}.word b span{color:#17B26A}
+</style></head><body>
+<div class="grid">
+  <div class="card">
+    <h2>C — Roach dial (refined)</h2>
+    <div class="row">
+      <div class="b96"><svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="35" r="24" stroke="#0B1512" stroke-width="5"/>
+        <g stroke="#0B1512" stroke-width="4.5" stroke-linecap="round" fill="none">
+          <path d="M24 15 C21 9 16 6 11 7"/><path d="M40 15 C43 9 48 6 53 7"/>
+        </g>
+        <circle cx="10" cy="6.5" r="2.6" fill="#0B1512"/><circle cx="54" cy="6.5" r="2.6" fill="#0B1512"/>
+        <path d="M21 36 L29 44 L45 23" stroke="#17B26A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></div>
+      <div class="b48"><svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="35" r="24" stroke="#0B1512" stroke-width="6"/>
+        <g stroke="#0B1512" stroke-width="5" stroke-linecap="round"><path d="M24 15 C21 9 16 6 11 7"/><path d="M40 15 C43 9 48 6 53 7"/></g>
+        <circle cx="10" cy="6.5" r="2.8" fill="#0B1512"/><circle cx="54" cy="6.5" r="2.8" fill="#0B1512"/>
+        <path d="M21 36 L29 44 L45 23" stroke="#17B26A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></div>
+      <div class="b32"><svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="35" r="24" stroke="#0B1512" stroke-width="7"/>
+        <g stroke="#0B1512" stroke-width="6" stroke-linecap="round"><path d="M24 15 C21 9 16 6 11 7"/><path d="M40 15 C43 9 48 6 53 7"/></g>
+        <path d="M21 36 L29 44 L45 23" stroke="#17B26A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></div>
+      <div class="b16"><svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="36" r="22" stroke="#0B1512" stroke-width="9"/>
+        <g stroke="#0B1512" stroke-width="7" stroke-linecap="round"><line x1="23" y1="15" x2="15" y2="6"/><line x1="41" y1="15" x2="49" y2="6"/></g>
+        <path d="M22 37 L30 45 L45 25" stroke="#17B26A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></div>
+    </div>
+    <div class="label">Dial + antennae + check. Simplified at 16 px.</div>
+  </div>
+
+  <div class="card dark">
+    <h2>Reverse + tile</h2>
+    <div class="row">
+      <div class="tile"><svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="35" r="24" stroke="#F4F2EC" stroke-width="5"/>
+        <g stroke="#F4F2EC" stroke-width="4.5" stroke-linecap="round"><path d="M24 15 C21 9 16 6 11 7"/><path d="M40 15 C43 9 48 6 53 7"/></g>
+        <circle cx="10" cy="6.5" r="2.6" fill="#F4F2EC"/><circle cx="54" cy="6.5" r="2.6" fill="#F4F2EC"/>
+        <path d="M21 36 L29 44 L45 23" stroke="#17B26A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></div>
+      <div class="b48"><svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="35" r="24" stroke="#F4F2EC" stroke-width="6"/>
+        <g stroke="#F4F2EC" stroke-width="5" stroke-linecap="round"><path d="M24 15 C21 9 16 6 11 7"/><path d="M40 15 C43 9 48 6 53 7"/></g>
+        <path d="M21 36 L29 44 L45 23" stroke="#17B26A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></div>
+      <div class="b16"><svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="36" r="22" stroke="#F4F2EC" stroke-width="9"/>
+        <g stroke="#F4F2EC" stroke-width="7" stroke-linecap="round"><line x1="23" y1="15" x2="15" y2="6"/><line x1="41" y1="15" x2="49" y2="6"/></g>
+        <path d="M22 37 L30 45 L45 25" stroke="#17B26A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></div>
+    </div>
+    <div class="label">Store tile: ink ground, bone dial, signal check + antennae.</div>
+  </div>
+
+  <div class="card">
+    <h2>Wordmark</h2>
+    <div class="word">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="35" r="24" stroke="#0B1512" stroke-width="5"/>
+        <g stroke="#0B1512" stroke-width="4.5" stroke-linecap="round"><path d="M24 15 C21 9 16 6 11 7"/><path d="M40 15 C43 9 48 6 53 7"/></g>
+        <circle cx="10" cy="6.5" r="2.6" fill="#0B1512"/><circle cx="54" cy="6.5" r="2.6" fill="#0B1512"/>
+        <path d="M21 36 L29 44 L45 23" stroke="#17B26A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <b>Clock<span>roach</span></b>
+    </div>
+    <div class="label">Keeps the roach DNA; check says “time done”.</div>
+  </div>
+</div>
+</body></html>

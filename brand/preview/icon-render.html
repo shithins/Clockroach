@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html,body { margin:0; padding:0; background:transparent; overflow:hidden; }
+  svg { display:block; }
+</style>
+</head>
+<body>
+<div id="host"></div>
+<script>
+  const s = Number(new URLSearchParams(location.search).get('s') || 1024);
+  document.getElementById('host').innerHTML = `
+  <svg width="${s}" height="${s}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <rect width="64" height="64" rx="14" fill="#0B1512"/>
+    <g transform="translate(32 32) scale(0.82) translate(-32 -32)">
+      <path d="M55.1 22.4 A25 25 0 1 1 41.6 8.9" stroke="#F4F2EC" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+      <path d="M22 36 L30 44 L51 15" stroke="#17B26A" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg>`;
+</script>
+</body>
+</html>

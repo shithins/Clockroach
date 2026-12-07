@@ -1,0 +1,212 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const STORE_URL = 'https://chromewebstore.google.com/detail/clockroach/acnlacpclalmgflndfbgmnfdlgbgeeja';
+const CHECKOUT_URL = 'mailto:shithin@clockroach.work?subject=Clockroach%20Team%20licence';
+
+const faqs = [
+  {
+    q: 'Is the Team licence really one-time?',
+    a: 'Yes. You pay $10 once and keep using the version you bought, with unlimited workspaces. There is no subscription and no per-seat fee.'
+  },
+  {
+    q: 'What is included in the free extension?',
+    a: 'The Chrome extension is free for unlimited employees. It includes the timer, projects and tasks, pause/resume, personal dashboard and history, offline-safe entries, team setup and CSV export of your own time.'
+  },
+  {
+    q: 'What does the Team licence unlock?',
+    a: 'Manager reports and analytics, daily worksheet and check-in, smart reminders, weekly timesheet approvals, advanced exports, the desktop app with its always-on-top widget, and priority email support.'
+  },
+  {
+    q: 'Do I pay per employee?',
+    a: 'No. The Team licence covers unlimited employees and unlimited workspaces. The price is per licence, not per person or per workspace, so adding a teammate or a client database never creates a new charge.'
+  },
+  {
+    q: 'How many workspaces can I use?',
+    a: 'The free plan includes one workspace. The $10 Team licence unlocks unlimited workspaces, so you can run separate company databases or client databases for one one-time payment.'
+  },
+  {
+    q: 'Why is the desktop app paid?',
+    a: 'The desktop app is a separate install with its own always-on-top widget. It is distributed as a paid binary for licence holders; the Chrome extension remains free and open source.'
+  },
+  {
+    q: 'Do you offer refunds?',
+    a: 'Yes. Contact us within 14 days of purchase and we will refund the licence. We would rather solve the problem or return your money.'
+  },
+  {
+    q: 'Is the licence key checked online?',
+    a: 'No. The key is signed offline and verified on your device. Clockroach does not run a licence server and does not receive your time data.'
+  }
+];
+
+const pricingSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Clockroach',
+  description: 'A Chrome time tracker for teams that writes time entries to the customer’s own Supabase or Google Sheet. Free team tracking; a $10 one-time Team licence adds manager reports, approvals and the desktop app.',
+  brand: { '@type': 'Brand', name: 'Clockroach' },
+  url: 'https://clockroach.work/pricing/',
+  image: 'https://clockroach.work/og-image.png',
+  offers: [
+    {
+      '@type': 'Offer',
+      name: 'Free',
+      price: '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      description: 'Chrome extension, 1 workspace, unlimited employees, timer, projects, pause/resume, personal dashboard, offline-safe entries, team setup and CSV export of your own time.'
+    },
+    {
+      '@type': 'Offer',
+      name: 'Team',
+      price: '10',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      description: 'One-time: unlimited workspaces. Adds manager reports, daily worksheet, smart reminders, weekly timesheet approvals, advanced exports, desktop app and priority support.'
+    }
+  ]
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(faq => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a }
+  }))
+};
+---
+
+<Layout
+  title="Pricing — Free Time Tracker for Companies | Clockroach"
+  description="Clockroach is free for one workspace and unlimited employees. Pay $10 once for manager reports, worksheet, reminders, approvals and the desktop app."
+  ogTitle="Clockroach pricing — free team tracking, $10 Team licence"
+  ogDescription="Free Chrome extension with unlimited employees. $10 one-time Team licence unlocks unlimited workspaces, reports, worksheet, reminders, approvals and the desktop app."
+>
+  <Header activePage="pricing" />
+
+  <main class="relative z-10 flex-1 max-w-6xl mx-auto px-6 pt-28 pb-20 w-full">
+    <div class="text-center max-w-3xl mx-auto">
+      <div class="mn inline-flex items-center gap-2 px-3 py-1 rounded-full mb-5 bg-emerald-500/10 border border-emerald-500/25">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span class="text-emerald-300 text-[0.65rem] tracking-widest font-bold uppercase">Pricing</span>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-black text-white leading-tight mb-5">
+        Pricing for a free time tracker<br/>&nbsp;<span class="ge text-emerald-400">$10 for the manager tools.</span>
+      </h1>
+      <p class="text-slate-400 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+        The Chrome extension is free for unlimited employees. Pay $10 once for the Team licence: unlimited workspaces, reports, worksheet, reminders, approvals and the desktop app.
+      </p>
+      <div class="mn inline-flex items-center gap-2 mt-6 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-indigo-200 text-[0.7rem]">
+        <span class="w-1.5 h-1.5 rounded-full bg-indigo-300"></span>
+        One-time. No subscription. No per-seat fees.
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-12 max-w-4xl mx-auto">
+      <div class="glass p-6 flex flex-col">
+        <div class="mn text-slate-400 text-[0.65rem] tracking-widest font-bold uppercase mb-4">Free</div>
+        <div class="text-white font-black text-4xl mb-1">$0</div>
+        <div class="text-slate-500 text-sm mb-6">Chrome extension</div>
+        <ul class="space-y-3 text-slate-300 text-sm flex-1">
+          <li>✓ Unlimited employees</li>
+          <li>✓ 1 workspace (one company database)</li>
+          <li>✓ Timer, projects and tasks</li>
+          <li>✓ Pause and resume</li>
+          <li>✓ Personal dashboard and history</li>
+          <li>✓ Offline-safe entries</li>
+          <li>✓ Team setup and invite links</li>
+          <li>✓ CSV export of your own time</li>
+        </ul>
+        <a href={STORE_URL} target="_blank" rel="noopener noreferrer" class="jk block text-center mt-7 px-4 py-2.5 rounded-lg font-bold text-slate-200 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors" style="text-decoration:none">Add to Chrome — free</a>
+      </div>
+
+      <div class="glass p-6 flex flex-col relative border-emerald-400/30" style="box-shadow:0 0 40px rgba(23,178,106,.08)">
+        <div class="absolute -top-3 left-6 mn text-[0.6rem] tracking-widest font-bold uppercase px-3 py-1 rounded-full bg-emerald-400 text-[#0B1512]">Team</div>
+        <div class="mn text-emerald-300 text-[0.65rem] tracking-widest font-bold uppercase mb-4">Team licence</div>
+        <div class="text-white font-black text-4xl mb-1">$10</div>
+        <div class="text-slate-500 text-sm mb-6">One-time · unlimited workspaces</div>
+        <ul class="space-y-3 text-slate-300 text-sm flex-1">
+          <li>✓ <strong class="text-white">Everything in Free</strong></li>
+          <li>✓ Manager reports and analytics</li>
+          <li>✓ Daily worksheet + check-in</li>
+          <li>✓ Smart reminders</li>
+          <li>✓ Weekly timesheet approvals</li>
+          <li>✓ Advanced exports</li>
+          <li>✓ Desktop app + always-on-top widget</li>
+          <li>✓ Priority email support</li>
+          <li>✓ Unlimited employees</li>
+          <li>✓ Unlimited workspaces</li>
+          <li>✓ Offline licence key, no phone-home</li>
+        </ul>
+        <a href={CHECKOUT_URL} class="jk block text-center mt-7 px-4 py-2.5 rounded-lg font-bold text-[#0B1512] bg-emerald-400 hover:bg-emerald-300 transition-colors" style="text-decoration:none">Get the Team licence — $10</a>
+        <p class="text-slate-600 text-[0.68rem] text-center mt-3">We send a payment link and your licence key.</p>
+      </div>
+    </div>
+
+    <div class="glass p-5 md:p-6 mt-6 max-w-4xl mx-auto flex flex-col md:flex-row gap-3 md:items-center justify-between">
+      <div>
+        <h2 class="text-white font-bold text-lg">What counts as a workspace?</h2>
+        <p class="text-slate-400 text-sm mt-1">One workspace = one company database: one Supabase project or one Google Sheet connected to Clockroach. Free includes one; Team unlocks unlimited workspaces.</p>
+      </div>
+      <a href="/setup" class="jk text-emerald-300 font-semibold text-sm hover:underline shrink-0" style="text-decoration:none">Read the self-hosted time tracker setup guide →</a>
+    </div>
+
+    <section class="mt-14 max-w-4xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-black text-white mb-6">What is free, and what is Team?</h2>
+      <div class="glass overflow-hidden">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-white/10">
+              <th class="p-4 text-slate-400 font-semibold">Feature</th>
+              <th class="p-4 text-slate-300 font-semibold">Free</th>
+              <th class="p-4 text-emerald-300 font-semibold">Team</th>
+            </tr>
+          </thead>
+          <tbody class="text-slate-300">
+            <tr class="border-b border-white/5"><td class="p-4">Timer, projects, tasks, pause/resume</td><td class="p-4">✓</td><td class="p-4">✓</td></tr>
+            <tr class="border-b border-white/5"><td class="p-4">Unlimited employees</td><td class="p-4">✓</td><td class="p-4">✓</td></tr>
+            <tr class="border-b border-white/5"><td class="p-4">Offline-safe entries</td><td class="p-4">✓</td><td class="p-4">✓</td></tr>
+            <tr class="border-b border-white/5"><td class="p-4">Daily worksheet + check-in</td><td class="p-4 text-slate-600">—</td><td class="p-4">✓</td></tr>
+            <tr class="border-b border-white/5"><td class="p-4">Smart reminders</td><td class="p-4 text-slate-600">—</td><td class="p-4">✓</td></tr>
+            <tr class="border-b border-white/5"><td class="p-4">Personal dashboard + own CSV</td><td class="p-4">✓</td><td class="p-4">✓</td></tr>
+            <tr class="border-b border-white/5"><td class="p-4">Manager reports and analytics</td><td class="p-4 text-slate-600">—</td><td class="p-4">✓</td></tr>
+            <tr class="border-b border-white/5"><td class="p-4">Weekly timesheet approvals</td><td class="p-4 text-slate-600">—</td><td class="p-4">✓</td></tr>
+            <tr class="border-b border-white/5"><td class="p-4">Advanced exports</td><td class="p-4 text-slate-600">—</td><td class="p-4">✓</td></tr>
+            <tr><td class="p-4">Desktop app + widget</td><td class="p-4 text-slate-600">—</td><td class="p-4">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-14 max-w-4xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-black text-white mb-6">Frequently asked questions about pricing</h2>
+      <div class="space-y-3">
+        {faqs.map(faq => (
+          <details class="glass p-5 group">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-4">
+              <span class="text-white font-semibold text-sm md:text-base">{faq.q}</span>
+              <span class="text-emerald-300 text-sm group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="text-slate-400 text-sm leading-relaxed mt-3">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="text-center mt-14 max-w-3xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-black text-white mb-3">Start free. Upgrade only when you need the manager view.</h2>
+      <p class="text-slate-400 text-sm md:text-base">No subscription. No per-seat fees. Your time data stays in your database.</p>
+      <div class="flex flex-wrap justify-center gap-3 mt-6">
+        <a href={STORE_URL} target="_blank" rel="noopener noreferrer" class="jk px-6 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-indigo-500 to-indigo-600 hover:opacity-90 transition-opacity" style="text-decoration:none">Add to Chrome — free</a>
+        <a href={CHECKOUT_URL} class="jk px-6 py-3 rounded-xl font-bold text-emerald-300 border border-emerald-400/25 hover:bg-emerald-400/10 transition-colors" style="text-decoration:none">Get the Team licence — $10</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify([pricingSchema, faqSchema])} />
+  <Footer />
+</Layout>

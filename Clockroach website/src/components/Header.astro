@@ -11,14 +11,15 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: "/setup", label: "Setup" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/setup", label: "Self-hosting" },
   { href: "/privacy", label: "Privacy" },
 ];
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 h-[60px] flex items-center px-4 md:px-6 bg-[#050913]/92 backdrop-blur-3xl border-b border-indigo-500/14">
+<header class="fixed top-0 left-0 right-0 z-50 h-[60px] flex items-center px-4 md:px-6 bg-[#0E1512]/92 backdrop-blur-3xl border-b border-indigo-500/14">
   <a href="/" class="hover:opacity-90 transition-opacity" style="text-decoration: none; display: flex; align-items: center;">
-    <ClockroachLogo h={30} />
+    <ClockroachLogo h={38} />
   </a>
   
   <!-- Navigation Links -->
@@ -30,8 +31,8 @@ const NAV_LINKS = [
           href={link.href} 
           class={`px-3 py-1.5 rounded-lg text-[0.8rem] font-semibold transition-all border ${
             active 
-              ? 'border-[#6366f1]/30 text-[#818cf8] bg-[#6366f1]/10' 
-              : 'border-transparent text-[#94a3b8] hover:text-slate-100 hover:bg-[#94a3b8]/10'
+              ? 'border-[#17B26A]/30 text-[#5FD39A] bg-[#17B26A]/10' 
+              : 'border-transparent text-[#9AA8A0] hover:text-slate-100 hover:bg-[#9AA8A0]/10'
           }`}
           style="text-decoration: none;"
         >
@@ -46,17 +47,17 @@ const NAV_LINKS = [
     <div class="flex items-center gap-2">
       <!-- Mini Analog Clock SVG -->
       <svg id="header-mini-clock" width="28" height="28" viewBox="0 0 28 28" class="shrink-0">
-        <circle cx="14" cy="14" r="13" fill="rgba(9,14,28,.9)" stroke="rgba(99,102,241,.5)" stroke-width="1.2"></circle>
+        <circle cx="14" cy="14" r="13" fill="rgba(19,28,23,.9)" stroke="rgba(23,178,106,.5)" stroke-width="1.2"></circle>
         {[0, 60, 120, 180, 240, 300].map(a => {
           const D2R = Math.PI / 180;
           const sx = Math.sin(a * D2R), cx2 = -Math.cos(a * D2R);
-          return <line x1={14 + 9 * sx} y1={14 + 9 * cx2} x2={14 + 11 * sx} y2={14 + 11 * cx2} stroke="rgba(99,102,241,.4)" stroke-width="1"></line>;
+          return <line x1={14 + 9 * sx} y1={14 + 9 * cx2} x2={14 + 11 * sx} y2={14 + 11 * cx2} stroke="rgba(23,178,106,.4)" stroke-width="1"></line>;
         })}
         <!-- Hands (dynamically rotated by client script) -->
-        <line id="mini-hour-hand" x1="14" y1="14" x2="14" y2="7" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" transform="rotate(0 14 14)"></line>
-        <line id="mini-minute-hand" x1="14" y1="14" x2="14" y2="5" stroke="#a5b4fc" stroke-width="1.3" stroke-linecap="round" transform="rotate(0 14 14)"></line>
-        <line id="mini-second-hand" x1="14" y1="14" x2="14" y2="3" stroke="#10b981" stroke-width="0.8" stroke-linecap="round" transform="rotate(0 14 14)"></line>
-        <circle cx="14" cy="14" r="2" fill="#6366f1"></circle>
+        <line id="mini-hour-hand" x1="14" y1="14" x2="14" y2="7" stroke="#EFE3D0" stroke-width="2" stroke-linecap="round" transform="rotate(0 14 14)"></line>
+        <line id="mini-minute-hand" x1="14" y1="14" x2="14" y2="5" stroke="#D9A066" stroke-width="1.3" stroke-linecap="round" transform="rotate(0 14 14)"></line>
+        <line id="mini-second-hand" x1="14" y1="14" x2="14" y2="3" stroke="#17B26A" stroke-width="0.8" stroke-linecap="round" transform="rotate(0 14 14)"></line>
+        <circle cx="14" cy="14" r="2" fill="#17B26A"></circle>
       </svg>
       <!-- Digital Time -->
       <span id="mini-time-text" class="mn text-slate-400 text-[0.7rem] font-medium tracking-wider w-[90px] whitespace-nowrap tabular-nums">00:00:00 AM</span>
@@ -64,13 +65,13 @@ const NAV_LINKS = [
 
     <!-- CTA Button -->
     <a 
-      href="https://github.com" 
-      target="_blank" 
-      rel="noopener noreferrer" 
-      class="jk bgi px-4 py-1.5 rounded-lg font-bold text-white text-[0.8rem] transition-all bg-gradient-to-r from-indigo-500 to-indigo-600 shadow-lg hover:shadow-indigo-500/25 shrink-0"
+      href="https://chromewebstore.google.com/detail/clockroach/acnlacpclalmgflndfbgmnfdlgbgeeja"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="jk bgi px-4 py-1.5 rounded-lg font-bold text-[#0B1512] text-[0.8rem] transition-all bg-gradient-to-r from-indigo-500 to-indigo-600 shadow-lg hover:shadow-indigo-500/25 shrink-0"
       style="text-decoration: none;"
     >
-      Install Free ↗
+      Add to Chrome ↗
     </a>
   </div>
 </header>

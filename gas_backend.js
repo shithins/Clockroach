@@ -187,7 +187,7 @@ function getOrCreateSheet(ss, table) {
       'Projects': ['project_id', 'project_name', 'department', 'active'],
       'TaskPresets': ['task_id', 'task_name', 'department', 'active'],
       'Departments': ['department_id', 'department_name', 'parent_department'],
-      'TimeEntries': ['entry_id', 'employee_email', 'project_id', 'project_name', 'department', 'task_description', 'start_time', 'end_time', 'duration_minutes'],
+      'TimeEntries': ['entry_id', 'employee_email', 'project_id', 'project_name', 'department', 'task_description', 'start_time', 'end_time', 'duration_minutes', 'paused_seconds', 'paused_at'],
       'CompanySettings': ['setting_key', 'setting_value']
     };
     if (knownHeaders[table]) {

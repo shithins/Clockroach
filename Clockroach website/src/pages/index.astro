@@ -1,63 +1,104 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ClockroachSite from '../components/ClockroachSite';
+import { faqs } from '../data/faqs';
+
+const base = 'https://clockroach.work';
+const orgId = `${base}/#organization`;
+const websiteId = `${base}/#website`;
+const appId = `${base}/#software`;
+const faqId = `${base}/#faq`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": orgId,
+      "name": "Clockroach",
+      "url": base,
+      "logo": `${base}/favicon-1024.png`,
+      "sameAs": ["https://github.com/shithins/Clockroach"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      "url": base,
+      "name": "Clockroach",
+      "inLanguage": "en",
+      "publisher": { "@id": orgId }
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${base}/#webpage`,
+      "url": `${base}/`,
+      "name": "Free Time Tracker for Companies — Open Source | Clockroach",
+      "description": "Clockroach is a free time tracker for companies: an open-source, self-hosted Chrome extension that saves work hours to your own Supabase or Google Sheets.",
+      "isPartOf": { "@id": websiteId },
+      "about": { "@id": appId },
+      "primaryImageOfPage": `${base}/og-image.png`,
+      "inLanguage": "en",
+      "dateModified": "2026-12-05"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": appId,
+      "name": "Clockroach",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Time tracking",
+      "operatingSystem": "Chrome",
+      "softwareVersion": "2.0",
+      "url": base,
+      "dateModified": "2026-12-05",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "softwareHelp": `${base}/setup/`,
+      "privacyPolicy": `${base}/privacy/`,
+      "description": "Clockroach is a free time tracker for companies: an open-source, self-hosted Chrome extension that records work hours and writes every entry to the company's own Supabase database or Google Sheet.",
+      "publisher": { "@id": orgId },
+      "sameAs": ["https://github.com/shithins/Clockroach"],
+      "featureList": [
+        "Project and task time tracking",
+        "Pause and resume timers",
+        "Chrome side panel and always-on timer",
+        "Smart reminders",
+        "Daily worksheet and check-in",
+        "Weekly timesheet approvals",
+        "Manager reports and CSV export",
+        "Supabase and Google Sheets backends",
+        "Offline-safe time entries",
+        "Self-hosted and open source"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free for one workspace with unlimited employees; a $10 one-time Team licence adds unlimited workspaces, reports, worksheet, reminders, approvals and the desktop app. No subscription."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": faqId,
+      "mainEntity": faqs.map(faq => ({
+        "@type": "Question",
+        "name": faq.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.a
+        }
+      }))
+    }
+  ]
+};
 ---
 
-<Layout 
-  title="Free Time Tracker for Companies | Open-Source & Self-Hosted"
-  description="Clockroach is a free time tracker for companies — an open-source Chrome extension that connects to your own Supabase or Google Sheets. No third-party servers."
-  ogTitle="Clockroach – Free Time Tracker for Companies"
-  ogDescription="The free time tracker for companies that want to own their data. Open source, self-hosted, GDPR-ready. Connects directly to your Supabase or Google Sheets."
+<Layout
+  title="Free Time Tracker for Companies — Open Source | Clockroach"
+  description="Clockroach is a free time tracker for companies: an open-source, self-hosted Chrome extension that saves work hours to your own Supabase or Google Sheets."
+  ogTitle="Clockroach — free time tracker for companies"
+  ogDescription="Free, open-source and self-hosted: track work hours for unlimited employees and keep the data in your own Supabase or Google Sheets."
 >
-  <!-- React component runs purely on client-side for animated dashboard rendering -->
-  <ClockroachSite client:only="react" />
+  <ClockroachSite client:load />
 
-  <!-- AEO / SEO Structured Data for AI engines and Google Search -->
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Clockroach",
-        "headline": "The Free Time Tracker for Companies That Own Their Data",
-        "description": "Clockroach is a free time tracker for companies — an open-source Chrome extension that connects to your own Supabase or Google Sheets. No third-party servers.",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Chrome Browser",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is there a truly free time tracker for companies with no seat limits?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes — Clockroach is free and open source with no per-seat pricing, because there's no vendor infrastructure to fund."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does a self-hosted time tracker work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Instead of storing time entries on a company's servers, Clockroach writes each entry directly to a Supabase database or Google Sheet that you own and control."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is Clockroach GDPR-compliant?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Because time data is written directly to infrastructure you control, Clockroach avoids the third-party data-processing questions that come with most SaaS time trackers."
-            }
-          }
-        ]
-      }
-    ]
-  })} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
 </Layout>

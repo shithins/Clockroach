@@ -5,13 +5,13 @@ import Footer from '../components/Footer.astro';
 ---
 
 <Layout 
-  title="About Clockroach — Free Time Tracker for Companies (Self-Hosted)"
-  description="Learn why Clockroach was built: a free time tracker for companies that connects directly to your own Supabase or Google Sheets."
+  title="About Clockroach — Open-Source Time Tracker for Teams"
+  description="Why Clockroach exists: an open-source time tracker for companies that stores work hours in your own Supabase or Google Sheets, with no vendor middleman."
 >
   <Header activePage="about" />
   
   <!-- Subtle Background elements similar to homepage -->
-  <div class="fixed inset-0 z-0 opacity-60 pointer-events-none" style="background-image: linear-gradient(rgba(99,102,241,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.04) 1px,transparent 1px); background-size: 52px 52px;"></div>
+  <div class="fixed inset-0 z-0 opacity-60 pointer-events-none" style="background-image: linear-gradient(rgba(23,178,106,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(23,178,106,.04) 1px,transparent 1px); background-size: 52px 52px;"></div>
   <div class="fixed top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-500/5 blur-[120px] pointer-events-none z-0"></div>
   
   <main class="relative z-10 flex-1 max-w-4xl mx-auto px-6 pt-28 pb-16">
@@ -21,8 +21,8 @@ import Footer from '../components/Footer.astro';
     </div>
     
     <h1 class="text-4xl md:text-5xl font-black text-white leading-tight mb-8">
-      The Free Time Tracker <br/>
-      <span class="gi text-indigo-400">for Companies That Own Their Data</span>
+      An open-source time tracker <br/>
+      <span class="gi text-indigo-400">for companies that own their data</span>
     </h1>
 
     <div class="space-y-8 text-slate-400 font-light leading-relaxed text-[0.95rem]">
@@ -38,7 +38,7 @@ import Footer from '../components/Footer.astro';
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="glass p-6 space-y-3">
-          <div class="text-2xl">🔒</div>
+          <div class="text-[#17B26A]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg></div>
           <h3 class="font-bold text-white text-[1.1rem]">Direct Connections</h3>
           <p class="text-[0.85rem] text-slate-400">
             Clockroach links directly from your Chrome extension to your own database. We are never in the middle. Your Supabase URL and Google Sheets keys never touch any server but your own.
@@ -46,25 +46,28 @@ import Footer from '../components/Footer.astro';
         </div>
         
         <div class="glass p-6 space-y-3">
-          <div class="text-2xl">⚡</div>
+          <div class="text-[#D9A066]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
           <h3 class="font-bold text-white text-[1.1rem]">High Performance</h3>
           <p class="text-[0.85rem] text-slate-400">
-            Built with pure, lightweight vanilla JS in the extension and optimized static builds for pages. It uses less than 2MB of memory and syncs logs in under 100ms.
+            The extension is built with lightweight vanilla JavaScript and talks directly to the database you choose, so there is no extra service between your team and its time records.
           </p>
         </div>
       </div>
 
       <section class="glass p-6 md:p-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-2 mn text-indigo-300">Open Source & Free Forever</h2>
+        <h2 class="text-xl font-bold text-white mb-2 mn text-indigo-300">Open source, one-time licence</h2>
         <p>
           Clockroach is open-source. Anyone can audit the Chrome Extension files, examine the Google Apps Script connector, or look at the Supabase schema setup.
         </p>
         <p>
-          Because there are no middlemen servers to maintain, there is no subscription fee, no user limits, and no payload restrictions.
+          Because there are no middlemen servers to maintain, the pricing is simple: the Chrome extension is free for unlimited employees, and a $10 one-time Team licence adds manager reports, approvals and the desktop app. No monthly subscription and no per-seat fees.
         </p>
       </section>
 
       <section class="p-6 text-center space-y-4">
+        <p class="text-[0.85rem]">
+          Read the <a href="/setup" class="text-indigo-400 hover:underline">self-hosted time tracker setup guide</a> or see <a href="/pricing" class="text-indigo-400 hover:underline">pricing for companies</a>.
+        </p>
         <h2 class="text-lg font-bold text-white mn">Created by theblackit.com</h2>
         <p class="text-[0.85rem] max-w-lg mx-auto">
           Clockroach is built and maintained by <a href="https://theblackit.com" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">theblackit.com</a>. We build developer tooling and privacy-focused business solutions.

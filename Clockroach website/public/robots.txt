@@ -1,0 +1,19 @@
+# Clockroach — https://clockroach.work
+User-agent: *
+Allow: /
+
+# Search + AI answer engines are welcome.
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+
+Sitemap: https://clockroach.work/sitemap.xml

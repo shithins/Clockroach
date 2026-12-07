@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join a Clockroach workspace</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="35" r="24" stroke="#F2F5F2" stroke-width="5"/><g stroke="#F2F5F2" stroke-width="4.5" stroke-linecap="round" fill="none"><path d="M24 15 C21 9 16 6 11 7"/><path d="M40 15 C43 9 48 6 53 7"/></g><circle cx="10" cy="6.5" r="2.6" fill="#F2F5F2"/><circle cx="54" cy="6.5" r="2.6" fill="#F2F5F2"/><path d="M21 36 L29 44 L45 23" stroke="#17B26A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Clockroach
+    </a>
+    <nav><a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="https://github.com/shithins/Clockroach#readme">Docs</a></nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <span class="pill">Workspace invite</span>
+      <h1>Connecting your workspace…</h1>
+      <p class="lead" id="lead">Clockroach is connecting this browser to your team’s workspace.</p>
+    </div>
+
+    <div id="status" class="status" style="display:none;"></div>
+
+    <div id="fallback" class="section" style="display:none;">
+      <h2>Install Clockroach first</h2>
+      <p>The extension is not installed (or this browser cannot talk to it). Install it, then reopen this link.</p>
+      <p style="margin-top:14px;">
+        <a class="btn btn-primary" id="storeLink" target="_blank" rel="noopener">Add to Chrome</a>
+        <a class="btn btn-secondary" href="index.html">What is Clockroach?</a>
+      </p>
+      <div class="doc">
+        <p>If the button does not work, copy this invite code and paste it into the extension’s join screen:</p>
+        <div class="codebox mono" id="codeBox"></div>
+      </div>
+    </div>
+
+    <div id="done" class="section" style="display:none;">
+      <h2>Workspace connected</h2>
+      <p>Click the Clockroach icon in your Chrome toolbar to confirm the workspace and sign in.</p>
+      <p style="margin-top:14px;"><button class="btn btn-secondary" onclick="window.close()">Close this tab</button></p>
+    </div>
+
+    <div class="section">
+      <div class="card">
+        <h3>Why a link instead of a code?</h3>
+        <p>The link is a one-time join token. Once connected, the workspace stays in your browser; future logins only need your email and password.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>Clockroach · Your data, your database.</footer>
+  <script>
+    (function () {
+      const EXTENSION_ID = 'acnlacpclalmgflndfbgmnfdlgbgeeja';
+      const STORE = 'https://chromewebstore.google.com/detail/clockroach/' + EXTENSION_ID;
+      document.getElementById('storeLink').href = STORE;
+
+      const hash = location.hash.replace(/^#/, '');
+      const code = hash.startsWith('join=') ? decodeURIComponent(hash.slice(5)) : decodeURIComponent(hash);
+      const status = document.getElementById('status');
+      const fail = document.getElementById('fallback');
+      const done = document.getElementById('done');
+      const codeBox = document.getElementById('codeBox');
+
+      if (!code) {
+        status.style.display = 'block';
+        status.className = 'status error';
+        status.textContent = 'This invite link is missing its workspace code. Ask your admin for a new link.';
+        return;
+      }
+      codeBox.textContent = code;
+
+      function showFallback(message) {
+        status.style.display = 'block';
+        status.className = 'status error';
+        status.textContent = message;
+        fail.style.display = 'block';
+      }
+
+      if (!window.chrome || !chrome.runtime || !chrome.runtime.sendMessage) {
+        showFallback('Clockroach is not installed in this browser profile.');
+        return;
+      }
+
+      try {
+        chrome.runtime.sendMessage(EXTENSION_ID, { type: 'clockroach:workspace', code }, function (response) {
+          if (chrome.runtime.lastError || !response || !response.ok) {
+            showFallback('Clockroach could not be reached. Make sure it is installed and enabled.');
+            return;
+          }
+          status.style.display = 'block';
+          status.className = 'status';
+          status.textContent = 'Connected. Opening instructions…';
+          done.style.display = 'block';
+          document.getElementById('lead').textContent = 'This browser is now linked to your workspace.';
+        });
+      } catch (err) {
+        showFallback('Your browser blocked the handoff. Use the invite code below instead.');
+      }
+    })();
+  </script>
+</body>
+</html>

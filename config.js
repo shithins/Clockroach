@@ -4,6 +4,19 @@ const DEFAULT_BACKEND = ''; // Options: '', 'sheets', 'supabase'
 const DEFAULT_SUPABASE_URL = ''; // Your Supabase URL
 const DEFAULT_SUPABASE_ANON_KEY = ''; // Your Supabase Anon Key
 
+// ---------- LICENSING & PRICING ----------
+// Public key for offline license verification (ECDSA P-256, JWK).
+// The matching private key stays offline in tools/license/ and is never shipped.
+const LICENSE_PUBLIC_KEY = {
+  kty: 'EC',
+  crv: 'P-256',
+  x: 'F9oTtcSA6wxe4-cUl6cxtHVAcQSqQ52pE2FgC5Z956Y',
+  y: 'N3t-jOkLStuzwXO7HwJjAYgA8-XxhlIsApYsqc-798I'
+};
+const PRICING_URL = 'https://clockroach.work/pricing';
+const JOIN_BASE_URL = 'https://clockroach.work/join';
+const RESET_PASSWORD_URL = 'https://clockroach.work/reset-password.html';
+
 // ---------- GOOGLE API CONNECTOR LAYER ----------
 
 const GoogleAPI = {
@@ -221,6 +234,29 @@ const SupabaseAPI = {
     return await res.json();
   },
 
+  // 1.d Verify or bootstrap the employee record via a security-definer RPC.
+  registerEmployee: async function(url, key, token, email, name, department) {
+    const res = await fetch(`${url}/rest/v1/rpc/register_employee`, {
+      method: 'POST',
+      headers: {
+        'apikey': key,
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        p_email: email,
+        p_name: name || '',
+        p_department: department || ''
+      })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message || err.error_description || 'Could not register this email in the workspace.');
+    }
+    const data = await res.json();
+    return Array.isArray(data) ? data[0] : data;
+  },
+
   // 2. Sign up with email, password, name, and department
   signUp: async function(url, key, email, password, name, department) {
     // 2.a Sign up in Supabase Auth
@@ -247,61 +283,14 @@ const SupabaseAPI = {
       throw new Error('Sign up successful, but auto-login is disabled. Please ask your administrator to verify your email and activate your account.');
     }
 
-    // 2.b Verify employee in public.employees table
-    let employees = [];
-    try {
-      employees = await this.listAll(url, key, token, 'employees');
-    } catch (e) {
-      console.error('Failed to query employees table', e);
-    }
+    // 2.b Verify or bootstrap the employee record server-side.
+    const employee = await this.registerEmployee(url, key, token, email, name, department);
 
-    const emailLower = email.toLowerCase();
-    const existingEmp = employees.find(e => e.email.toLowerCase() === emailLower);
-
-    // Initial project setup: if there are no employee records, make them Admin Owner
-    if (employees.length === 0) {
-      const employeeId = Math.random().toString(36).substring(2, 10);
-      const newEmp = {
-        employee_id: employeeId,
-        email: email,
-        name: name || 'Admin Owner',
-        department: department || 'Development',
-        role: 'admin',
-        active: true
-      };
-      await this.insertRow(url, key, token, 'employees', newEmp);
-      return { 
-        token, 
-        refresh_token: signupData.refresh_token, 
-        expires_in: signupData.expires_in, 
-        employee: newEmp 
-      };
-    }
-
-    if (!existingEmp) {
-      throw new Error('Your email has not been added to this workspace. Please contact your administrator.');
-    }
-
-    const isActive = existingEmp.active === true || existingEmp.active === 'true' || existingEmp.active === 'TRUE';
-    if (!isActive) {
-      throw new Error('Your account is inactive. Please contact your administrator.');
-    }
-
-    // If a name was entered and it differs, update it in the database
-    if (name && name.trim() && existingEmp.name !== name.trim()) {
-      try {
-        existingEmp.name = name.trim();
-        await this.updateRow(url, key, token, 'employees', 'email', email, { name: name.trim() });
-      } catch (e) {
-        console.error('Failed to update employee name in DB', e);
-      }
-    }
-
-    return { 
-      token, 
-      refresh_token: signupData.refresh_token, 
-      expires_in: signupData.expires_in, 
-      employee: existingEmp 
+    return {
+      token,
+      refresh_token: signupData.refresh_token,
+      expires_in: signupData.expires_in,
+      employee
     };
   },
 
@@ -330,15 +319,17 @@ const SupabaseAPI = {
   },
 
   // 3.a Send password reset recovery email
-  resetPassword: async function(url, key, email) {
+  resetPassword: async function(url, key, email, redirectTo) {
     const recoverUrl = `${url}/auth/v1/recover`;
+    const body = { email };
+    if (redirectTo) body.redirect_to = redirectTo;
     const res = await fetch(recoverUrl, {
       method: 'POST',
       headers: {
         'apikey': key,
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ email })
+      body: JSON.stringify(body)
     });
     
     if (!res.ok) {

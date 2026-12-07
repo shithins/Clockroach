@@ -1,9 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Clockroach",
-  "version": "1.4",
-  "description": "Clockroach internal time tracking — timer, tasks, and admin reports.",
-  "permissions": ["storage", "alarms", "notifications"],
+  "version": "2.0.0",
+  "description": "Private, self-hosted time tracking — timer, tasks, daily plan, and admin reports.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "sidePanel"
+  ],
   "host_permissions": [
     "<all_urls>"
   ],
@@ -15,6 +20,40 @@
     "service_worker": "background.js"
   },
   "icons": {
-    "128": "icon.png"
-  }
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "overlay.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-timer": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "Start or stop the Clockroach timer"
+    }
+  },
+  "externally_connectable": {
+    "matches": [
+      "https://clockroach.work/*",
+      "https://www.clockroach.work/*"
+    ]
+  },
+  "minimum_chrome_version": "116"
 }

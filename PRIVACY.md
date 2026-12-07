@@ -1,50 +1,72 @@
-# Privacy Policy for Clockroach
+# Privacy Policy — Clockroach Self-Hosted Work Time Tracker
 
-Last updated: 2026-07-14
+Last updated: 2026-11-26
 
-Clockroach is committed to protecting your privacy. This Privacy Policy explains how data is handled by the Clockroach Chrome Extension.
+Clockroach is a Chrome extension that talks directly to a database your
+organisation owns. The Clockroach publisher does not receive, store, or sell
+your time-tracking data.
 
----
+## 1. What data the extension processes
 
-## 1. What Data We Process
+- **Account details**: your name, email address, department, and role, as
+  entered by your workspace administrator.
+- **Time entries**: project, task description, start/end time, duration, and
+  pause information.
+- **Daily worksheet** (optional, Supabase workspaces): task titles you plan for
+  the day and whether you marked them done. This is **personal by default**;
+  administrators cannot read worksheet content.
+- **Approvals**: when an admin approves a week, that entry records the approving
+  admin's email and a timestamp.
+- **Manager visibility**: managers can see time entries in their own department
+  (never other departments), and cannot edit employees, projects, or settings.
+- **Preferences**: theme, reminder settings, and the floating-timer toggle,
+  stored in Chrome's extension storage on your device.
+- **Authentication**: a Supabase session token if your workspace uses Supabase.
 
-Clockroach does **NOT** collect or store any of your data on our own servers. We do not run any backend telemetry, analytics trackers, or user profiling systems.
+## 2. Where data is stored
 
-To function as a time tracker, the extension processes the following information:
-* **Personally Identifiable Information (PII)**: Your Name and Email Address.
-* **Authentication Credentials**: Your workspace password (if using Supabase mode).
-* **User Activity**: Project names, task descriptions, timer start/end times, and duration logs.
+Clockroach has no backend of its own for time data. Everything is written
+directly to the database configured by your workspace administrator:
 
----
+- **Supabase**: your organisation's Supabase project.
+- **Google Sheets**: your organisation's spreadsheet, via its Apps Script Web
+  App.
 
-## 2. How Data Is Stored & Transmitted
+The extension only contacts that configured database. It does not route data
+through any Clockroach server or third-party analytics service.
 
-Clockroach operates under a **decentralized, client-side data architecture**. You choose and control where your team's logs are stored:
+## 3. Fonts and third-party requests
 
-* **Google Sheets Mode**: If configured by your administrator, your time logs are transmitted directly and securely to your organization's private Google Sheet via a Google Apps Script Web App trigger on Google's servers.
-* **Supabase Mode**: If configured by your administrator, your email, name, password, and time logs are stored and authenticated directly on your organization's private, self-hosted Supabase database instance.
+The extension bundles its fonts (Space Grotesk and IBM Plex Mono) locally. It
+does not load fonts, scripts, images, or analytics from third-party servers.
 
-No data is sent, shared, or leaked to the Clockroach developers or any third-party SaaS provider.
+## 4. Licensing
 
----
+Paid licences are verified **offline** with a public key shipped in the
+extension. Activating a licence does not send your email, licence key, or usage
+data anywhere.
 
-## 3. Third-Party Services
+## 5. Reminders and notifications
 
-This extension does not route data through any third-party analytics or advertising services. Depending on your workspace configuration, the extension communicates directly with:
-* **Google API & Apps Script** (subject to [Google's Privacy Policy](https://policies.google.com/privacy))
-* **Supabase** (subject to your organization's private hosting instance and [Supabase's Privacy Policy](https://supabase.com/privacy))
+Reminders are generated locally in the browser from your workspace settings and
+your own timer state. Notification content never leaves your device.
 
----
+## 6. Activity and surveillance
 
-## 4. Data Sharing & Retention
+Clockroach records time entries and short task descriptions only. It does not
+take screenshots, log keystrokes, monitor applications or URLs, track location,
+or measure idle time. The optional floating timer reads nothing from the page it
+appears on.
 
-* **Data Sharing**: We never share, sell, or rent your data.
-* **Data Retention**: Your time logs are retained in your organization's private Google Sheet or Supabase database database for as long as your workspace administrator decides. You must contact your workspace administrator to request deletion or modification of historical records.
+## 7. Data sharing and retention
 
----
+We never share, sell, or rent data. Your time logs remain in your
+organisation's database for as long as your administrator keeps them. Contact
+your workspace administrator for access, correction, or deletion. Removing a
+workspace from the extension deletes only the local connection, not the data.
 
-## 5. Contact Information
+## 8. Contact
 
-If you have questions about this Privacy Policy or how data is processed, please contact us at:
-* **Email**: shithin@example.com
-* **GitHub Repository**: [https://github.com/shithins/Clockroach](https://github.com/shithins/Clockroach)
+- Email: shithin@clockroach.work
+- Website: https://clockroach.work
+- Repository: https://github.com/shithins/Clockroach

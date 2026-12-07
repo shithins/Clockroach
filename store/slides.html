@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family:'Space Grotesk'; src:url('../fonts/space-grotesk-300_700.woff2') format('woff2'); font-weight:300 700; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1280px; height:800px; overflow:hidden; }
+  body {
+    background:#0B1512; color:#F2F5F2; font-family:'Space Grotesk',-apple-system,sans-serif;
+    padding:58px 72px; display:flex; flex-direction:column;
+  }
+  .top { display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; letter-spacing:-.02em; }
+  .top svg { width:26px; height:26px; }
+  .top .url { margin-left:auto; font-size:12px; color:#6C7A72; letter-spacing:.04em; }
+  .content { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:54px; align-items:center; }
+  .content.reverse { grid-template-columns:1.05fr .95fr; }
+  .pill { display:inline-flex; align-items:center; gap:8px; color:#17B26A; background:rgba(23,178,106,.1); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:600; }
+  h1 { font-size:58px; line-height:1.02; letter-spacing:-.035em; margin:18px 0 16px; max-width:560px; }
+  p.lead { font-size:20px; line-height:1.45; color:#9AA8A0; max-width:520px; }
+  ul { list-style:none; margin-top:26px; display:flex; flex-direction:column; gap:12px; font-size:16px; color:#C9D3CC; }
+  li::before { content:'✓'; color:#17B26A; margin-right:10px; font-weight:700; }
+  .art { display:flex; align-items:center; justify-content:center; }
+  .frame { border:1px solid rgba(244,242,236,.14); border-radius:18px; overflow:hidden; background:#0B1512; box-shadow:0 30px 80px rgba(0,0,0,.55); }
+  .frame img { display:block; width:100%; }
+  .popup .frame { width:320px; }
+  .admin .frame { width:680px; height:584px; }
+  .admin .frame img { width:680px; }
+  .side .frame { width:330px; }
+  .join .frame { width:280px; }
+  .caption { margin-top:14px; font-size:12px; color:#6C7A72; text-align:center; }
+  .footer { display:flex; justify-content:space-between; font-size:12px; color:#6C7A72; padding-top:14px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <svg viewBox="0 0 64 64" fill="none"><path d="M55.1 22.4 A25 25 0 1 1 41.6 8.9" stroke="#F2F5F2" stroke-width="5" stroke-linecap="round"/><path d="M22 36 L30 44 L51 15" stroke="#17B26A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  Clockroach
+  <span class="url">clockroach.work</span>
+</div>
+<div class="content" id="content"></div>
+<div class="footer"><span>Your data, your database.</span><span>Chrome extension · Chrome 114+</span></div>
+<script>
+const slides = {
+  1: `<div>
+        <span class="pill">Private by architecture</span>
+        <h1>Your hours.<br>Your database.</h1>
+        <p class="lead">Clockroach writes time entries straight into a Supabase project your company owns. No Clockroach cloud. No analytics. No per-seat fees.</p>
+        <ul><li>Pause, resume, switch tasks</li><li>Weekly reports + timesheet approvals</li><li>$2.99 once — not $9 per person, per month</li></ul>
+      </div>
+      <div class="art popup"><div class="frame"><img src="../brand/preview/popup-running.png"></div></div>`,
+  2: `<div>
+        <span class="pill">Admin</span>
+        <h1>Review a week<br>in one screen.</h1>
+        <p class="lead">Filter by person, project, department, or date. See hours by day, contributions by project, and approve the week.</p>
+        <ul><li>Live tracking status</li><li>CSV + PDF exports</li><li>Manager read-only views</li></ul>
+      </div>
+      <div class="art admin"><div><div class="frame"><img src="../brand/preview/admin-report-run.png"></div><div class="caption">Reports · chart · CSV</div></div></div>`,
+  3: `<div>
+        <span class="pill">Always in view</span>
+        <h1>The timer<br>stays with you.</h1>
+        <p class="lead">Keep the side panel open, pop out an always-on-top mini widget, or show a floating pill on the pages you work in.</p>
+        <ul><li>Side panel survives navigation</li><li>Widget floats above other apps</li><li>Floating pill is opt-in</li></ul>
+      </div>
+      <div class="art side"><div><div class="frame"><img src="../brand/preview/sidepanel-idle3.png"></div><div class="caption">Side panel + daily plan</div></div></div>`,
+  4: `<div>
+        <span class="pill">Onboarding</span>
+        <h1>Joining takes<br>one link.</h1>
+        <p class="lead">Admins share an invite link. Employees click it once, confirm the workspace, and sign in. No codes to paste on every login.</p>
+        <ul><li>Workspace remembered</li><li>Email prefilled</li><li>No third-party login</li></ul>
+      </div>
+      <div class="art join"><div class="frame"><img src="../brand/preview/popup-join.png"></div></div>`
+};
+const n = Number(new URLSearchParams(location.search).get('s') || 1);
+document.getElementById('content').innerHTML = slides[n];
+</script>
+</body>
+</html>

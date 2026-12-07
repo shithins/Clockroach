@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Clockroach"><title>Clockroach icon</title>
+<rect width="512" height="512" rx="112" fill="#0B1512"/><g transform="translate(51.00 51.00) scale(2.05)"><g fill="none" stroke="#EFE3D0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M100 13 C146 12 185 48 187 96 C189 145 152 185 103 187 C54 189 15 152 13 103 C11 54 50 14 100 13 Z"/><path d="M100 22 L100 32"/><path d="M178 100 L168 100"/><path d="M100 178 L100 168"/><path d="M22 100 L32 100"/><path d="M80 92 C66 86 54 88 40 98"/><path d="M78 132 C62 132 48 138 34 150"/>
+<path d="M120 92 C134 86 146 88 160 98"/><path d="M122 132 C138 132 152 138 166 150"/><path d="M100 82 C91 82 87 90 86 100 C83 124 85 152 92 166 C95 173 98 176 100 176 C102 176 105 173 108 166 C115 152 117 124 114 100 C113 90 109 82 100 82 Z"/><path d="M89 70 Q100 61 111 70 L110 83 Q100 90 90 83 Z"/><ellipse cx="100" cy="60" rx="11" ry="7"/>
+    </g>
+    <g fill="none" stroke="#17B26A" stroke-width="15" stroke-linecap="round"><path d="M93 50 C82 32 70 20 58 15"/><path d="M107 50 C118 32 130 20 142 15"/></g>
+    <circle cx="100" cy="100" r="3" fill="#17B26A"/></g></svg>

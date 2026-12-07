@@ -9,11 +9,15 @@ interface Props {
 }
 
 const { 
-	title = "Free Time Tracker for Companies | Open-Source & Self-Hosted", 
-	description = "Clockroach is a free time tracker for companies — an open-source Chrome extension that connects to your own Supabase or Google Sheets. No third-party servers.",
-	ogTitle = "Clockroach – Free Time Tracker for Companies",
-	ogDescription = "The free time tracker for companies that want to own their data. Open source, self-hosted, GDPR-ready. Connects directly to your Supabase or Google Sheets."
+	title = "Free Time Tracker for Companies — Open Source | Clockroach", 
+	description = "Clockroach is a free time tracker for companies: an open-source, self-hosted Chrome extension that saves work hours to your own Supabase or Google Sheets.",
+	ogTitle = "Clockroach — free time tracker for companies",
+	ogDescription = "Free, open-source and self-hosted: track work hours for unlimited employees and keep the data in your own Supabase or Google Sheets."
 } = Astro.props;
+
+const site = Astro.site ?? new URL('https://clockroach.work');
+const canonical = new URL(Astro.url.pathname, site).toString();
+const image = new URL('/og-image.png', site).toString();
 ---
 
 <!doctype html>
@@ -27,14 +31,24 @@ const {
 		<!-- SEO Meta Tags -->
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<meta name="robots" content="index,follow,max-image-preview:large" />
+		<meta name="theme-color" content="#0B1512" />
 		<meta property="og:title" content={ogTitle} />
 		<meta property="og:description" content={ogDescription} />
 		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:site_name" content="Clockroach" />
+		<meta property="og:image" content={image} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Clockroach — free time tracker for companies" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={ogTitle} />
 		<meta name="twitter:description" content={ogDescription} />
+		<meta name="twitter:image" content={image} />
 	</head>
-	<body class="bg-[#07091a] text-[#f1f5f9] min-h-screen flex flex-col">
+	<body class="bg-[#0B1512] text-[#F4F0E8] min-h-screen flex flex-col">
 		<slot />
 	</body>
 </html>

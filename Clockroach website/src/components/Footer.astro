@@ -6,12 +6,14 @@ interface Props {
 const { fixed = false } = Astro.props;
 ---
 
-<footer class={`jk border-t border-indigo-500/11 bg-[#050913]/94 backdrop-blur-md px-6 md:px-8 py-3 md:py-0 md:h-[42px] flex flex-col md:flex-row items-center justify-between gap-2 z-50 ${
+<footer class={`jk border-t border-indigo-500/11 bg-[#0E1512]/94 backdrop-blur-md px-6 md:px-8 py-3 md:py-0 md:h-[42px] flex flex-col md:flex-row items-center justify-between gap-2 z-50 ${
   fixed ? 'fixed bottom-0 left-0 right-0' : 'relative mt-auto w-full'
 }`}>
   <!-- Left Side -->
   <div class="mn text-slate-500 text-[0.62rem] md:text-[0.65rem] flex items-center gap-1.5 flex-wrap justify-center">
-    <span>© 2025 Clockroach</span>
+    <span>© 2026 Clockroach</span>
+    <span class="text-slate-800 hidden md:inline">·</span>
+    <span>Updated Dec 2026</span>
     <span class="text-slate-800 hidden md:inline">·</span>
     <span>A product by 
       <a 
@@ -28,8 +30,9 @@ const { fixed = false } = Astro.props;
   <!-- Right Side Links -->
   <div class="mn text-slate-500 text-[0.62rem] md:text-[0.65rem] flex gap-4 md:gap-[18px]">
     <a href="/privacy" class="hover:text-slate-300 transition-colors">Privacy</a>
-    <a href="/setup" class="hover:text-slate-300 transition-colors">Docs</a>
-    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">GitHub</a>
-    <a href="#" class="hidden md:inline hover:text-slate-300 transition-colors">Chrome Store</a>
+    <a href="/pricing" class="hover:text-slate-300 transition-colors">Pricing for companies</a>
+    <a href="/setup" class="hover:text-slate-300 transition-colors">Self-hosted setup</a>
+    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">Clockroach on GitHub</a>
+    <a href="/setup" class="hidden md:inline hover:text-slate-300 transition-colors">Install free tracker</a>
   </div>
 </footer>

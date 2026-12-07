@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Space Grotesk';src:url('../../fonts/space-grotesk-300_700.woff2') format('woff2');font-weight:300 700}
+:root{--paper:#F4F0E8;--ink:#231A14;--brown:#7A3B22;--muted:#6C6258;--green:#17B26A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Space Grotesk',-apple-system,sans-serif;padding:34px}
+.grid{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.card{background:#FBF8F1;border:1px solid #E0D8CA;border-radius:16px;padding:26px;width:430px;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
+.card.dark{background:#14100D;border-color:#2A211B;color:#F4F0E8}
+h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.card.dark h2{color:#9A8D80}
+.lock{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 0}
+.horizontal{flex-direction:row;align-items:center;gap:18px;justify-content:center}
+.word{font-weight:700;letter-spacing:-.035em;line-height:1}
+.word.serif{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:600;letter-spacing:-.02em}
+.word.grotesk{font-family:'Space Grotesk',sans-serif}
+.big{font-size:58px}.mid{font-size:38px}.small{font-size:22px}
+.tag{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.roach{stroke:var(--brown);fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.card.dark .roach{stroke:#E8D9C8}
+.roachO{display:inline-flex;align-items:center;justify-content:center;width:.74em;height:.74em;vertical-align:-.06em;margin:0 .015em}
+.roachO svg{width:100%;height:100%;stroke:var(--brown);fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.card.dark .roachO svg{stroke:#E8D9C8}
+.meta{display:flex;justify-content:space-between;align-items:end;border-top:1px solid #E0D8CA;padding-top:12px;margin-top:16px}
+.card.dark .meta{border-color:#2A211B}
+.idea{font-size:11px;color:var(--muted);max-width:270px;line-height:1.45}
+.card.dark .idea{color:#9A8D80}
+.sizes{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:10px}
+.sizes .s16 svg{width:16px;height:16px}.sizes .s32 svg{width:32px;height:32px}.sizes .s64 svg{width:64px;height:64px}
+.s16 svg,.s32 svg,.s64 svg{stroke:var(--brown);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card.dark .s16 svg,.card.dark .s32 svg,.card.dark .s64 svg{stroke:#E8D9C8}
+</style></head><body>
+<div class="grid">
+
+  <div class="card">
+    <h2>A — Naturalist specimen</h2>
+    <div class="lock">
+      <svg width="112" height="146" viewBox="0 0 200 260" class="roach">
+        <path d="M86 46 C70 24 48 10 22 8"/><path d="M114 46 C130 24 152 10 178 8"/>
+        <ellipse cx="100" cy="54" rx="17" ry="13"/>
+        <path d="M78 66 Q100 50 122 66 L118 92 Q100 104 82 92 Z"/>
+        <path d="M82 92 C70 120 68 190 84 224 Q100 244 116 224 C132 190 130 120 118 92 Q100 104 82 92 Z"/>
+        <path d="M100 96 L100 226"/>
+        <path d="M88 110 C78 150 80 190 92 218"/><path d="M112 110 C122 150 120 190 108 218"/>
+        <path d="M82 104 C64 98 48 100 36 110"/><path d="M78 140 C58 138 42 144 30 156"/><path d="M82 180 C64 184 50 194 42 208"/>
+        <path d="M118 104 C136 98 152 100 164 110"/><path d="M122 140 C142 138 158 144 170 156"/><path d="M118 180 C136 184 150 194 158 208"/>
+      </svg>
+      <div class="word serif big">Clockroach</div>
+      <div class="tag">Private time tracking</div>
+    </div>
+    <div class="meta"><div class="idea">A drawn specimen above a warm serif wordmark. Personal, editorial, memorable — a natural-history plate for time.</div><div class="sizes"><span class="s16"><svg viewBox="0 0 200 260"><path d="M86 46 C70 24 48 10 22 8"/><path d="M114 46 C130 24 152 10 178 8"/><ellipse cx="100" cy="54" rx="17" ry="13"/><path d="M82 92 C70 120 68 190 84 224 Q100 244 116 224 C132 190 130 120 118 92 Q100 104 82 92 Z"/><path d="M100 96 L100 226"/></svg></span><span class="s32"><svg viewBox="0 0 200 260"><path d="M86 46 C70 24 48 10 22 8"/><path d="M114 46 C130 24 152 10 178 8"/><ellipse cx="100" cy="54" rx="17" ry="13"/><path d="M82 92 C70 120 68 190 84 224 Q100 244 116 224 C132 190 130 120 118 92 Q100 104 82 92 Z"/><path d="M100 96 L100 226"/><path d="M78 140 C58 138 42 144 30 156"/><path d="M122 140 C142 138 158 144 170 156"/></svg></span></div></div>
+  </div>
+
+  <div class="card">
+    <h2>B — Perched on the wordmark</h2>
+    <div class="lock horizontal">
+      <svg width="74" height="96" viewBox="0 0 200 260" class="roach">
+        <path d="M86 46 C70 24 48 10 22 8"/><path d="M114 46 C130 24 152 10 178 8"/>
+        <ellipse cx="100" cy="54" rx="17" ry="13"/>
+        <path d="M78 66 Q100 50 122 66 L118 92 Q100 104 82 92 Z"/>
+        <path d="M82 92 C70 120 68 190 84 224 Q100 244 116 224 C132 190 130 120 118 92 Q100 104 82 92 Z"/>
+        <path d="M100 96 L100 226"/>
+        <path d="M88 110 C78 150 80 190 92 218"/><path d="M112 110 C122 150 120 190 108 218"/>
+        <path d="M82 104 C64 98 48 100 36 110"/><path d="M78 140 C58 138 42 144 30 156"/><path d="M82 180 C64 184 50 194 42 208"/>
+        <path d="M118 104 C136 98 152 100 164 110"/><path d="M122 140 C142 138 158 144 170 156"/><path d="M118 180 C136 184 150 194 158 208"/>
+      </svg>
+      <div class="word grotesk big">Clockroach</div>
+    </div>
+    <div class="meta"><div class="idea">The roach walks beside a clean geometric wordmark. Safe, scalable, keeps the product name loud.</div><div class="sizes"><span class="s16"><svg viewBox="0 0 200 260"><path d="M86 46 C70 24 48 10 22 8"/><path d="M114 46 C130 24 152 10 178 8"/><ellipse cx="100" cy="54" rx="17" ry="13"/><path d="M82 92 C70 120 68 190 84 224 Q100 244 116 224 C132 190 130 120 118 92 Q100 104 82 92 Z"/><path d="M100 96 L100 226"/></svg></span><span class="s32"><svg viewBox="0 0 200 260"><path d="M86 46 C70 24 48 10 22 8"/><path d="M114 46 C130 24 152 10 178 8"/><ellipse cx="100" cy="54" rx="17" ry="13"/><path d="M82 92 C70 120 68 190 84 224 Q100 244 116 224 C132 190 130 120 118 92 Q100 104 82 92 Z"/><path d="M100 96 L100 226"/><path d="M78 140 C58 138 42 144 30 156"/><path d="M122 140 C142 138 158 144 170 156"/></svg></span></div></div>
+  </div>
+
+  <div class="card dark">
+    <h2>C — Roach in the O</h2>
+    <div class="lock">
+      <div class="word grotesk big" style="display:flex;align-items:center;letter-spacing:-.04em;">
+        <span>Cl</span><span class="roachO"><svg viewBox="0 0 100 100">
+          <circle cx="50" cy="56" r="27"/>
+          <path d="M38 30 C34 18 24 12 14 12"/><path d="M62 30 C66 18 76 12 86 12"/>
+          <circle cx="14" cy="12" r="2.6" fill="#7A3B22"/><circle cx="86" cy="12" r="2.6" fill="#7A3B22"/>
+          <path d="M27 48 C17 52 12 58 10 66"/><path d="M27 64 C18 70 14 76 14 84"/><path d="M73 48 C83 52 88 58 90 66"/><path d="M73 64 C82 70 86 76 86 84"/>
+        </svg></span><span>ckroach</span>
+      </div>
+      <div class="tag">Private time tracking</div>
+    </div>
+    <div class="meta"><div class="idea">The first “o” becomes a roach dial: clock, bug, and letter all at once. The cleverest, but the busiest at 16 px.</div><div class="sizes"><span class="s16" style="color:#9A8D80">wordmark only</span></div></div>
+  </div>
+
+  <div class="card">
+    <h2>A at small sizes</h2>
+    <div class="lock" style="gap:20px;flex-direction:row;align-items:flex-end;">
+      <div style="text-align:center"><svg width="64" height="83" viewBox="0 0 200 260" class="roach"><path d="M86 46 C70 24 48 10 22 8"/><path d="M114 46 C130 24 152 10 178 8"/><ellipse cx="100" cy="54" rx="17" ry="13"/><path d="M78 66 Q100 50 122 66 L118 92 Q100 104 82 92 Z"/><path d="M82 92 C70 120 68 190 84 224 Q100 244 116 224 C132 190 130 120 118 92 Q100 104 82 92 Z"/><path d="M100 96 L100 226"/><path d="M78 140 C58 138 42 144 30 156"/><path d="M122 140 C142 138 158 144 170 156"/></svg><div class="tag" style="margin-top:6px">64 px</div></div>
+      <div style="text-align:center"><svg width="32" height="42" viewBox="0 0 200 260" class="roach"><path d="M86 46 C70 24 48 10 22 8"/><path d="M114 46 C130 24 152 10 178 8"/><ellipse cx="100" cy="54" rx="17" ry="13"/><path d="M82 92 C70 120 68 190 84 224 Q100 244 116 224 C132 190 130 120 118 92 Q100 104 82 92 Z"/><path d="M100 96 L100 226"/></svg><div class="tag" style="margin-top:6px">32 px</div></div>
+      <div style="text-align:center"><svg width="16" height="21" viewBox="0 0 200 260" class="roach"><path d="M86 46 C70 24 48 10 22 8"/><path d="M114 46 C130 24 152 10 178 8"/><ellipse cx="100" cy="54" rx="17" ry="13"/><path d="M82 92 C70 120 68 190 84 224 Q100 244 116 224 C132 190 130 120 118 92 Q100 104 82 92 Z"/></svg><div class="tag" style="margin-top:6px">16 px</div></div>
+    </div>
+    <div class="meta"><div class="idea">The symbol needs a simplified small-size cut: antennae + body only, legs dropped below 32 px.</div></div>
+  </div>
+
+</div>
+</body></html>

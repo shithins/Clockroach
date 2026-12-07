@@ -1,47 +1,88 @@
-# Setup — get this running today
+# Self-Hosted Time Tracker Setup — Clockroach 2.0
 
-## 1. Google Sheet + Apps Script (10 minutes)
+Clockroach has no build step. The repository folder is the unpacked extension.
 
-1. Create a new Google Sheet (sheets.new).
-2. Extensions → Apps Script.
-3. Delete the default code, paste in the entire contents of `apps-script/Code.gs`.
-4. In the function dropdown at the top, select `initSheets`, click **Run**. Approve the permissions prompt.
-   - This creates all 5 tabs with headers + 2 sample employees, 2 sample projects, 3 sample tasks.
-   - **Go replace the sample employee emails** in the `Employees` tab with real ones (at least yourself, marked `admin`).
-5. Deploy → New deployment → gear icon → type: **Web app**.
-   - Execute as: **Me**
-   - Who has access: **Anyone**
-   - Deploy → copy the **Web app URL**.
+## 1. Load the extension
 
-## 2. Extension config (1 minute)
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. **Load unpacked** → select this repository folder.
+3. Pin the extension. Open it: you will see the join / sign-in screen.
 
-1. Open `extension/config.js`.
-2. Replace `PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE` with the Web app URL from step 1.5.
+## 2. Create a workspace (manager, Supabase — recommended)
 
-## 3. Load the extension in Chrome (2 minutes)
+1. Click **Set up a new workspace** in the popup.
+2. Choose **Supabase** and follow the in-app guide:
+   - Create a project at supabase.com.
+   - Open **SQL Editor** and run `supabase_schema.sql` **only for a brand-new
+     project**. For an existing workspace follow the upgrade section below.
+   - Open **Authentication → Providers → Email** and turn **Confirm email** off.
+   - Open **Project Settings → API** and copy the **Project URL** and the
+     **anon public key** into the wizard.
+3. Sign up in the extension with your admin email. The first account becomes
+   the workspace admin.
+4. Open **Admin Panel → Settings → License & Billing** and activate your
+   license (see below).
 
-1. Go to `chrome://extensions`.
-2. Enable **Developer mode** (top right).
-3. Click **Load unpacked** → select the `extension` folder.
-4. Pin the extension icon.
+## 3. Create a workspace (Google Sheets — legacy)
 
-## 4. Test it
+1. Copy the template spreadsheet linked in the popup.
+2. In the sheet: **Extensions → Apps Script**, paste `gas_backend.js`, save.
+3. **Deploy → New deployment → Web app**: Execute as **Me**, access
+   **Anyone**. Copy the Web App URL into the popup.
+4. Add employee emails in the `Employees` sheet (or via the admin panel).
 
-- Click the extension icon. It should detect your Chrome-signed-in email and greet you.
-  - If it says "no employee record found," add your email in the `Employees` tab (or via the Admin panel once one admin is in).
-- Pick a project, type a task, hit Start. Timer runs. Hit Stop.
-- If your role in the `Employees` sheet is `admin`, you'll see "Open Admin Panel" — click it to manage employees/projects/departments/tasks and run reports.
+Sheets workspaces are supported but do not offer the daily worksheet, and they
+have weaker authentication. Supabase is recommended.
 
-## Known shortcuts (for speed today — harden before wider rollout)
+## 4. Invite employees
 
-- **Login isn't a real OAuth flow.** It uses `chrome.identity.getProfileUserInfo`, which just reads the email of whoever's signed into Chrome — it does not produce a verifiable token, and the email is sent to the API as plain text. A technically savvy person could edit the extension's local code to claim a different email. Fine for a small trusted internal pilot; before a wider rollout, swap this for a real OAuth token that the Apps Script backend verifies server-side.
-- **No yearly archiving yet** — fine at your current scale, but add a trigger to split `TimeEntries` into yearly tabs before the sheet gets into the tens of thousands of rows.
-- **Notifications are basic** — checks every 30 min while a timer's open, alerts past 2 hours. No email backup yet for closed-browser cases.
-- **No edit forms for employees/projects yet** — Admin panel supports add + delete, not inline edit. Quick to add later if needed.
+- **Supabase**: open the Admin Panel and copy the **Workspace Invite Code**
+  from the sidebar. Send it with the install link. The employee pastes it once;
+  the workspace is remembered and later logins are email + password only.
+- **Google Sheets**: send the Web App URL; employees paste it once.
 
-## What's NOT built yet (from the original plan, deliberately deferred)
+## 5. License (unlimited employees)
 
-- Editing existing employees/projects/tasks (only add/delete right now)
-- Nightly email backup for forgotten timers
-- Yearly data archiving script
-- Per-employee date-range breakdown drill-down in reports (you get totals by employee and by project, filtered by date — cross-tabbing both at once is a 15-minute follow-up if you need it)
+The Chrome extension is free for one workspace with unlimited employees. A
+one-time $10 Team licence adds manager reports, daily worksheet, smart
+reminders, timesheet approvals, advanced exports and the desktop app. Team
+includes unlimited workspaces.
+
+```bash
+# once: generate the signing keypair (private key stays local)
+node tools/license/keygen.js
+
+# issue a key for a buyer
+node tools/license/issue.js --plan pro --email buyer@example.com
+```
+
+Paste the key into **Admin Panel → Settings → License & Billing**. Verification
+is offline; nothing is sent to a server.
+
+## 6. Optional: always-on timer
+
+- Click the panel icon in the popup header to open the **side panel**.
+- In the side panel, **Pop out — always on top** opens a Document
+  Picture-in-Picture mini widget (Chrome 116+). It stays above other apps while
+  Chrome is running.
+- Enable **Floating timer on web pages** in the popup to show a draggable pill
+  on sites you visit.
+
+## Upgrading an existing workspace (data-safe)
+
+Read `docs/DATA_SAFETY.md` first. Do **not** run `supabase_schema.sql` on an
+existing workspace.
+
+1. **Back up**: Supabase dashboard backup, or
+   `node tools/backup-supabase.mjs` (see `docs/DATA_SAFETY.md`).
+2. **Additive migration**: run `supabase_migrations.sql` in the SQL editor.
+   It only adds columns/functions/tables and is safe to re-run. The current
+   extension keeps working.
+3. **Deploy 2.0**: publish/update the extension and confirm every employee is
+   on 2.0 (`chrome://extensions`).
+4. **Security migration**: run `supabase_security.sql`. This tightens RLS and
+   should only happen after step 3 — the old extension's invite flow depends on
+   the older policies.
+5. Verify reports, entry counts, and one new login. Monitor for 24–48h.
+
+Release steps are in `docs/RELEASE_PROCESS.md`.

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Clockroach"><title>Clockroach</title><g fill="none" stroke="#6E3A24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M100 13 C146 12 185 48 187 96 C189 145 152 185 103 187 C54 189 15 152 13 103 C11 54 50 14 100 13 Z"/><path d="M100 22 L100 32"/><path d="M138 28 L133 37"/><path d="M166 54 L157 59"/><path d="M178 100 L168 100"/><path d="M166 146 L157 141"/><path d="M138 172 L133 163"/><path d="M100 178 L100 168"/><path d="M62 172 L67 163"/><path d="M34 146 L43 141"/><path d="M22 100 L32 100"/><path d="M34 54 L43 59"/><path d="M62 28 L67 37"/>
+    </g><g fill="none" stroke="#6E3A24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="100" cy="30" rx="15" ry="10"/>
+      <path d="M89 23 C78 12 62 6 48 5"/><path d="M111 23 C122 12 138 6 152 5"/>
+      <circle cx="95" cy="29" r="2" fill="#6E3A24"/><circle cx="105" cy="29" r="2" fill="#6E3A24"/>
+    </g><path d="M83 84 C70 78 58 80 44 90"/><path d="M78 112 C62 110 48 116 34 128"/><path d="M84 146 C70 152 58 160 50 174"/>
+<path d="M117 84 C130 78 142 80 156 90"/><path d="M122 112 C138 110 152 116 166 128"/><path d="M116 146 C130 152 142 160 150 174"/>
+    <g fill="none" stroke="#17B26A" stroke-width="6" stroke-linecap="round"><path d="M100 100 L99 66"/><path d="M100 100 L131 113"/></g>
+    <circle cx="100" cy="100" r="3.4" fill="#17B26A"/></svg>

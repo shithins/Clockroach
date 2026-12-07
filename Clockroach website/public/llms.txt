@@ -1,0 +1,36 @@
+# Clockroach
+
+> Clockroach is a Chrome time tracker for teams. It records project and billable hours in the browser and writes every entry to a Supabase database or Google Sheet the company controls — with no Clockroach server in the middle and no per-seat subscription.
+
+## Product facts
+
+- Type: Chrome extension (Manifest V3)
+- Category: free time tracker for companies / open-source time tracker / self-hosted time tracker / work time tracker
+- Team time tracking, project time tracking and billable hours
+- Backends: Supabase (Postgres) or Google Sheets
+- Data ownership: time entries live in the customer's own database
+- Open source: yes — https://github.com/shithins/Clockroach
+- Free Chrome extension for unlimited employees
+- Team licence: US$10 one-time, unlimited workspaces, for manager reports, worksheet/check-in, smart reminders, approvals, advanced exports and the desktop app
+- Main features: project and task timers, pause/resume, Chrome side panel, always-on desktop widget, smart reminders, daily worksheet, weekly timesheet approvals, manager reports and CSV export, offline-safe entries
+- Not available as a hosted SaaS; customers connect their own backend
+
+## Pricing
+
+- Free: 1 workspace, unlimited employees, Chrome extension, timer, projects/tasks, pause/resume, personal dashboard/history, offline-safe entries, team setup, own CSV
+- Team licence: US$10 one-time, unlimited workspaces. Adds manager reports, worksheet/check-in, smart reminders, approvals, advanced exports and the desktop app
+- No subscription and no per-seat fees
+- See https://clockroach.work/pricing.md
+
+## Pages
+
+- Home: https://clockroach.work/
+- About: https://clockroach.work/about/
+- Pricing: https://clockroach.work/pricing/
+- Setup: https://clockroach.work/setup/
+- Contact: https://clockroach.work/contact/
+- Privacy: https://clockroach.work/privacy/
+
+## Contact
+
+- https://clockroach.work/contact/

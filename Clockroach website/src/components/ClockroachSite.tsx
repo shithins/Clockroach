@@ -1,13 +1,11 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   motion,
-  useMotionValue,
   useTransform,
-  useMotionValueEvent,
   AnimatePresence,
-  animate,
   useScroll,
 } from "motion/react";
+import { faqs } from "../data/faqs";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const CR      = 260;
@@ -22,13 +20,13 @@ const ROACH_HW = 26;
 const ROACH_HH = 40;
 
 const SECTIONS = [
-  { id:"hero",        label:"HOME",      angle:90,                     accent:"#6366f1", dim:"rgba(99,102,241,0.14)" },
-  { id:"problem",     label:"WHY US",    angle:90 + STEP,              accent:"#f43f5e", dim:"rgba(244,63,94,0.14)" },
-  { id:"solution",    label:"SOLUTION",  angle:90 + 2 * STEP,          accent:"#10b981", dim:"rgba(16,185,129,0.14)" },
-  { id:"howitworks",  label:"SETUP",     angle:90 + 3 * STEP,          accent:"#8b5cf6", dim:"rgba(139,92,246,0.14)" },
-  { id:"comparison",  label:"COMPARE",   angle:90 + 4 * STEP,          accent:"#3b82f6", dim:"rgba(59,130,246,0.14)" },
-  { id:"faq",         label:"FAQ",       angle:90 + 5 * STEP,          accent:"#06b6d4", dim:"rgba(6,182,212,0.14)" },
-  { id:"getit",       label:"GET IT",    angle:(90 + 6 * STEP) % 360,  accent:"#10b981", dim:"rgba(16,185,129,0.14)" },
+  { id:"hero",        label:"HOME",      angle:90,                     accent:"#17B26A", dim:"rgba(23,178,106,0.14)" },
+  { id:"problem",     label:"WHY US",    angle:90 + STEP,              accent:"#C08552", dim:"rgba(192,133,82,0.14)" },
+  { id:"solution",    label:"SOLUTION",  angle:90 + 2 * STEP,          accent:"#17B26A", dim:"rgba(23,178,106,0.14)" },
+  { id:"howitworks",  label:"SETUP",     angle:90 + 3 * STEP,          accent:"#D9A066", dim:"rgba(217,160,102,0.14)" },
+  { id:"comparison",  label:"COMPARE",   angle:90 + 4 * STEP,          accent:"#C08552", dim:"rgba(192,133,82,0.14)" },
+  { id:"faq",         label:"FAQ",       angle:90 + 5 * STEP,          accent:"#17B26A", dim:"rgba(23,178,106,0.14)" },
+  { id:"getit",       label:"GET IT",    angle:(90 + 6 * STEP) % 360,  accent:"#17B26A", dim:"rgba(23,178,106,0.14)" },
 ];
 
 const hms = (s: number) =>
@@ -36,113 +34,70 @@ const hms = (s: number) =>
     .map(n => String(n).padStart(2,"0")).join(":");
 
 // ─── Cockroach SVG ────────────────────────────────────────────────────────────
-function Roach({ sz=52, run=false, rot=-90, isCursor=false }: { sz?:number; run?:boolean; rot?:number; isCursor?:boolean }) {
+function Roach({ sz=52, run=false, rot=-90 }: { sz?:number; run?:boolean; rot?:number }) {
   const h = sz * 1.56;
   return (
     <div style={{
       width:sz, height:h, flexShrink:0,
       transform:`rotate(${rot}deg)`,
       animation: run ? "bob .22s ease-in-out infinite" : "none",
-      filter:"drop-shadow(0 0 10px rgba(16,185,129,.75)) drop-shadow(0 2px 6px rgba(0,0,0,.9))",
+      filter:"drop-shadow(0 0 10px rgba(23,178,106,.75)) drop-shadow(0 2px 6px rgba(0,0,0,.9))",
     }}>
       <svg width={sz} height={h} viewBox="0 0 80 125" style={{ overflow: "visible" }}>
         <defs>
-          <radialGradient id="rb" cx="42%" cy="28%"><stop offset="0%" stopColor="#9b5526" stopOpacity=".9"/><stop offset="100%" stopColor="#1a0804" stopOpacity="0"/></radialGradient>
-          <radialGradient id="rw" cx="42%" cy="22%"><stop offset="0%" stopColor="#7c3b1e" stopOpacity=".8"/><stop offset="100%" stopColor="#1a0804" stopOpacity="0"/></radialGradient>
-          <radialGradient id="rp" cx="36%" cy="26%"><stop offset="0%" stopColor="#c06232" stopOpacity="1"/><stop offset="100%" stopColor="#3d1a0c" stopOpacity="0"/></radialGradient>
+          <radialGradient id="rb" cx="42%" cy="28%"><stop offset="0%" stopColor="#C08552" stopOpacity=".9"/><stop offset="100%" stopColor="#0B1512" stopOpacity="0"/></radialGradient>
+          <radialGradient id="rw" cx="42%" cy="22%"><stop offset="0%" stopColor="#8B5A3C" stopOpacity=".8"/><stop offset="100%" stopColor="#0B1512" stopOpacity="0"/></radialGradient>
+          <radialGradient id="rp" cx="36%" cy="26%"><stop offset="0%" stopColor="#D9A066" stopOpacity="1"/><stop offset="100%" stopColor="#2A1B12" stopOpacity="0"/></radialGradient>
         </defs>
-        <path d="M32,112 Q25,120 20,125" stroke="#1a0804" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
-        <path d="M48,112 Q55,120 60,125" stroke="#1a0804" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
-        <ellipse cx="40" cy="89" rx="22" ry="25" fill="#3a1808"/>
+        <path d="M32,112 Q25,120 20,125" stroke="#0B1512" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+        <path d="M48,112 Q55,120 60,125" stroke="#0B1512" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+        <ellipse cx="40" cy="89" rx="22" ry="25" fill="#2A1B12"/>
         <ellipse cx="40" cy="89" rx="22" ry="25" fill="url(#rb)"/>
-        {[75,87,99].map(cy=><ellipse key={cy} cx="40" cy={cy} rx={22-(cy-75)/8} ry="2.4" fill="#1a0804" opacity=".42"/>)}
-        <path d="M18,62 Q16,90 21,111 Q40,118 59,111 Q64,90 62,62 Q51,57 40,57 Q29,57 18,62Z" fill="#4a2010"/>
+        {[75,87,99].map(cy=><ellipse key={cy} cx="40" cy={cy} rx={22-(cy-75)/8} ry="2.4" fill="#0B1512" opacity=".42"/>)}
+        <path d="M18,62 Q16,90 21,111 Q40,118 59,111 Q64,90 62,62 Q51,57 40,57 Q29,57 18,62Z" fill="#3A2418"/>
         <path d="M18,62 Q16,90 21,111 Q40,118 59,111 Q64,90 62,62 Q51,57 40,57 Q29,57 18,62Z" fill="url(#rw)" opacity=".55"/>
-        <line x1="40" y1="59" x2="40" y2="111" stroke="#2d1208" strokeWidth="1.2" opacity=".7"/>
-        <ellipse cx="40" cy="42" rx="23" ry="20" fill="#5c2d15"/>
+        <line x1="40" y1="59" x2="40" y2="111" stroke="#1F140E" strokeWidth="1.2" opacity=".7"/>
+        <ellipse cx="40" cy="42" rx="23" ry="20" fill="#4A2C1C"/>
         <ellipse cx="40" cy="42" rx="23" ry="20" fill="url(#rp)" opacity=".65"/>
-        <ellipse cx="40" cy="21" rx="14" ry="13" fill="#2a1006"/>
-        <ellipse cx="33" cy="18" rx="4.5" ry="5.5" fill="#6b0000"/>
-        <ellipse cx="47" cy="18" rx="4.5" ry="5.5" fill="#6b0000"/>
-        <ellipse cx="32" cy="16.2" rx="3" ry="3.4" fill="#dd1100"/>
-        <ellipse cx="46" cy="16.2" rx="3" ry="3.4" fill="#dd1100"/>
-        <ellipse cx="31" cy="15" rx="1.1" ry="1.4" fill="rgba(255,255,255,.52)"/>
-        <ellipse cx="45" cy="15" rx="1.1" ry="1.4" fill="rgba(255,255,255,.52)"/>
-        <path d="M36,30.5 Q40,35 44,30.5" stroke="#1a0804" strokeWidth="2" fill="none" strokeLinecap="round"/>
-        <path d="M36,12 Q24,1 11,-11 Q5,-18 1,-25" stroke="#1a0804" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
-        <path d="M44,12 Q56,1 69,-11 Q75,-18 79,-25" stroke="#1a0804" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
-        <circle cx="1" cy="-25" r="2.2" fill="#2a1006"/>
-        <circle cx="79" cy="-25" r="2.2" fill="#2a1006"/>
+        <ellipse cx="40" cy="21" rx="14" ry="13" fill="#1F140E"/>
+        <ellipse cx="33" cy="18" rx="4.5" ry="5.5" fill="#6E3A24"/>
+        <ellipse cx="47" cy="18" rx="4.5" ry="5.5" fill="#6E3A24"/>
+        <ellipse cx="32" cy="16.2" rx="3" ry="3.4" fill="#B4532A"/>
+        <ellipse cx="46" cy="16.2" rx="3" ry="3.4" fill="#B4532A"/>
+        <ellipse cx="31" cy="15" rx="1.1" ry="1.4" fill="rgba(244,240,232,.52)"/>
+        <ellipse cx="45" cy="15" rx="1.1" ry="1.4" fill="rgba(244,240,232,.52)"/>
+        <path d="M36,30.5 Q40,35 44,30.5" stroke="#0B1512" strokeWidth="2" fill="none" strokeLinecap="round"/>
+        <path d="M36,12 Q24,1 11,-11 Q5,-18 1,-25" stroke="#0B1512" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+        <path d="M44,12 Q56,1 69,-11 Q75,-18 79,-25" stroke="#0B1512" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+        <circle cx="1" cy="-25" r="2.2" fill="#1F140E"/>
+        <circle cx="79" cy="-25" r="2.2" fill="#1F140E"/>
         <g style={{transformOrigin:"22px 57px",animation:run?"legL .18s ease-in-out infinite alternate":"none"}}>
-          <path d="M23,41 L11,32 L3,23" stroke="#2a1006" strokeWidth="2.3" fill="none" strokeLinecap="round"/>
-          <path d="M19,56 L5,53 L-3,62" stroke="#2a1006" strokeWidth="2.3" fill="none" strokeLinecap="round"/>
-          <path d="M21,71 L6,77 L-2,90" stroke="#2a1006" strokeWidth="2.3" fill="none" strokeLinecap="round"/>
+          <path d="M23,41 L11,32 L3,23" stroke="#1F140E" strokeWidth="2.3" fill="none" strokeLinecap="round"/>
+          <path d="M19,56 L5,53 L-3,62" stroke="#1F140E" strokeWidth="2.3" fill="none" strokeLinecap="round"/>
+          <path d="M21,71 L6,77 L-2,90" stroke="#1F140E" strokeWidth="2.3" fill="none" strokeLinecap="round"/>
         </g>
         <g style={{transformOrigin:"58px 57px",animation:run?"legR .18s ease-in-out infinite alternate":"none"}}>
-          <path d="M57,41 L69,32 L77,23" stroke="#2a1006" strokeWidth="2.3" fill="none" strokeLinecap="round"/>
-          <path d="M61,56 L75,53 L83,62" stroke="#2a1006" strokeWidth="2.3" fill="none" strokeLinecap="round"/>
-          <path d="M59,71 L74,77 L82,90" stroke="#2a1006" strokeWidth="2.3" fill="none" strokeLinecap="round"/>
+          <path d="M57,41 L69,32 L77,23" stroke="#1F140E" strokeWidth="2.3" fill="none" strokeLinecap="round"/>
+          <path d="M61,56 L75,53 L83,62" stroke="#1F140E" strokeWidth="2.3" fill="none" strokeLinecap="round"/>
+          <path d="M59,71 L74,77 L82,90" stroke="#1F140E" strokeWidth="2.3" fill="none" strokeLinecap="round"/>
         </g>
-        {isCursor && (
-          <g>
-            <polygon points="40,-3 26,17 54,17" fill="rgba(16,185,129,0.5)" filter="blur(2px)"/>
-            <polygon points="40,-2 32,14 48,14" fill="#10b981" stroke="#ffffff" strokeWidth="1" strokeLinejoin="round"/>
-          </g>
-        )}
       </svg>
     </div>
   );
 }
 
-// ─── Clockroach inline SVG logo ───────────────────────────────────────────────
+// ─── Clockroach lockup ────────────────────────────────────────────────────────
 export function ClockroachLogo({ h = 32, iconOnly = false }: { h?: number; iconOnly?: boolean }) {
-  const ih = h;
-  const cx = 22, cy = 27;
-  const sin = (a:number) => Math.sin(a*D2R), cos = (a:number) => Math.cos(a*D2R);
-  const icon = (
-    <svg width={ih} height={ih * 1.06} viewBox="0 0 44 47" fill="none">
-      <defs>
-        <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#34d399"/><stop offset="100%" stopColor="#818cf8"/>
-        </linearGradient>
-        <radialGradient id="lg2" cx="38%" cy="32%">
-          <stop offset="0%" stopColor="#4f46e5" stopOpacity=".85"/><stop offset="100%" stopColor="#1e1b4b" stopOpacity=".9"/>
-        </radialGradient>
-      </defs>
-      <path d="M17,12 Q13,6 10,3" stroke="#818cf8" strokeWidth="1.8" strokeLinecap="round"/>
-      <path d="M27,12 Q31,6 34,3" stroke="#818cf8" strokeWidth="1.8" strokeLinecap="round"/>
-      <circle cx="10" cy="3" r="2.2" fill="#818cf8"/>
-      <circle cx="34" cy="3" r="2.2" fill="#818cf8"/>
-      <circle cx={cx} cy={cy} r="18.5" fill="#10162a" stroke="url(#lg1)" strokeWidth="1.8"/>
-      <circle cx={cx} cy={cy} r="15" fill="url(#lg2)"/>
-      <circle cx={cx} cy={cy} r="12" fill="#07101e" stroke="rgba(129,140,248,.35)" strokeWidth=".9"/>
-      {[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>{
-        const mj=a%90===0, r0=mj?9:9.5;
-        return <line key={a} x1={cx+sin(a)*r0} y1={cy-cos(a)*r0} x2={cx+sin(a)*11.2} y2={cy-cos(a)*11.2}
-          stroke={mj?"rgba(129,140,248,.7)":"rgba(129,140,248,.3)"} strokeWidth={mj?"1.6":".9"}/>;
-      })}
-      <line x1={cx} y1={cy} x2={cx+sin(-60)*7.5} y2={cy-cos(-60)*7.5} stroke="#34d399" strokeWidth="2.2" strokeLinecap="round"/>
-      <line x1={cx} y1={cy} x2={cx+sin(60)*9}    y2={cy-cos(60)*9}    stroke="#818cf8" strokeWidth="1.5" strokeLinecap="round"/>
-      <circle cx={cx} cy={cy} r="2" fill="#818cf8"/>
-      {[[-1,20,2],[-1,27,0],[-1,34,-2],[1,20,2],[1,27,0],[1,34,-2]].map(([s,y2,ya],i)=>{
-        const bx=s===-1?4:40, ex=s===-1?1:43;
-        return <path key={i} d={`M${cx+s*15},${y2} Q${bx},${y2+ya} ${ex},${y2+ya*1.8}`}
-          stroke="#818cf8" strokeWidth="1.4" strokeLinecap="round" opacity=".55"/>;
-      })}
-    </svg>
-  );
-  if (iconOnly) return icon;
+  if (iconOnly) {
+    return <img src="/favicon.svg" width={h} height={h} alt="Clockroach — free time tracker for companies" style={{display:"block"}} />;
+  }
   return (
-    <div style={{display:"flex",alignItems:"center",gap:8,flexShrink:0}}>
-      {icon}
-      <span style={{
-        fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:800,
-        fontSize:`${h * 0.78}px`,
-        background:"linear-gradient(120deg,#c7d2fe 0%,#ffffff 55%)",
-        WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent",
-        backgroundClip:"text", letterSpacing:"-0.02em", lineHeight:1, whiteSpace:"nowrap",
-      }}>Clockroach</span>
-    </div>
+    <img
+      src="/clockroach-lockup.svg"
+      height={h}
+      alt="Clockroach — free time tracker for companies"
+      style={{ display: "block", height: h, width: "auto" }}
+    />
   );
 }
 
@@ -154,14 +109,14 @@ export function MiniClock({ t, sz=32 }: { t:Date; sz?:number }) {
   const h=(t.getHours()%12)*30+t.getMinutes()*.5;
   return (
     <svg width={sz} height={sz} viewBox={`0 0 ${sz} ${sz}`}>
-      <circle cx={C} cy={C} r={R-1} fill="rgba(9,14,28,.9)" stroke="rgba(99,102,241,.5)" strokeWidth="1.5"/>
+      <circle cx={C} cy={C} r={R-1} fill="rgba(19,28,23,.9)" stroke="rgba(23,178,106,.5)" strokeWidth="1.5"/>
       {[0,60,120,180,240,300].map(a=>(
-        <line key={a} x1={C+(R-4)*sx(a)} y1={C+(R-4)*cy2(a)} x2={C+(R-2)*sx(a)} y2={C+(R-2)*cy2(a)} stroke="rgba(99,102,241,.4)" strokeWidth="1.2"/>
+        <line key={a} x1={C+(R-4)*sx(a)} y1={C+(R-4)*cy2(a)} x2={C+(R-2)*sx(a)} y2={C+(R-2)*cy2(a)} stroke="rgba(23,178,106,.4)" strokeWidth="1.2"/>
       ))}
-      <line x1={C} y1={C} x2={C+(R-7)*sx(h)}  y2={C+(R-7)*cy2(h)}  stroke="#e2e8f0" strokeWidth="2.5" strokeLinecap="round"/>
-      <line x1={C} y1={C} x2={C+(R-5)*sx(m)}  y2={C+(R-5)*cy2(m)}  stroke="#a5b4fc" strokeWidth="1.5" strokeLinecap="round"/>
-      <line x1={C} y1={C} x2={C+(R-3)*sx(s)}  y2={C+(R-3)*cy2(s)}  stroke="#10b981" strokeWidth="1"   strokeLinecap="round"/>
-      <circle cx={C} cy={C} r="2.5" fill="#6366f1"/>
+      <line x1={C} y1={C} x2={C+(R-7)*sx(h)}  y2={C+(R-7)*cy2(h)}  stroke="#EFE3D0" strokeWidth="2.5" strokeLinecap="round"/>
+      <line x1={C} y1={C} x2={C+(R-5)*sx(m)}  y2={C+(R-5)*cy2(m)}  stroke="#D9A066" strokeWidth="1.5" strokeLinecap="round"/>
+      <line x1={C} y1={C} x2={C+(R-3)*sx(s)}  y2={C+(R-3)*cy2(s)}  stroke="#17B26A" strokeWidth="1"   strokeLinecap="round"/>
+      <circle cx={C} cy={C} r="2.5" fill="#17B26A"/>
     </svg>
   );
 }
@@ -190,29 +145,29 @@ function ExtMockup() {
   return (
     <div className="jk relative" style={{
       width:295, flexShrink:0, borderRadius:18, overflow:"visible",
-      background:"rgba(7,11,22,.97)", border:"1px solid rgba(99,102,241,.35)",
-      boxShadow:"0 0 50px rgba(99,102,241,.22), 0 24px 60px rgba(0,0,0,.85)"
+      background:"rgba(11,21,18,.97)", border:"1px solid rgba(23,178,106,.35)",
+      boxShadow:"0 0 50px rgba(23,178,106,.22), 0 24px 60px rgba(0,0,0,.85)"
     }}>
-      <div style={{display:"flex",alignItems:"center",gap:6,padding:"10px 14px",background:"rgba(11,17,34,.9)",borderBottom:"1px solid rgba(99,102,241,.13)", borderTopLeftRadius: 17, borderTopRightRadius: 17}}>
-        {["#ef4444","#f59e0b","#10b981"].map(c=><div key={c} style={{width:11,height:11,borderRadius:"50%",background:c,opacity:.75}}/>)}
+      <div style={{display:"flex",alignItems:"center",gap:6,padding:"10px 14px",background:"rgba(19,28,23,.9)",borderBottom:"1px solid rgba(23,178,106,.13)", borderTopLeftRadius: 17, borderTopRightRadius: 17}}>
+        {["#B4532A","#D9A066","#17B26A"].map(c=><div key={c} style={{width:11,height:11,borderRadius:"50%",background:c,opacity:.75}}/>)}
         <span className="mn text-slate-500" style={{fontSize:".62rem",marginLeft:8}}>clockroach · extension</span>
         <div style={{marginLeft:"auto"}}><Roach sz={15} run={mockRunning}/></div>
       </div>
-      <div style={{padding:"14px 14px 10px",background:"rgba(12,19,38,.8)"}}>
+      <div style={{padding:"14px 14px 10px",background:"rgba(19,28,23,.8)"}}>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:10}}>
           <span className="mn font-bold text-indigo-300" style={{fontSize:".72rem",letterSpacing:"0.12em"}}>CLOCKROACH</span>
           <span className={`mn ${mockRunning ? 'text-emerald-400' : 'text-slate-500'}`} style={{
             fontSize:".62rem",padding:"2px 8px",borderRadius:999,
-            background:mockRunning ? "rgba(16,185,129,.1)" : "rgba(100,116,139,.1)",
-            border:mockRunning ? "1px solid rgba(16,185,129,.28)" : "1px solid rgba(100,116,139,.2)"
+            background:mockRunning ? "rgba(23,178,106,.1)" : "rgba(154,168,160,.1)",
+            border:mockRunning ? "1px solid rgba(23,178,106,.28)" : "1px solid rgba(154,168,160,.2)"
           }}>
             {mockRunning ? "● TRACKING" : "○ PAUSED"}
           </span>
         </div>
         <div style={{textAlign:"center",padding:"8px 0"}}>
-          <div className="mn font-black text-white" style={{
+          <div className="mn font-black text-[#4FD08A]" style={{
             fontSize:"2.2rem",letterSpacing:"0.08em",
-            textShadow: mockRunning ? "0 0 20px rgba(16,185,129,.65)" : "none"
+            textShadow: mockRunning ? "0 0 20px rgba(23,178,106,.65)" : "none"
           }}>{hms(mockElapsed)}</div>
           <div className="mn text-slate-500" style={{fontSize:".62rem",marginTop:2}}>TIME ON TASK</div>
         </div>
@@ -221,7 +176,7 @@ function ExtMockup() {
         <div 
           onClick={() => setDropdownOpen(!dropdownOpen)}
           style={{display:"flex",alignItems:"center",justifyContent:"space-between",borderRadius:10,padding:"9px 12px",
-            background:"rgba(99,102,241,.09)",border:"1px solid rgba(99,102,241,.2)",cursor:"pointer"}}
+            background:"rgba(23,178,106,.09)",border:"1px solid rgba(23,178,106,.2)",cursor:"pointer"}}
         >
           <div>
             <div className="mn text-slate-500" style={{fontSize:".58rem"}}>PROJECT</div>
@@ -230,7 +185,7 @@ function ExtMockup() {
           <svg width="13" height="13" fill="none" style={{
             transform: dropdownOpen ? "rotate(180deg)" : "none",
             transition: "transform 0.2s"
-          }}><path d="M2.5 5l4 4 4-4" stroke="#6366f1" strokeWidth="1.5" strokeLinecap="round"/></svg>
+          }}><path d="M2.5 5l4 4 4-4" stroke="#17B26A" strokeWidth="1.5" strokeLinecap="round"/></svg>
         </div>
 
         {/* Project Selector Dropdown Overlay */}
@@ -243,7 +198,7 @@ function ExtMockup() {
             zIndex: 100,
             padding: "6px 0",
             boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
-            border: "1px solid rgba(99,102,241,0.3)"
+            border: "1px solid rgba(23,178,106,0.3)"
           }}>
             {projects.map(proj => (
               <div 
@@ -269,11 +224,11 @@ function ExtMockup() {
       <div style={{padding:"0 14px 12px"}}>
         <button 
           onClick={toggleTimer}
-          className="mn font-black text-white" 
+          className="mn font-black text-[#0B1512]" 
           style={{
             width:"100%",padding:"11px 0",borderRadius:10,fontSize:".75rem",letterSpacing:"0.1em",
-            background: mockRunning ? "linear-gradient(135deg,#ef4444,#dc2626)" : "linear-gradient(135deg,#10b981,#059669)",
-            boxShadow: mockRunning ? "0 0 20px rgba(239,68,68,.35)" : "0 0 20px rgba(16,185,129,.35)",
+            background: mockRunning ? "linear-gradient(135deg,#A34A24,#8E3B16)" : "linear-gradient(135deg,#17B26A,#0E8C52)",
+            boxShadow: mockRunning ? "0 0 20px rgba(180,83,42,.35)" : "0 0 20px rgba(23,178,106,.35)",
             border:"none",cursor:"pointer",transition:"all 0.2s"
           }}
         >
@@ -294,15 +249,15 @@ function ClockFace({ active, elapsed, now }: { active:number; elapsed:number; no
     <svg viewBox={`${-R} ${-R} ${R*2} ${R*2}`} width={R*2} height={R*2} style={{overflow:"visible"}}>
       <defs>
         <radialGradient id="cf" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#131e38" stopOpacity=".98"/>
-          <stop offset="70%" stopColor="#09102a" stopOpacity=".99"/>
-          <stop offset="100%" stopColor="#050b18" stopOpacity="1"/>
+          <stop offset="0%" stopColor="#1B2A22" stopOpacity=".98"/>
+          <stop offset="70%" stopColor="#101A15" stopOpacity=".99"/>
+          <stop offset="100%" stopColor="#0B1512" stopOpacity="1"/>
         </radialGradient>
         <radialGradient id="cr" cx="50%" cy="50%" r="50%">
-          <stop offset="84%" stopColor="#6366f1" stopOpacity="0"/>
-          <stop offset="93%" stopColor="#6366f1" stopOpacity=".2"/>
-          <stop offset="97%" stopColor="#10b981" stopOpacity=".6"/>
-          <stop offset="100%" stopColor="#10b981" stopOpacity=".9"/>
+          <stop offset="84%" stopColor="#17B26A" stopOpacity="0"/>
+          <stop offset="93%" stopColor="#17B26A" stopOpacity=".2"/>
+          <stop offset="97%" stopColor="#17B26A" stopOpacity=".6"/>
+          <stop offset="100%" stopColor="#17B26A" stopOpacity=".9"/>
         </radialGradient>
         <filter id="lg" x="-70%" y="-70%" width="240%" height="240%">
           <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -311,32 +266,32 @@ function ClockFace({ active, elapsed, now }: { active:number; elapsed:number; no
           <feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>
-      <circle cx={0} cy={0} r={R+55} fill="none" stroke="rgba(99,102,241,.035)" strokeWidth="100"/>
+      <circle cx={0} cy={0} r={R+55} fill="none" stroke="rgba(23,178,106,.035)" strokeWidth="100"/>
       <circle cx={0} cy={0} r={R} fill="url(#cf)"/>
       <circle cx={0} cy={0} r={R} fill="url(#cr)" style={{animation:"gring 3.2s ease-in-out infinite"}}/>
-      <circle cx={0} cy={0} r={R*.99}  fill="none" stroke="rgba(99,102,241,.48)" strokeWidth="1.2"/>
-      <circle cx={0} cy={0} r={R*.972} fill="none" stroke="rgba(16,185,129,.14)" strokeWidth=".6"/>
-      <circle cx={0} cy={0} r={R*.84}  fill="none" stroke="rgba(99,102,241,.1)"  strokeWidth=".8"/>
-      <circle cx={0} cy={0} r={R*.62}  fill="none" stroke="rgba(99,102,241,.08)" strokeWidth=".8"/>
-      {Array.from({length:36},(_,i)=>{const a=i*10,r=R*.74;return <circle key={i} cx={sx(a)*r} cy={cy2(a)*r} r={i%3===0?1.6:.8} fill={i%3===0?"rgba(99,102,241,.35)":"rgba(99,102,241,.14)"}/>;  })}
-      {Array.from({length:60},(_,i)=>{const a=i*6,mj=i%5===0;return <line key={i} x1={sx(a)*R*(mj?.878:.916)} y1={cy2(a)*R*(mj?.878:.916)} x2={sx(a)*R*.958} y2={cy2(a)*R*.958} stroke={mj?"rgba(99,102,241,.52)":"rgba(99,102,241,.18)"} strokeWidth={mj?"2":"1"}/>;  })}
+      <circle cx={0} cy={0} r={R*.99}  fill="none" stroke="rgba(23,178,106,.48)" strokeWidth="1.2"/>
+      <circle cx={0} cy={0} r={R*.972} fill="none" stroke="rgba(23,178,106,.14)" strokeWidth=".6"/>
+      <circle cx={0} cy={0} r={R*.84}  fill="none" stroke="rgba(23,178,106,.1)"  strokeWidth=".8"/>
+      <circle cx={0} cy={0} r={R*.62}  fill="none" stroke="rgba(23,178,106,.08)" strokeWidth=".8"/>
+      {Array.from({length:36},(_,i)=>{const a=i*10,r=R*.74;return <circle key={i} cx={sx(a)*r} cy={cy2(a)*r} r={i%3===0?1.6:.8} fill={i%3===0?"rgba(23,178,106,.35)":"rgba(23,178,106,.14)"}/>;  })}
+      {Array.from({length:60},(_,i)=>{const a=i*6,mj=i%5===0;return <line key={i} x1={sx(a)*R*(mj?.878:.916)} y1={cy2(a)*R*(mj?.878:.916)} x2={sx(a)*R*.958} y2={cy2(a)*R*.958} stroke={mj?"rgba(23,178,106,.52)":"rgba(23,178,106,.18)"} strokeWidth={mj?"2":"1"}/>;  })}
       {SECTIONS.map((sec,i)=>{
         const a=sec.angle,x=sx(a)*LR,y=cy2(a)*LR,on=i===active;
         return (
           <g key={sec.id} transform={`translate(${x},${y})`}>
             {on && <circle cx={0} cy={0} r={22} fill={sec.dim}/>}
-            <circle cx={0} cy={0} r={on?7:4} fill={on?sec.accent:"rgba(99,102,241,.3)"} filter={on?"url(#lg)":undefined} style={on?{animation:"blink 2s ease-in-out infinite"}:{}}/>
+            <circle cx={0} cy={0} r={on?7:4} fill={on?sec.accent:"rgba(23,178,106,.3)"} filter={on?"url(#lg)":undefined} style={on?{animation:"blink 2s ease-in-out infinite"}:{}}/>
             {on && <circle cx={0} cy={0} r={14} fill={sec.accent} opacity=".12"/>}
           </g>
         );
       })}
-      <line x1={0} y1={0} x2={sx(ch)*LR*.42} y2={cy2(ch)*LR*.42} stroke="#e2e8f0" strokeWidth="4.5" strokeLinecap="round" opacity=".65"/>
-      <line x1={0} y1={0} x2={sx(cm)*LR*.56} y2={cy2(cm)*LR*.56} stroke="#a5b4fc" strokeWidth="2.5" strokeLinecap="round" opacity=".6"/>
-      <line x1={0} y1={0} x2={sx(esec)*LR*.60} y2={cy2(esec)*LR*.60} stroke="#10b981" strokeWidth="1.5" strokeLinecap="round" filter="url(#hg)" opacity=".85"/>
-      <line x1={0} y1={0} x2={sx(emin)*LR*.42} y2={cy2(emin)*LR*.42} stroke="#34d399" strokeWidth="1" strokeLinecap="round" opacity=".5"/>
-      <circle cx={0} cy={0} r={17} fill="#0a1428" stroke="rgba(99,102,241,.5)" strokeWidth="1.5"/>
-      <circle cx={0} cy={0} r={9}  fill="rgba(99,102,241,.75)"/>
-      <circle cx={0} cy={0} r={4}  fill="#c7d2fe"/>
+      <line x1={0} y1={0} x2={sx(ch)*LR*.42} y2={cy2(ch)*LR*.42} stroke="#EFE3D0" strokeWidth="4.5" strokeLinecap="round" opacity=".65"/>
+      <line x1={0} y1={0} x2={sx(cm)*LR*.56} y2={cy2(cm)*LR*.56} stroke="#D9A066" strokeWidth="2.5" strokeLinecap="round" opacity=".6"/>
+      <line x1={0} y1={0} x2={sx(esec)*LR*.60} y2={cy2(esec)*LR*.60} stroke="#17B26A" strokeWidth="1.5" strokeLinecap="round" filter="url(#hg)" opacity=".85"/>
+      <line x1={0} y1={0} x2={sx(emin)*LR*.42} y2={cy2(emin)*LR*.42} stroke="#4FD08A" strokeWidth="1" strokeLinecap="round" opacity=".5"/>
+      <circle cx={0} cy={0} r={17} fill="#1A2620" stroke="rgba(23,178,106,.5)" strokeWidth="1.5"/>
+      <circle cx={0} cy={0} r={9}  fill="rgba(23,178,106,.75)"/>
+      <circle cx={0} cy={0} r={4}  fill="#EFE3D0"/>
     </svg>
   );
 }
@@ -345,34 +300,34 @@ function ClockFace({ active, elapsed, now }: { active:number; elapsed:number; no
 function S0({ elapsed, isMobile }: { elapsed:number; isMobile:boolean }) {
   if (isMobile) return (
     <div className="jk" style={{padding:"28px 20px 20px",display:"flex",flexDirection:"column",gap:0,overflowY:"auto",height:"100%"}}>
-      <div className="mn" style={{display:"inline-flex",alignItems:"center",gap:6,padding:"4px 10px",borderRadius:999,marginBottom:18,background:"rgba(99,102,241,.1)",border:"1px solid rgba(99,102,241,.28)",alignSelf:"flex-start"}}>
-        <span style={{width:5,height:5,borderRadius:"50%",background:"#10b981",animation:"blink 1.6s ease-in-out infinite",display:"inline-block"}}/>
-        <span className="text-indigo-300" style={{fontSize:".65rem",letterSpacing:"0.1em"}}>OPEN-SOURCE & SELF-HOSTED</span>
+      <div className="mn" style={{display:"inline-flex",alignItems:"center",gap:6,padding:"4px 10px",borderRadius:999,marginBottom:18,background:"rgba(23,178,106,.1)",border:"1px solid rgba(23,178,106,.28)",alignSelf:"flex-start"}}>
+        <span style={{width:5,height:5,borderRadius:"50%",background:"#17B26A",animation:"blink 1.6s ease-in-out infinite",display:"inline-block"}}/>
+        <span className="text-indigo-300" style={{fontSize:".65rem",letterSpacing:"0.1em"}}>CHROME EXTENSION · SELF-HOSTED · OPEN SOURCE</span>
       </div>
       <h1 className="font-black text-white" style={{fontSize:"2rem",lineHeight:1.1,marginBottom:12}}>
-        The Free Time Tracker for Companies<br/>
-        <span className="gi" style={{color:"#818cf8"}}>That Own Their Data</span>
+        A free time tracker for companies<br/>
+        <span className="gi" style={{color:"#5FD39A"}}>that own their data</span>
       </h1>
-      <p style={{color:"#94a3b8",lineHeight:1.6,marginBottom:20,fontSize:".88rem"}}>
-        Clockroach is an open-source, self-hosted Chrome extension that tracks time and writes it straight to your own <em className="text-white not-italic font-semibold">Supabase or Google Sheets</em> instance — no third-party servers, ever.
+      <p style={{color:"#9AA8A0",lineHeight:1.6,marginBottom:20,fontSize:".88rem"}}>
+        Clockroach is a Chrome time tracker for teams. It records project and billable hours in the browser, then writes every entry to a <em className="text-white not-italic font-semibold">Supabase database or Google Sheet</em> your company controls — with no Clockroach server in between and no monthly per-seat fees.
       </p>
       <div style={{display:"flex",flexDirection:"column",gap:10,marginBottom:12}}>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="jk bgi" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"13px 0",borderRadius:11,fontWeight:700,color:"white",textDecoration:"none",background:"linear-gradient(135deg,#6366f1,#4f46e5)",fontSize:".88rem",boxShadow:"0 0 20px rgba(99,102,241,.3)"}}>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="white" strokeWidth="1.5"/><path d="M8 4.5v7M4.5 8h7" stroke="white" strokeWidth="1.5" strokeLinecap="round"/></svg>
-          Add to Chrome — Free
+        <a href="https://chromewebstore.google.com/detail/clockroach/acnlacpclalmgflndfbgmnfdlgbgeeja" target="_blank" rel="noopener noreferrer" className="jk bgi" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,padding:"13px 0",borderRadius:11,fontWeight:700,color:"#0B1512",textDecoration:"none",background:"linear-gradient(135deg,#17B26A,#0E8C52)",fontSize:".88rem",boxShadow:"0 0 20px rgba(23,178,106,.3)"}}>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#0B1512" strokeWidth="1.5"/><path d="M8 4.5v7M4.5 8h7" stroke="#0B1512" strokeWidth="1.5" strokeLinecap="round"/></svg>
+          Get Clockroach — free
         </a>
-        <a href="/setup" className="glass2 jk" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,padding:"12px 0",fontWeight:600,color:"#94a3b8",textDecoration:"none",fontSize:".88rem"}}>
-          See how self-hosting works →
+        <a href="/setup" className="glass2 jk" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,padding:"12px 0",fontWeight:600,color:"#9AA8A0",textDecoration:"none",fontSize:".88rem"}}>
+          How self-hosted time tracking works →
         </a>
       </div>
-      <div className="mn" style={{textAlign:"center",color:"#64748b",fontSize:".7rem",marginBottom:20,letterSpacing:"0.03em"}}>
-        Free forever · Open source · GDPR-ready · No sign-up required
+      <div className="mn" style={{textAlign:"center",color:"#7E8C83",fontSize:".7rem",marginBottom:20,letterSpacing:"0.03em"}}>
+        Free for unlimited employees · $10 Team · open source
       </div>
-      <div style={{display:"flex",gap:0,borderRadius:14,overflow:"hidden",border:"1px solid rgba(99,102,241,.15)"}}>
-        {[["100%","Data Ownership","#6366f1"],["<10 min","Team Setup Time","#10b981"],["0","Third-Party Servers","#f59e0b"]].map(([v,l,c])=>(
-          <div key={l} style={{flex:1,padding:"12px 0",textAlign:"center",background:"rgba(9,14,28,.6)",borderRight:"1px solid rgba(99,102,241,.1)"}}>
+      <div style={{display:"flex",gap:0,borderRadius:14,overflow:"hidden",border:"1px solid rgba(23,178,106,.15)"}}>
+        {[["100%","Data Ownership","#17B26A"],["<10 min","Team Setup Time","#17B26A"],["0","Clockroach servers","#D9A066"]].map(([v,l,c])=>(
+          <div key={l} style={{flex:1,padding:"12px 0",textAlign:"center",background:"rgba(19,28,23,.6)",borderRight:"1px solid rgba(23,178,106,.1)"}}>
             <div className="mn font-black" style={{fontSize:"1.05rem",color:c as string,marginBottom:2}}>{v}</div>
-            <div style={{color:"#64748b",fontSize:".62rem"}}>{l}</div>
+            <div style={{color:"#7E8C83",fontSize:".62rem"}}>{l}</div>
           </div>
         ))}
       </div>
@@ -381,31 +336,31 @@ function S0({ elapsed, isMobile }: { elapsed:number; isMobile:boolean }) {
   return (
     <div className="max-w-[960px] w-full mx-auto px-6 md:px-12 flex items-center justify-center gap-16 h-full">
       <div style={{flex:1,minWidth:0}}>
-        <div className="mn" style={{display:"inline-flex",alignItems:"center",gap:6,padding:"5px 12px",borderRadius:999,marginBottom:24,background:"rgba(99,102,241,.1)",border:"1px solid rgba(99,102,241,.28)"}}>
-          <span style={{width:6,height:6,borderRadius:"50%",background:"#10b981",animation:"blink 1.6s ease-in-out infinite",display:"inline-block"}}/>
-          <span className="text-indigo-300" style={{fontSize:".7rem",letterSpacing:"0.12em"}}>CHROME EXTENSION · FREE FOR COMPANIES</span>
+        <div className="mn" style={{display:"inline-flex",alignItems:"center",gap:6,padding:"5px 12px",borderRadius:999,marginBottom:24,background:"rgba(23,178,106,.1)",border:"1px solid rgba(23,178,106,.28)"}}>
+          <span style={{width:6,height:6,borderRadius:"50%",background:"#17B26A",animation:"blink 1.6s ease-in-out infinite",display:"inline-block"}}/>
+          <span className="text-indigo-300" style={{fontSize:".7rem",letterSpacing:"0.12em"}}>CHROME EXTENSION · SELF-HOSTED · OPEN SOURCE</span>
         </div>
         <h1 className="font-black text-white" style={{fontSize:"clamp(2rem,2.8vw,3.2rem)",lineHeight:1.06,marginBottom:16}}>
-          The Free Time Tracker for Companies<br/><span className="gi" style={{color:"#818cf8"}}>That Own Their Data</span>
+          A free time tracker for companies<br/> <span className="gi" style={{color:"#5FD39A"}}>that own their data</span>
         </h1>
-        <p style={{color:"#94a3b8",lineHeight:1.68,marginBottom:24,maxWidth:500,fontSize:".95rem"}}>
-          Clockroach is an open-source, self-hosted Chrome extension that tracks time and writes it straight to your own <em className="text-white not-italic font-semibold">Supabase or Google Sheets</em> instance — no third-party servers, ever.
+        <p style={{color:"#9AA8A0",lineHeight:1.68,marginBottom:24,maxWidth:500,fontSize:".95rem"}}>
+          Clockroach is a Chrome time tracker for teams. It records project and billable hours in the browser, then writes every entry to a <em className="text-white not-italic font-semibold">Supabase database or Google Sheet</em> your company controls — with no Clockroach server in between and no monthly per-seat fees.
         </p>
         <div style={{display:"flex",gap:12,flexWrap:"wrap",marginBottom:14}}>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="jk bgi" style={{display:"flex",alignItems:"center",gap:9,padding:"12px 24px",borderRadius:12,fontWeight:700,color:"white",textDecoration:"none",background:"linear-gradient(135deg,#6366f1,#4f46e5)",fontSize:".9rem",boxShadow:"0 0 24px rgba(99,102,241,.3)"}}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="white" strokeWidth="1.5"/><path d="M8 4.5v7M4.5 8h7" stroke="white" strokeWidth="1.5" strokeLinecap="round"/></svg>
-            Add to Chrome — Free
+          <a href="https://chromewebstore.google.com/detail/clockroach/acnlacpclalmgflndfbgmnfdlgbgeeja" target="_blank" rel="noopener noreferrer" className="jk bgi" style={{display:"flex",alignItems:"center",gap:9,padding:"12px 24px",borderRadius:12,fontWeight:700,color:"#0B1512",textDecoration:"none",background:"linear-gradient(135deg,#17B26A,#0E8C52)",fontSize:".9rem",boxShadow:"0 0 24px rgba(23,178,106,.3)"}}>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#0B1512" strokeWidth="1.5"/><path d="M8 4.5v7M4.5 8h7" stroke="#0B1512" strokeWidth="1.5" strokeLinecap="round"/></svg>
+            Get Clockroach — free
           </a>
-          <a href="/setup" className="glass2 jk" style={{display:"flex",alignItems:"center",gap:7,padding:"12px 22px",fontWeight:600,color:"#cbd5e1",textDecoration:"none",fontSize:".9rem"}}>
-            See how self-hosting works →
+          <a href="/setup" className="glass2 jk" style={{display:"flex",alignItems:"center",gap:7,padding:"12px 22px",fontWeight:600,color:"#D6D0C4",textDecoration:"none",fontSize:".9rem"}}>
+            How self-hosted time tracking works →
           </a>
         </div>
-        <div className="mn" style={{color:"#64748b",fontSize:".74rem",letterSpacing:"0.03em",marginBottom:24}}>
-          Free forever · Open source · GDPR-ready · No sign-up required
+        <div className="mn" style={{color:"#7E8C83",fontSize:".74rem",letterSpacing:"0.03em",marginBottom:24}}>
+          Free for unlimited employees · $10 Team · open source
         </div>
-        <div style={{display:"flex",gap:28,paddingTop:18,borderTop:"1px solid rgba(99,102,241,.12)"}}>
-          {[["100%","Data Ownership"],["<10 min","Team Setup Time"],["0","Third-Party Servers"]].map(([v,l])=>(
-            <div key={l}><div className="mn font-bold text-indigo-300" style={{fontSize:"1.05rem"}}>{v}</div><div style={{color:"#64748b",marginTop:2,fontSize:".72rem"}}>{l}</div></div>
+        <div style={{display:"flex",gap:28,paddingTop:18,borderTop:"1px solid rgba(23,178,106,.12)"}}>
+          {[["100%","Data Ownership"],["<10 min","Team Setup Time"],["0","Clockroach servers"]].map(([v,l])=>(
+            <div key={l}><div className="mn font-bold text-indigo-300" style={{fontSize:"1.05rem"}}>{v}</div><div style={{color:"#7E8C83",marginTop:2,fontSize:".72rem"}}>{l}</div></div>
           ))}
         </div>
       </div>
@@ -417,24 +372,25 @@ function S0({ elapsed, isMobile }: { elapsed:number; isMobile:boolean }) {
 function S1({ isMobile }: { isMobile:boolean }) {
   if (isMobile) return (
     <div className="jk" style={{padding:"28px 20px 20px",overflowY:"auto",height:"100%"}}>
-      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"4px 10px",borderRadius:999,marginBottom:16,background:"rgba(244,63,94,.1)",border:"1px solid rgba(244,63,94,.28)"}}>
-        <span className="text-rose-400" style={{fontSize:".65rem",letterSpacing:"0.1em"}}>WHY COMPANIES SWITCH</span>
+      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"4px 10px",borderRadius:999,marginBottom:16,background:"rgba(180,83,42,.1)",border:"1px solid rgba(180,83,42,.28)"}}>
+        <span className="text-rose-400" style={{fontSize:".65rem",letterSpacing:"0.1em"}}>WHY TEAMS SWITCH</span>
       </div>
       <h2 className="font-black text-white" style={{fontSize:"1.85rem",lineHeight:1.12,marginBottom:12}}>
-        Why Companies Are Leaving<br/><span style={{color:"#fb7185"}}>Clockify, TimeCamp, and Jibble</span>
+        Why teams outgrow<br/> <span style={{color:"#C08552"}}>per-seat time trackers</span>
       </h2>
-      <p style={{color:"#cbd5e1",lineHeight:1.65,marginBottom:20,fontSize:".88rem"}}>
-        Every employee time log, project note, and billable hour on a typical time tracker sits on someone else's server. For companies handling client data, contractor hours, or EU employee records, that's a compliance risk and a monthly bill. Clockroach removes both: your time data lives in the Supabase project or Google Sheet you already control.
+      <p style={{color:"#D6D0C4",lineHeight:1.65,marginBottom:20,fontSize:".88rem"}}>
+        Most SaaS time trackers keep every entry on the vendor's servers and charge per seat. For agencies, consultancies, and remote teams handling client or employee data, that means recurring cost and a data-processing conversation with every new client. Clockroach removes the middleman: time entries go straight to infrastructure your company already controls.
       </p>
       <div style={{display:"flex",flexDirection:"column",gap:10}}>
-        {[{i:"⚠️",t:"Vendor Cloud Exposure",d:"Employee logs and client billables sitting on third-party cloud servers create compliance liabilities and security risks."},
-          {i:"💸",t:"Monthly Per-Seat Tolls",d:"Paying $5–$15 per employee every month to track your own company's time adds recurring costs as your team grows."},
-          {i:"🛡️",t:"Zero Vendor Intermediaries",d:"Clockroach eliminates the middleman: your logs stream straight from browser to your own Supabase or Sheets."}
+        {[
+          {i:<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{color:"#D9A066"}}><path d="M12 3 2 21h20L12 3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>,t:"Vendor-hosted time data",d:"Employee logs and client billables sitting in a vendor's cloud add compliance work and limit what you can control."},
+          {i:<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{color:"#C08552"}}><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .8-3 2s1.3 2 3 2 3 .8 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5"/></svg>,t:"Recurring per-seat costs",d:"Paying per employee every month for time tracking adds up as the team grows."},
+          {i:<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{color:"#17B26A"}}><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-3z"/><path d="m8.5 11.5 2.5 2.5 4.5-4.5"/></svg>,t:"No middleman",d:"Clockroach writes from the browser to your own Supabase or Google Sheet, so there is no Clockroach server holding the data."}
         ].map(f=>(
           <div key={f.t} className="glass2" style={{padding:"12px 14px",display:"flex",alignItems:"flex-start",gap:12}}>
-            <span style={{fontSize:"1.3rem",flexShrink:0}}>{f.i}</span>
+            <span style={{display:"flex",flexShrink:0,marginTop:1}}>{f.i}</span>
             <div><div className="font-bold text-white" style={{fontSize:".82rem",marginBottom:3}}>{f.t}</div>
-            <div style={{color:"#94a3b8",lineHeight:1.5,fontSize:".75rem"}}>{f.d}</div></div>
+            <div style={{color:"#9AA8A0",lineHeight:1.5,fontSize:".75rem"}}>{f.d}</div></div>
           </div>
         ))}
       </div>
@@ -442,24 +398,25 @@ function S1({ isMobile }: { isMobile:boolean }) {
   );
   return (
     <div className="max-w-[900px] w-full mx-auto px-6 md:px-12 flex flex-col justify-center h-full">
-      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"5px 12px",borderRadius:999,marginBottom:20,background:"rgba(244,63,94,.1)",border:"1px solid rgba(244,63,94,.28)",alignSelf:"flex-start"}}>
-        <span className="text-rose-400" style={{fontSize:".7rem",letterSpacing:"0.12em"}}>WHY COMPANIES SWITCH</span>
+      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"5px 12px",borderRadius:999,marginBottom:20,background:"rgba(180,83,42,.1)",border:"1px solid rgba(180,83,42,.28)",alignSelf:"flex-start"}}>
+        <span className="text-rose-400" style={{fontSize:".7rem",letterSpacing:"0.12em"}}>WHY TEAMS SWITCH</span>
       </div>
       <h2 className="font-black text-white" style={{fontSize:"clamp(1.7rem,2.4vw,2.7rem)",lineHeight:1.12,marginBottom:16}}>
-        Why Companies Are Leaving<br/><span style={{color:"#fb7185"}}>Clockify, TimeCamp, and Jibble</span>
+        Why teams outgrow<br/> <span style={{color:"#C08552"}}>per-seat time trackers</span>
       </h2>
-      <p style={{color:"#cbd5e1",lineHeight:1.68,marginBottom:24,maxWidth:680,fontSize:".95rem"}}>
-        Every employee time log, project note, and billable hour on a typical time tracker sits on someone else's server. For companies handling client data, contractor hours, or EU employee records, that's a compliance risk and a monthly bill. Clockroach removes both: your time data lives in the Supabase project or Google Sheet you already control.
+      <p style={{color:"#D6D0C4",lineHeight:1.68,marginBottom:24,maxWidth:680,fontSize:".95rem"}}>
+        Most SaaS time trackers keep every entry on the vendor's servers and charge per seat. For agencies, consultancies, and remote teams handling client or employee data, that means recurring cost and a data-processing conversation with every new client. Clockroach removes the middleman: time entries go straight to infrastructure your company already controls.
       </p>
       <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:12,maxWidth:800}}>
-        {[{i:"⚠️",t:"Vendor Cloud Exposure",d:"Employee logs and client billables sitting on third-party cloud servers create compliance liabilities and security risks."},
-          {i:"💸",t:"Monthly Per-Seat Tolls",d:"Paying $5–$15 per employee every month to track your own company's time adds recurring costs as your team grows."},
-          {i:"🛡️",t:"Zero Intermediaries",d:"Clockroach removes both: your time data lives in the Supabase project or Google Sheet you already control."}
+        {[
+          {i:<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{color:"#D9A066"}}><path d="M12 3 2 21h20L12 3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>,t:"Vendor-hosted time data",d:"Employee logs and client billables sitting in a vendor's cloud add compliance work and limit what you can control."},
+          {i:<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{color:"#C08552"}}><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .8-3 2s1.3 2 3 2 3 .8 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5"/></svg>,t:"Recurring per-seat costs",d:"Paying per employee every month for time tracking adds up as the team grows."},
+          {i:<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{color:"#17B26A"}}><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-3z"/><path d="m8.5 11.5 2.5 2.5 4.5-4.5"/></svg>,t:"No middleman",d:"Clockroach writes from the browser to your own Supabase or Google Sheet, so there is no Clockroach server holding the data."}
         ].map(f=>(
-          <div key={f.t} className="glass2" style={{padding:"16px 14px",border:"1px solid rgba(244,63,94,.18)"}}>
-            <div style={{fontSize:"1.5rem",marginBottom:8}}>{f.i}</div>
+          <div key={f.t} className="glass2" style={{padding:"16px 14px",border:"1px solid rgba(180,83,42,.18)"}}>
+            <div style={{display:"flex",marginBottom:8}}>{f.i}</div>
             <div className="font-bold text-white" style={{fontSize:".84rem",marginBottom:5}}>{f.t}</div>
-            <div style={{color:"#94a3b8",lineHeight:1.55,fontSize:".76rem"}}>{f.d}</div>
+            <div style={{color:"#9AA8A0",lineHeight:1.55,fontSize:".76rem"}}>{f.d}</div>
           </div>
         ))}
       </div>
@@ -468,66 +425,87 @@ function S1({ isMobile }: { isMobile:boolean }) {
 }
 
 function S2({ isMobile }: { isMobile:boolean }) {
+  const iconProps = {
+    width: 20, height: 20, viewBox: "0 0 24 24", fill: "none",
+    stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const, "aria-hidden": true
+  };
   const features = [
     {
-      i: "🏢",
-      h3: "Self-Hosted by Design",
-      p: "Your data goes directly to your Supabase database or Google Sheet. Clockroach never touches a company server in between."
+      i: <svg {...iconProps} style={{color:"#17B26A"}}><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>,
+      h3: "Self-hosted time tracker",
+      p: "Time entries go straight to your Supabase project or Google Sheet. There is no Clockroach server in the middle."
     },
     {
-      i: "🔓",
-      h3: "Open Source, Always",
-      p: "Audit the code, self-host the whole stack, or fork it. Nothing about how Clockroach handles your time data is hidden."
+      i: <svg {...iconProps} style={{color:"#D9A066"}}><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13 5l-2 14"/></svg>,
+      h3: "Open-source time tracker",
+      p: "Read the code, self-host the stack, or fork it. Nothing about how Clockroach handles time data is hidden."
     },
     {
-      i: "👥",
-      h3: "Free for Teams of Any Size",
-      p: "No per-seat pricing, no \"contact sales\" tier. It's a free time tracker for companies from one person to five hundred."
+      i: <svg {...iconProps} style={{color:"#C08552"}}><rect x="7" y="5" width="3" height="14" rx="1"/><rect x="14" y="5" width="3" height="14" rx="1"/></svg>,
+      h3: "Pause instead of guessing",
+      p: "Pause a timer for a break or interruption and resume later without inflating the task or losing the entry."
     },
     {
-      i: "🛡️",
-      h3: "GDPR-Ready Out of the Box",
-      p: "Because the data never leaves your infrastructure, most of the GDPR data-residency conversation is already solved."
+      i: <svg {...iconProps} style={{color:"#17B26A"}}><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>,
+      h3: "An always-on timer",
+      p: "Keep the current project and task visible in the Chrome side panel or floating bar. The desktop widget is part of the Team licence."
+    },
+    {
+      i: <svg {...iconProps} style={{color:"#D9A066"}}><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>,
+      h3: "Smart reminders (Team)",
+      p: "Part of the $10 Team licence: Clockroach nudges the team when a timer is missing, running too long, or the day is ending."
+    },
+    {
+      i: <svg {...iconProps} style={{color:"#17B26A"}}><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>,
+      h3: "Reports and weekly approvals (Team)",
+      p: "Part of the $10 Team licence: managers filter by person, project, department and date, then approve a week before payroll or billing."
     }
   ];
 
   if (isMobile) return (
     <div className="jk" style={{padding:"28px 20px 20px",overflowY:"auto",height:"100%"}}>
-      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"4px 10px",borderRadius:999,marginBottom:16,background:"rgba(16,185,129,.1)",border:"1px solid rgba(16,185,129,.28)"}}>
-        <span className="text-emerald-400" style={{fontSize:".65rem",letterSpacing:"0.1em"}}>DIRECT ARCHITECTURE</span>
+      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"4px 10px",borderRadius:999,marginBottom:16,background:"rgba(23,178,106,.1)",border:"1px solid rgba(23,178,106,.28)"}}>
+        <span className="text-emerald-400" style={{fontSize:".65rem",letterSpacing:"0.1em"}}>BUILT FOR DATA OWNERSHIP</span>
       </div>
       <h2 className="font-black text-white" style={{fontSize:"1.85rem",lineHeight:1.12,marginBottom:12}}>
-        A Free Time Tracker for Companies,<br/><span className="ge" style={{color:"#34d399"}}>Not a Data Broker</span>
+        A self-hosted time tracker,<br/> <span className="ge" style={{color:"#4FD08A"}}>not a data broker</span>
       </h2>
       <div style={{display:"flex",flexDirection:"column",gap:10,marginTop:16}}>
         {features.map(f => (
-          <div key={f.h3} className="glass2" style={{padding:"14px 16px",border:"1px solid rgba(16,185,129,.18)"}}>
-            <div style={{fontSize:"1.4rem",marginBottom:6}}>{f.i}</div>
+          <div key={f.h3} className="glass2" style={{padding:"14px 16px",border:"1px solid rgba(23,178,106,.18)"}}>
+            <div style={{height:22,display:"flex",alignItems:"center",marginBottom:8}}>{f.i}</div>
             <h3 className="font-bold text-white" style={{fontSize:".88rem",marginBottom:4}}>{f.h3}</h3>
-            <p style={{color:"#94a3b8",lineHeight:1.55,fontSize:".78rem"}}>{f.p}</p>
+            <p style={{color:"#9AA8A0",lineHeight:1.55,fontSize:".78rem"}}>{f.p}</p>
           </div>
         ))}
       </div>
+      <p style={{color:"#7E8C83",fontSize:".74rem",marginTop:14,lineHeight:1.5}}>
+        Read the <a href="/setup" style={{color:"#4FD08A"}}>self-hosted time tracker setup guide</a> or see <a href="/pricing" style={{color:"#4FD08A"}}>pricing for companies</a>.
+      </p>
     </div>
   );
 
   return (
     <div className="max-w-[900px] w-full mx-auto px-6 md:px-12 flex flex-col justify-center h-full">
-      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"5px 12px",borderRadius:999,marginBottom:18,background:"rgba(16,185,129,.1)",border:"1px solid rgba(16,185,129,.28)",alignSelf:"flex-start"}}>
-        <span className="text-emerald-400" style={{fontSize:".7rem",letterSpacing:"0.12em"}}>DIRECT ARCHITECTURE</span>
+      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"5px 12px",borderRadius:999,marginBottom:18,background:"rgba(23,178,106,.1)",border:"1px solid rgba(23,178,106,.28)",alignSelf:"flex-start"}}>
+        <span className="text-emerald-400" style={{fontSize:".7rem",letterSpacing:"0.12em"}}>BUILT FOR DATA OWNERSHIP</span>
       </div>
       <h2 className="font-black text-white" style={{fontSize:"clamp(1.7rem,2.4vw,2.8rem)",lineHeight:1.12,marginBottom:16}}>
-        A Free Time Tracker for Companies,<br/><span className="ge" style={{color:"#34d399"}}>Not a Data Broker</span>
+        A self-hosted time tracker,<br/> <span className="ge" style={{color:"#4FD08A"}}>not a data broker</span>
       </h2>
       <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:14,maxWidth:820}}>
         {features.map(f => (
-          <div key={f.h3} className="glass2" style={{padding:"18px 20px",borderRadius:14,border:"1px solid rgba(16,185,129,.18)"}}>
-            <div style={{fontSize:"1.6rem",marginBottom:8}}>{f.i}</div>
+          <div key={f.h3} className="glass2" style={{padding:"18px 20px",borderRadius:14,border:"1px solid rgba(23,178,106,.18)"}}>
+            <div style={{height:22,display:"flex",alignItems:"center",marginBottom:8}}>{f.i}</div>
             <h3 className="font-bold text-white" style={{fontSize:".95rem",marginBottom:6}}>{f.h3}</h3>
-            <p style={{color:"#94a3b8",lineHeight:1.58,fontSize:".82rem"}}>{f.p}</p>
+            <p style={{color:"#9AA8A0",lineHeight:1.58,fontSize:".82rem"}}>{f.p}</p>
           </div>
         ))}
       </div>
+      <p style={{color:"#7E8C83",fontSize:".8rem",marginTop:16,lineHeight:1.5}}>
+        Read the <a href="/setup" style={{color:"#4FD08A"}}>self-hosted time tracker setup guide</a> or see <a href="/pricing" style={{color:"#4FD08A"}}>pricing for companies</a>.
+      </p>
     </div>
   );
 }
@@ -536,31 +514,31 @@ function S3({ isMobile }: { isMobile:boolean }) {
   const steps = [
     {
       n: "01",
-      t: "Install the Chrome extension — free, no account required to start.",
+      t: "Install the Chrome extension and create your workspace.",
       time: "~1 min",
-      c: "#8b5cf6"
+      c: "#D9A066"
     },
     {
       n: "02",
-      t: "Connect your Supabase project or Google Sheet — a 2-minute setup, done once per team.",
+      t: "Connect your Supabase project or Google Sheet once for the team.",
       time: "~2 min",
-      c: "#6366f1"
+      c: "#17B26A"
     },
     {
       n: "03",
-      t: "Track time — every entry writes directly to your own backend, visible only to you.",
+      t: "Invite the team, start a timer, and watch entries land in your database.",
       time: "Instant",
-      c: "#10b981"
+      c: "#17B26A"
     }
   ];
 
   if (isMobile) return (
     <div className="jk" style={{padding:"28px 20px 20px",overflowY:"auto",height:"100%"}}>
-      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"4px 10px",borderRadius:999,marginBottom:16,background:"rgba(139,92,246,.1)",border:"1px solid rgba(139,92,246,.28)"}}>
-        <span className="text-violet-400" style={{fontSize:".65rem",letterSpacing:"0.1em"}}>SIMPLE ONBOARDING</span>
+      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"4px 10px",borderRadius:999,marginBottom:16,background:"rgba(217,160,102,.1)",border:"1px solid rgba(217,160,102,.28)"}}>
+        <span className="text-violet-400" style={{fontSize:".65rem",letterSpacing:"0.1em"}}>SETUP IN MINUTES</span>
       </div>
       <h2 className="font-black text-white" style={{fontSize:"1.85rem",lineHeight:1.12,marginBottom:12}}>
-        Set Up Your Free Time Tracker<br/><span className="gv" style={{color:"#a78bfa"}}>for Companies in 3 Steps</span>
+        Set up your work time tracker<br/> <span className="gv" style={{color:"#E7C08A"}}>in three steps</span>
       </h2>
       <div style={{display:"flex",flexDirection:"column",gap:12,marginBottom:16}}>
         {steps.map(st => (
@@ -576,20 +554,20 @@ function S3({ isMobile }: { isMobile:boolean }) {
           </div>
         ))}
       </div>
-      <div style={{display:"flex",alignItems:"center",gap:8,padding:"10px 14px",borderRadius:11,background:"rgba(16,185,129,.07)",border:"1px solid rgba(16,185,129,.18)"}}>
+      <div style={{display:"flex",alignItems:"center",gap:8,padding:"10px 14px",borderRadius:11,background:"rgba(23,178,106,.07)",border:"1px solid rgba(23,178,106,.18)"}}>
         <span className="text-emerald-400">✓</span>
-        <span style={{color:"#94a3b8",fontSize:".8rem"}}>Works with <strong className="text-white">Supabase</strong> or <strong className="text-white">Google Sheets</strong>. Check our <a href="/setup" className="text-emerald-400 font-semibold underline">Setup Guide</a>.</span>
+        <span style={{color:"#9AA8A0",fontSize:".8rem"}}>Works with <strong className="text-white">Supabase</strong> or <strong className="text-white">Google Sheets</strong>. Check our <a href="/setup" className="text-emerald-400 font-semibold underline">self-hosted time tracker setup guide</a>.</span>
       </div>
     </div>
   );
 
   return (
     <div className="max-w-[900px] w-full mx-auto px-6 md:px-12 flex flex-col justify-center h-full">
-      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"5px 12px",borderRadius:999,marginBottom:18,background:"rgba(139,92,246,.1)",border:"1px solid rgba(139,92,246,.28)",alignSelf:"flex-start"}}>
-        <span className="text-violet-400" style={{fontSize:".7rem",letterSpacing:"0.12em"}}>SIMPLE ONBOARDING</span>
+      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"5px 12px",borderRadius:999,marginBottom:18,background:"rgba(217,160,102,.1)",border:"1px solid rgba(217,160,102,.28)",alignSelf:"flex-start"}}>
+        <span className="text-violet-400" style={{fontSize:".7rem",letterSpacing:"0.12em"}}>SETUP IN MINUTES</span>
       </div>
       <h2 className="font-black text-white" style={{fontSize:"clamp(1.7rem,2.4vw,2.8rem)",lineHeight:1.12,marginBottom:20}}>
-        Set Up Your Free Time Tracker<br/><span className="gv" style={{color:"#a78bfa"}}>for Companies in 3 Steps</span>
+        Set up your work time tracker<br/> <span className="gv" style={{color:"#E7C08A"}}>in three steps</span>
       </h2>
       <div style={{display:"flex",flexDirection:"column",gap:12,maxWidth:800}}>
         {steps.map(st => (
@@ -605,9 +583,9 @@ function S3({ isMobile }: { isMobile:boolean }) {
           </div>
         ))}
       </div>
-      <div style={{display:"flex",alignItems:"center",gap:10,marginTop:16,padding:"12px 18px",borderRadius:11,background:"rgba(16,185,129,.07)",border:"1px solid rgba(16,185,129,.18)",maxWidth:800}}>
+      <div style={{display:"flex",alignItems:"center",gap:10,marginTop:16,padding:"12px 18px",borderRadius:11,background:"rgba(23,178,106,.07)",border:"1px solid rgba(23,178,106,.18)",maxWidth:800}}>
         <span className="text-emerald-400" style={{fontSize:"1.1rem"}}>✓</span>
-        <span style={{color:"#94a3b8",fontSize:".84rem"}}>Works with <strong className="text-white">Supabase</strong>, <strong className="text-white">Google Sheets</strong>, or your own REST endpoint — read the <a href="/setup" className="text-emerald-400 font-semibold hover:underline">Setup Documentation</a>.</span>
+        <span style={{color:"#9AA8A0",fontSize:".84rem"}}>Works with <strong className="text-white">Supabase</strong>, <strong className="text-white">Google Sheets</strong>, or your own REST endpoint — read the <a href="/setup" className="text-emerald-400 font-semibold hover:underline">self-hosted time tracker setup guide</a>.</span>
       </div>
     </div>
   );
@@ -617,49 +595,50 @@ function S4({ isMobile }: { isMobile:boolean }) {
   const rows = [
     {
       attr: "Price",
-      clockroach: "Free, open source",
-      competitors: "Free tier + paid seats",
-      cBadge: "100% Free Forever"
+      clockroach: "Free unlimited employees; $10 Team (all workspaces)",
+      competitors: "Monthly per-seat subscription"
     },
     {
       attr: "Data storage",
-      clockroach: "Your Supabase / Google Sheets",
-      competitors: "Vendor's servers",
-      cBadge: "Your Infrastructure"
+      clockroach: "Your Supabase or Google Sheets",
+      competitors: "Vendor's cloud"
     },
     {
       attr: "Source code",
       clockroach: "Open",
-      competitors: "Closed",
-      cBadge: "Fully Auditable"
+      competitors: "Closed"
     },
     {
-      attr: "GDPR posture",
-      clockroach: "Data never leaves your infra",
-      competitors: "Depends on vendor's DPA",
-      cBadge: "Zero Data Residency Risk"
+      attr: "Data processing",
+      clockroach: "Your policies and DPA with your database provider",
+      competitors: "Depends on the vendor's DPA"
+    },
+    {
+      attr: "Billing",
+      clockroach: "One-time, no subscription",
+      competitors: "Recurring per seat"
     }
   ];
 
   if (isMobile) return (
     <div className="jk" style={{padding:"28px 20px 20px",overflowY:"auto",height:"100%"}}>
-      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"4px 10px",borderRadius:999,marginBottom:16,background:"rgba(59,130,246,.1)",border:"1px solid rgba(59,130,246,.28)"}}>
-        <span className="text-blue-400" style={{fontSize:".65rem",letterSpacing:"0.1em"}}>DIRECT COMPARISON</span>
+      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"4px 10px",borderRadius:999,marginBottom:16,background:"rgba(192,133,82,.1)",border:"1px solid rgba(192,133,82,.28)"}}>
+        <span className="text-blue-400" style={{fontSize:".65rem",letterSpacing:"0.1em"}}>HOW IT COMPARES</span>
       </div>
       <h2 className="font-black text-white" style={{fontSize:"1.75rem",lineHeight:1.12,marginBottom:14}}>
-        Clockroach vs. Clockify, TimeCamp, Jibble, and actiTIME
+        How Clockroach compares with typical time trackers
       </h2>
       <div style={{display:"flex",flexDirection:"column",gap:12}}>
         {rows.map(r => (
-          <div key={r.attr} className="glass2" style={{padding:"14px",borderRadius:12,border:"1px solid rgba(59,130,246,.2)"}}>
+          <div key={r.attr} className="glass2" style={{padding:"14px",borderRadius:12,border:"1px solid rgba(192,133,82,.2)"}}>
             <div className="mn text-slate-400 font-bold" style={{fontSize:".7rem",marginBottom:8,textTransform:"uppercase"}}>{r.attr}</div>
             <div style={{display:"flex",flexDirection:"column",gap:6}}>
-              <div style={{padding:"8px 10px",borderRadius:8,background:"rgba(16,185,129,.1)",border:"1px solid rgba(16,185,129,.3)"}}>
+              <div style={{padding:"8px 10px",borderRadius:8,background:"rgba(23,178,106,.1)",border:"1px solid rgba(23,178,106,.3)"}}>
                 <div className="mn text-emerald-400 font-bold" style={{fontSize:".62rem"}}>CLOCKROACH</div>
                 <div className="font-bold text-white" style={{fontSize:".82rem"}}>{r.clockroach}</div>
               </div>
-              <div style={{padding:"8px 10px",borderRadius:8,background:"rgba(255,255,255,.03)",border:"1px solid rgba(255,255,255,.07)"}}>
-                <div className="mn text-slate-400" style={{fontSize:".62rem"}}>TYPICAL TIME TRACKERS</div>
+              <div style={{padding:"8px 10px",borderRadius:8,background:"rgba(244,240,232,.03)",border:"1px solid rgba(244,240,232,.07)"}}>
+                <div className="mn text-slate-400" style={{fontSize:".62rem"}}>TYPICAL PER-SEAT TOOLS</div>
                 <div className="text-slate-300" style={{fontSize:".8rem"}}>{r.competitors}</div>
               </div>
             </div>
@@ -671,31 +650,31 @@ function S4({ isMobile }: { isMobile:boolean }) {
 
   return (
     <div className="max-w-[900px] w-full mx-auto px-6 md:px-12 flex flex-col justify-center h-full">
-      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"5px 12px",borderRadius:999,marginBottom:18,background:"rgba(59,130,246,.1)",border:"1px solid rgba(59,130,246,.28)",alignSelf:"flex-start"}}>
-        <span className="text-blue-400" style={{fontSize:".7rem",letterSpacing:"0.12em"}}>DIRECT COMPARISON</span>
+      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"5px 12px",borderRadius:999,marginBottom:18,background:"rgba(192,133,82,.1)",border:"1px solid rgba(192,133,82,.28)",alignSelf:"flex-start"}}>
+        <span className="text-blue-400" style={{fontSize:".7rem",letterSpacing:"0.12em"}}>HOW IT COMPARES</span>
       </div>
       <h2 className="font-black text-white" style={{fontSize:"clamp(1.6rem,2.3vw,2.5rem)",lineHeight:1.15,marginBottom:20}}>
-        Clockroach vs. Clockify, TimeCamp, Jibble, and actiTIME
+        How Clockroach compares with typical time trackers
       </h2>
-      <div className="glass2" style={{borderRadius:16,overflow:"hidden",border:"1px solid rgba(59,130,246,.2)",maxWidth:820}}>
+      <div className="glass2" style={{borderRadius:16,overflow:"hidden",border:"1px solid rgba(192,133,82,.2)",maxWidth:820}}>
         <table style={{width:"100%",borderCollapse:"collapse",textAlign:"left"}}>
           <thead>
-            <tr style={{background:"rgba(15,23,42,.75)",borderBottom:"1px solid rgba(59,130,246,.15)"}}>
-              <th style={{padding:"14px 18px",fontSize:".72rem",letterSpacing:"0.08em",color:"#94a3b8"}} className="mn">CRITERIA</th>
-              <th style={{padding:"14px 18px",fontSize:".75rem",letterSpacing:"0.08em",color:"#34d399",background:"rgba(16,185,129,.08)"}} className="mn">CLOCKROACH</th>
-              <th style={{padding:"14px 18px",fontSize:".72rem",letterSpacing:"0.08em",color:"#94a3b8"}} className="mn">TYPICAL TIME TRACKERS</th>
+            <tr style={{background:"rgba(11,21,18,.75)",borderBottom:"1px solid rgba(192,133,82,.15)"}}>
+              <th style={{padding:"14px 18px",fontSize:".72rem",letterSpacing:"0.08em",color:"#9AA8A0"}} className="mn">CRITERIA</th>
+              <th style={{padding:"14px 18px",fontSize:".75rem",letterSpacing:"0.08em",color:"#4FD08A",background:"rgba(23,178,106,.08)"}} className="mn">CLOCKROACH</th>
+              <th style={{padding:"14px 18px",fontSize:".72rem",letterSpacing:"0.08em",color:"#9AA8A0"}} className="mn">TYPICAL PER-SEAT TOOLS</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r, idx) => (
-              <tr key={r.attr} style={{borderBottom:idx===rows.length-1?"none":"1px solid rgba(255,255,255,.06)"}}>
-                <td style={{padding:"16px 18px",fontWeight:600,color:"#e2e8f0",fontSize:".88rem"}}>{r.attr}</td>
-                <td style={{padding:"16px 18px",fontWeight:700,color:"#34d399",background:"rgba(16,185,129,.05)",fontSize:".88rem"}}>
+              <tr key={r.attr} style={{borderBottom:idx===rows.length-1?"none":"1px solid rgba(244,240,232,.06)"}}>
+                <td style={{padding:"16px 18px",fontWeight:600,color:"#EFE3D0",fontSize:".88rem"}}>{r.attr}</td>
+                <td style={{padding:"16px 18px",fontWeight:700,color:"#4FD08A",background:"rgba(23,178,106,.05)",fontSize:".88rem"}}>
                   <div style={{display:"flex",alignItems:"center",gap:6}}>
                     <span>{r.clockroach}</span>
                   </div>
                 </td>
-                <td style={{padding:"16px 18px",color:"#94a3b8",fontSize:".88rem"}}>{r.competitors}</td>
+                <td style={{padding:"16px 18px",color:"#9AA8A0",fontSize:".88rem"}}>{r.competitors}</td>
               </tr>
             ))}
           </tbody>
@@ -708,20 +687,6 @@ function S4({ isMobile }: { isMobile:boolean }) {
 function S5({ isMobile }: { isMobile:boolean }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const faqs = [
-    {
-      q: "Is there a truly free time tracker for companies with no seat limits?",
-      a: "Yes — Clockroach is free and open source with no per-seat pricing, because there's no vendor infrastructure to fund."
-    },
-    {
-      q: "How does a self-hosted time tracker work?",
-      a: "Instead of storing time entries on a company's servers, Clockroach writes each entry directly to a Supabase database or Google Sheet that you own and control."
-    },
-    {
-      q: "Is Clockroach GDPR-compliant?",
-      a: "Because time data is written directly to infrastructure you control, Clockroach avoids the third-party data-processing questions that come with most SaaS time trackers."
-    }
-  ];
 
   const toggle = (i: number) => {
     setOpenIndex(openIndex === i ? null : i);
@@ -729,11 +694,11 @@ function S5({ isMobile }: { isMobile:boolean }) {
 
   if (isMobile) return (
     <div className="jk" style={{padding:"28px 20px 20px",overflowY:"auto",height:"100%"}}>
-      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"4px 10px",borderRadius:999,marginBottom:16,background:"rgba(6,182,212,.1)",border:"1px solid rgba(6,182,212,.28)"}}>
-        <span className="text-cyan-400" style={{fontSize:".65rem",letterSpacing:"0.1em"}}>AEO-OPTIMIZED FAQ</span>
+      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"4px 10px",borderRadius:999,marginBottom:16,background:"rgba(23,178,106,.1)",border:"1px solid rgba(23,178,106,.28)"}}>
+        <span className="text-cyan-400" style={{fontSize:".65rem",letterSpacing:"0.1em"}}>FAQ</span>
       </div>
       <h2 className="font-black text-white" style={{fontSize:"1.85rem",lineHeight:1.12,marginBottom:12}}>
-        Free Time Tracker for Companies — <span style={{color:"#22d3ee"}}>FAQ</span>
+        Frequently asked questions <span style={{color:"#5FD39A"}}>about free time tracking for companies</span>
       </h2>
       <div style={{display:"flex",flexDirection:"column",gap:10,marginBottom:16}}>
         {faqs.map((faq, i) => {
@@ -741,13 +706,17 @@ function S5({ isMobile }: { isMobile:boolean }) {
           return (
             <div 
               key={faq.q}
+              role="button"
+              tabIndex={0}
+              aria-expanded={isOpen}
               onClick={() => toggle(i)}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(i); } }}
               className="glass2"
               style={{
                 borderRadius: 14,
                 padding: "14px 16px",
-                border: isOpen ? "1px solid rgba(6,182,212,.45)" : "1px solid rgba(99,102,241,.15)",
-                background: isOpen ? "rgba(6,182,212,.06)" : "rgba(9,14,28,.6)",
+                border: isOpen ? "1px solid rgba(23,178,106,.45)" : "1px solid rgba(23,178,106,.15)",
+                background: isOpen ? "rgba(23,178,106,.06)" : "rgba(19,28,23,.6)",
                 cursor: "pointer",
                 transition: "all 0.25s ease"
               }}
@@ -756,29 +725,27 @@ function S5({ isMobile }: { isMobile:boolean }) {
                 <span className="font-bold text-white" style={{fontSize:".84rem",lineHeight:1.35}}>{faq.q}</span>
                 <span className="text-cyan-400 font-bold" style={{fontSize:".8rem",transform:isOpen?"rotate(180deg)":"rotate(0deg)",transition:"transform 0.2s"}}>▼</span>
               </div>
-              {isOpen && (
-                <p style={{color:"#94a3b8",lineHeight:1.55,fontSize:".78rem",marginTop:10,paddingTop:8,borderTop:"1px solid rgba(6,182,212,.15)"}}>
-                  {faq.a}
-                </p>
-              )}
+              <div style={{display:isOpen?"block":"none",color:"#9AA8A0",lineHeight:1.55,fontSize:".78rem",marginTop:10,paddingTop:8,borderTop:"1px solid rgba(23,178,106,.15)"}}>
+                {faq.a}
+              </div>
             </div>
           );
         })}
       </div>
-      <div style={{display:"flex",alignItems:"center",gap:8,padding:"10px 14px",borderRadius:11,background:"rgba(6,182,212,.07)",border:"1px solid rgba(6,182,212,.18)"}}>
+      <div style={{display:"flex",alignItems:"center",gap:8,padding:"10px 14px",borderRadius:11,background:"rgba(23,178,106,.07)",border:"1px solid rgba(23,178,106,.18)"}}>
         <span className="text-cyan-400">💡</span>
-        <span style={{color:"#94a3b8",fontSize:".78rem"}}>Have technical questions? Check our <a href="/setup" className="text-cyan-400 font-semibold underline">Setup Guide</a>.</span>
+        <span style={{color:"#9AA8A0",fontSize:".78rem"}}>Have technical questions? Check our <a href="/setup" className="text-cyan-400 font-semibold underline">self-hosted time tracker setup guide</a>.</span>
       </div>
     </div>
   );
 
   return (
     <div className="max-w-[900px] w-full mx-auto px-6 md:px-12 flex flex-col justify-center h-full">
-      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"5px 12px",borderRadius:999,marginBottom:18,background:"rgba(6,182,212,.1)",border:"1px solid rgba(6,182,212,.28)",alignSelf:"flex-start"}}>
-        <span className="text-cyan-400" style={{fontSize:".7rem",letterSpacing:"0.12em"}}>AEO-OPTIMIZED FAQ</span>
+      <div className="mn" style={{display:"inline-flex",alignItems:"center",padding:"5px 12px",borderRadius:999,marginBottom:18,background:"rgba(23,178,106,.1)",border:"1px solid rgba(23,178,106,.28)",alignSelf:"flex-start"}}>
+        <span className="text-cyan-400" style={{fontSize:".7rem",letterSpacing:"0.12em"}}>FAQ</span>
       </div>
       <h2 className="font-black text-white" style={{fontSize:"clamp(1.7rem,2.4vw,2.7rem)",lineHeight:1.12,marginBottom:20}}>
-        Free Time Tracker for Companies — <span style={{color:"#22d3ee"}}>FAQ</span>
+        Frequently asked questions <span style={{color:"#5FD39A"}}>about free time tracking for companies</span>
       </h2>
       <div style={{display:"flex",flexDirection:"column",gap:12,maxWidth:800}}>
         {faqs.map((faq, i) => {
@@ -786,16 +753,20 @@ function S5({ isMobile }: { isMobile:boolean }) {
           return (
             <div 
               key={faq.q}
+              role="button"
+              tabIndex={0}
+              aria-expanded={isOpen}
               onClick={() => toggle(i)}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(i); } }}
               className="glass2"
               style={{
                 borderRadius: 14,
                 padding: "16px 20px",
-                border: isOpen ? "1px solid rgba(6,182,212,.45)" : "1px solid rgba(99,102,241,.15)",
-                background: isOpen ? "rgba(6,182,212,.07)" : "rgba(9,14,28,.6)",
+                border: isOpen ? "1px solid rgba(23,178,106,.45)" : "1px solid rgba(23,178,106,.15)",
+                background: isOpen ? "rgba(23,178,106,.07)" : "rgba(19,28,23,.6)",
                 cursor: "pointer",
                 transition: "all 0.25s ease",
-                boxShadow: isOpen ? "0 0 24px rgba(6,182,212,.1)" : "none"
+                boxShadow: isOpen ? "0 0 24px rgba(23,178,106,.1)" : "none"
               }}
             >
               <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:16}}>
@@ -810,8 +781,8 @@ function S5({ isMobile }: { isMobile:boolean }) {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  background: isOpen ? "rgba(6,182,212,.2)" : "rgba(99,102,241,.1)",
-                  color: isOpen ? "#22d3ee" : "#94a3b8",
+                  background: isOpen ? "rgba(23,178,106,.2)" : "rgba(23,178,106,.1)",
+                  color: isOpen ? "#5FD39A" : "#9AA8A0",
                   fontSize: ".7rem",
                   transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                   transition: "transform 0.25s ease, background 0.2s"
@@ -819,57 +790,67 @@ function S5({ isMobile }: { isMobile:boolean }) {
                   ▼
                 </div>
               </div>
-              {isOpen && (
-                <div style={{
-                  marginTop: 12,
-                  paddingTop: 12,
-                  borderTop: "1px solid rgba(6,182,212,.15)",
-                  color: "#94a3b8",
-                  lineHeight: 1.65,
-                  fontSize: ".84rem"
-                }}>
-                  {faq.a}
-                </div>
-              )}
+              <div style={{
+                display: isOpen ? "block" : "none",
+                marginTop: 12,
+                paddingTop: 12,
+                borderTop: "1px solid rgba(23,178,106,.15)",
+                color: "#9AA8A0",
+                lineHeight: 1.65,
+                fontSize: ".84rem"
+              }}>
+                {faq.a}
+              </div>
             </div>
           );
         })}
       </div>
-      <div style={{display:"flex",alignItems:"center",gap:10,marginTop:16,padding:"10px 16px",borderRadius:11,background:"rgba(6,182,212,.07)",border:"1px solid rgba(6,182,212,.18)",maxWidth:800}}>
+      <div style={{display:"flex",alignItems:"center",gap:10,marginTop:16,padding:"10px 16px",borderRadius:11,background:"rgba(23,178,106,.07)",border:"1px solid rgba(23,178,106,.18)",maxWidth:800}}>
         <span className="text-cyan-400" style={{fontSize:"1.1rem"}}>💡</span>
-        <span style={{color:"#94a3b8",fontSize:".82rem"}}>Have a question about your database configuration? Check our <a href="/setup" className="text-cyan-400 font-semibold hover:underline">Setup Documentation</a> or <a href="/contact" className="text-cyan-400 font-semibold hover:underline">Contact Support</a>.</span>
+        <span style={{color:"#9AA8A0",fontSize:".82rem"}}>Have a question about your database configuration? Check our <a href="/setup" className="text-cyan-400 font-semibold hover:underline">self-hosted time tracker setup guide</a> or <a href="/contact" className="text-cyan-400 font-semibold hover:underline">contact the time tracker team</a>.</span>
       </div>
     </div>
   );
 }
 
 function S6({ isMobile }: { isMobile:boolean }) {
+  const trustIcon = {
+    width: 18, height: 18, viewBox: "0 0 24 24", fill: "none",
+    stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const, "aria-hidden": true
+  };
+  const trust = [
+    { label: "Open Source", color: "#17B26A", icon: <svg {...trustIcon}><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13 5l-2 14"/></svg> },
+    { label: "One-time licence", color: "#D9A066", icon: <svg {...trustIcon}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg> },
+    { label: "Your data", color: "#17B26A", icon: <svg {...trustIcon}><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-3z"/><path d="m8.5 11.5 2.5 2.5 4.5-4.5"/></svg> }
+  ];
+
   if (isMobile) return (
     <div className="jk" style={{padding:"28px 20px 20px",overflowY:"auto",height:"100%",display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center"}}>
-      <div style={{width:64,height:64,borderRadius:18,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:18,background:"rgba(16,185,129,.12)",border:"1px solid rgba(16,185,129,.3)",boxShadow:"0 0 36px rgba(16,185,129,.15)"}}>
+      <div style={{width:64,height:64,borderRadius:18,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:18,background:"rgba(23,178,106,.12)",border:"1px solid rgba(23,178,106,.3)",boxShadow:"0 0 36px rgba(23,178,106,.15)"}}>
         <Roach sz={36} run/>
       </div>
       <h2 className="font-black text-white" style={{fontSize:"1.85rem",lineHeight:1.12,marginBottom:12}}>
-        Try the Free Time Tracker Built for<br/><span className="ge" style={{color:"#34d399"}}>Companies That Own Their Data</span>
+        Start tracking time<br/> <span className="ge" style={{color:"#4FD08A"}}>in a workspace you own</span>
       </h2>
-      <p style={{color:"#94a3b8",lineHeight:1.6,marginBottom:20,maxWidth:340,fontSize:".85rem"}}>
-        No third-party cloud intermediaries, no subscription fees. Direct to your own Supabase or Google Sheets.
+      <p style={{color:"#9AA8A0",lineHeight:1.6,marginBottom:20,maxWidth:340,fontSize:".85rem"}}>
+        Install the Chrome extension, connect your database, and invite your team. Free for unlimited employees; the $10 one-time Team licence adds reports, worksheet, reminders, approvals and the desktop app.
       </p>
-      <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="jk bge" style={{display:"flex",alignItems:"center",gap:8,padding:"13px 24px",borderRadius:14,fontWeight:800,color:"white",textDecoration:"none",background:"linear-gradient(135deg,#10b981,#059669)",fontSize:".95rem",marginBottom:10,width:"100%",justifyContent:"center",boxShadow:"0 0 24px rgba(16,185,129,.25)"}}>
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" stroke="white" strokeWidth="1.5"/><path d="M6 9l2.5 2.5L12.5 7" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
-        Add to Chrome — Free
+      <a href="https://chromewebstore.google.com/detail/clockroach/acnlacpclalmgflndfbgmnfdlgbgeeja" target="_blank" rel="noopener noreferrer" className="jk bge" style={{display:"flex",alignItems:"center",gap:8,padding:"13px 24px",borderRadius:14,fontWeight:800,color:"#0B1512",textDecoration:"none",background:"linear-gradient(135deg,#17B26A,#0E8C52)",fontSize:".95rem",marginBottom:10,width:"100%",justifyContent:"center",boxShadow:"0 0 24px rgba(23,178,106,.25)"}}>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" stroke="#0B1512" strokeWidth="1.5"/><path d="M6 9l2.5 2.5L12.5 7" stroke="#0B1512" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        Get Clockroach — free
       </a>
-      <a href="/setup" className="glass2 jk" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,padding:"12px 24px",fontWeight:600,color:"#94a3b8",textDecoration:"none",fontSize:".9rem",marginBottom:16,width:"100%"}}>
-        See how self-hosting works →
+      <a href="/setup" className="glass2 jk" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,padding:"12px 24px",fontWeight:600,color:"#9AA8A0",textDecoration:"none",fontSize:".9rem",marginBottom:16,width:"100%"}}>
+        How self-hosted time tracking works →
       </a>
-      <div className="mn" style={{textAlign:"center",color:"#64748b",fontSize:".7rem",marginBottom:16}}>
-        Free forever · Open source · GDPR-ready · No sign-up required
+      <div className="mn" style={{textAlign:"center",color:"#7E8C83",fontSize:".7rem",marginBottom:16}}>
+        Free for unlimited employees · $10 Team · open source
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8,width:"100%"}}>
-        {[["🔓","Open Source"],["🆓","Free Forever"],["🛡️","GDPR Ready"]].map(([ic,lb])=>(
-          <div key={lb} style={{borderRadius:12,padding:"10px 6px",display:"flex",flexDirection:"column",alignItems:"center",gap:4,background:"rgba(16,185,129,.07)",border:"1px solid rgba(16,185,129,.18)"}}>
-            <span style={{fontSize:"1.2rem"}}>{ic}</span>
-            <span className="mn text-slate-400" style={{fontSize:".56rem",letterSpacing:"0.06em"}}>{lb}</span>
+        {trust.map(({label,color,icon})=>(
+          <div key={label} style={{borderRadius:12,padding:"10px 6px",display:"flex",flexDirection:"column",alignItems:"center",gap:4,background:"rgba(23,178,106,.07)",border:"1px solid rgba(23,178,106,.18)"}}>
+            <span style={{display:"flex",color}}>{icon}</span>
+            <span className="mn text-slate-400" style={{fontSize:".56rem",letterSpacing:"0.06em"}}>{label}</span>
           </div>
         ))}
       </div>
@@ -878,32 +859,32 @@ function S6({ isMobile }: { isMobile:boolean }) {
 
   return (
     <div className="max-w-[900px] w-full mx-auto px-6 md:px-12 flex flex-col justify-center items-center text-center h-full">
-      <div style={{width:72,height:72,borderRadius:22,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:20,background:"rgba(16,185,129,.12)",border:"1px solid rgba(16,185,129,.3)",boxShadow:"0 0 48px rgba(16,185,129,.15)"}}>
+      <div style={{width:72,height:72,borderRadius:22,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:20,background:"rgba(23,178,106,.12)",border:"1px solid rgba(23,178,106,.3)",boxShadow:"0 0 48px rgba(23,178,106,.15)"}}>
         <Roach sz={42} run/>
       </div>
       <h2 className="font-black text-white" style={{fontSize:"clamp(1.8rem,2.5vw,3rem)",lineHeight:1.12,marginBottom:14}}>
-        Try the Free Time Tracker Built for<br/><span className="ge" style={{color:"#34d399"}}>Companies That Own Their Data</span>
+        Start tracking time<br/> <span className="ge" style={{color:"#4FD08A"}}>in a workspace you own</span>
       </h2>
-      <p style={{color:"#94a3b8",lineHeight:1.65,marginBottom:28,maxWidth:520,fontSize:".95rem"}}>
-        No third-party cloud intermediaries, no subscription fees. Direct to your own Supabase or Google Sheets.
+      <p style={{color:"#9AA8A0",lineHeight:1.65,marginBottom:28,maxWidth:520,fontSize:".95rem"}}>
+        Install the Chrome extension, connect your database, and invite your team. Free for unlimited employees; the $10 one-time Team licence adds reports, worksheet, reminders, approvals and the desktop app.
       </p>
       <div style={{display:"flex",gap:12,flexWrap:"wrap",justifyContent:"center",marginBottom:14}}>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="jk bge" style={{display:"flex",alignItems:"center",gap:10,padding:"13px 28px",borderRadius:14,fontWeight:800,color:"white",textDecoration:"none",background:"linear-gradient(135deg,#10b981,#059669)",fontSize:".95rem",boxShadow:"0 0 28px rgba(16,185,129,.25)"}}>
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" stroke="white" strokeWidth="1.5"/><path d="M6 9l2.5 2.5L12.5 7" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
-          Add to Chrome — Free
+        <a href="https://chromewebstore.google.com/detail/clockroach/acnlacpclalmgflndfbgmnfdlgbgeeja" target="_blank" rel="noopener noreferrer" className="jk bge" style={{display:"flex",alignItems:"center",gap:10,padding:"13px 28px",borderRadius:14,fontWeight:800,color:"#0B1512",textDecoration:"none",background:"linear-gradient(135deg,#17B26A,#0E8C52)",fontSize:".95rem",boxShadow:"0 0 28px rgba(23,178,106,.25)"}}>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" stroke="#0B1512" strokeWidth="1.5"/><path d="M6 9l2.5 2.5L12.5 7" stroke="#0B1512" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          Get Clockroach — free
         </a>
-        <a href="/setup" className="glass2 jk" style={{display:"flex",alignItems:"center",gap:7,padding:"13px 28px",fontWeight:600,color:"#cbd5e1",textDecoration:"none",fontSize:".95rem"}}>
-          See how self-hosting works →
+        <a href="/setup" className="glass2 jk" style={{display:"flex",alignItems:"center",gap:7,padding:"13px 28px",fontWeight:600,color:"#D6D0C4",textDecoration:"none",fontSize:".95rem"}}>
+          How self-hosted time tracking works →
         </a>
       </div>
-      <div className="mn" style={{textAlign:"center",color:"#64748b",fontSize:".78rem",marginBottom:24,letterSpacing:"0.03em"}}>
-        Free forever · Open source · GDPR-ready · No sign-up required
+      <div className="mn" style={{textAlign:"center",color:"#7E8C83",fontSize:".78rem",marginBottom:24,letterSpacing:"0.03em"}}>
+        Free for unlimited employees · $10 Team · open source
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:12,width:"100%",maxWidth:380}}>
-        {[["🔓","Open Source"],["🆓","Free Forever"],["🛡️","GDPR Ready"]].map(([ic,lb])=>(
-          <div key={lb} style={{borderRadius:12,padding:"12px 10px",display:"flex",flexDirection:"column",alignItems:"center",gap:6,background:"rgba(16,185,129,.07)",border:"1px solid rgba(16,185,129,.18)"}}>
-            <span style={{fontSize:"1.4rem"}}>{ic}</span>
-            <span className="mn text-slate-400" style={{fontSize:".6rem",letterSpacing:"0.1em"}}>{lb}</span>
+        {trust.map(({label,color,icon})=>(
+          <div key={label} style={{borderRadius:12,padding:"12px 10px",display:"flex",flexDirection:"column",alignItems:"center",gap:6,background:"rgba(23,178,106,.07)",border:"1px solid rgba(23,178,106,.18)"}}>
+            <span style={{display:"flex",color}}>{icon}</span>
+            <span className="mn text-slate-400" style={{fontSize:".6rem",letterSpacing:"0.1em"}}>{label}</span>
           </div>
         ))}
       </div>
@@ -918,7 +899,8 @@ function Header({ now, elapsed, isMobile }: { now:Date; elapsed:number; isMobile
     { href: "/", label: "Home", active: true },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
-    { href: "/setup", label: "Setup" },
+    { href: "/pricing", label: "Pricing" },
+    { href: "/setup", label: "Self-hosting" },
     { href: "/privacy", label: "Privacy" },
   ];
 
@@ -926,26 +908,26 @@ function Header({ now, elapsed, isMobile }: { now:Date; elapsed:number; isMobile
     <header className="jk" style={{
       position:"fixed",top:0,left:0,right:0,zIndex:50,
       height:HDR,display:"flex",alignItems:"center",padding:"0 16px",
-      background:"rgba(5,9,19,.96)",backdropFilter:"blur(26px)",
-      borderBottom:"1px solid rgba(99,102,241,.14)",
+      background:"rgba(19,28,23,.96)",backdropFilter:"blur(26px)",
+      borderBottom:"1px solid rgba(23,178,106,.14)",
     }}>
-      <ClockroachLogo h={26}/>
+      <ClockroachLogo h={38}/>
       <div style={{flex:1}}/>
       <div className="mn" style={{
         display:"flex",alignItems:"center",gap:6,marginRight:10,
         padding:"6px 11px",borderRadius:10,
-        background:"rgba(16,185,129,.1)",border:"1px solid rgba(16,185,129,.22)",
+        background:"rgba(23,178,106,.1)",border:"1px solid rgba(23,178,106,.22)",
       }}>
-        <span style={{width:5,height:5,borderRadius:"50%",background:"#10b981",flexShrink:0,animation:"pulse 1.6s ease-in-out infinite",display:"inline-block"}}/>
-        <span style={{fontSize:".75rem",fontWeight:700,color:"#34d399",letterSpacing:"0.04em"}}>{hms(elapsed)}</span>
+        <span style={{width:5,height:5,borderRadius:"50%",background:"#17B26A",flexShrink:0,animation:"pulse 1.6s ease-in-out infinite",display:"inline-block"}}/>
+        <span style={{fontSize:".75rem",fontWeight:700,color:"#4FD08A",letterSpacing:"0.04em"}}>{hms(elapsed)}</span>
       </div>
-      <a href="#" className="jk" style={{
+      <a href="https://chromewebstore.google.com/detail/clockroach/acnlacpclalmgflndfbgmnfdlgbgeeja" target="_blank" rel="noopener noreferrer" className="jk" style={{
         padding:"7px 14px",borderRadius:8,fontWeight:700,color:"white",
         textDecoration:"none",fontSize:".78rem",whiteSpace:"nowrap",
-        background:"linear-gradient(135deg,#6366f1,#4f46e5)",
-        boxShadow:"0 0 20px rgba(99,102,241,.35)",
+        background:"linear-gradient(135deg,#17B26A,#0E8C52)",
+        boxShadow:"0 0 20px rgba(23,178,106,.35)",
       }}>
-        Install ↗
+        Add to Chrome ↗
       </a>
     </header>
   );
@@ -954,8 +936,8 @@ function Header({ now, elapsed, isMobile }: { now:Date; elapsed:number; isMobile
     <header className="jk" style={{
       position:"fixed",top:0,left:0,right:0,zIndex:50,
       height:HDR,display:"flex",alignItems:"center",padding:"0 24px",gap:20,
-      background:"rgba(5,9,19,.92)",backdropFilter:"blur(26px)",
-      borderBottom:"1px solid rgba(99,102,241,.14)",
+      background:"rgba(19,28,23,.92)",backdropFilter:"blur(26px)",
+      borderBottom:"1px solid rgba(23,178,106,.14)",
     }}>
       <ClockroachLogo h={30}/>
       
@@ -967,8 +949,8 @@ function Header({ now, elapsed, isMobile }: { now:Date; elapsed:number; isMobile
             href={link.href} 
             className={`px-3 py-1.5 rounded-lg text-[0.8rem] font-semibold transition-all border ${
               link.active 
-                ? 'border-[#6366f1]/30 text-[#818cf8] bg-[#6366f1]/10' 
-                : 'border-transparent text-[#94a3b8] hover:text-slate-100 hover:bg-[#94a3b8]/10'
+                ? 'border-[#17B26A]/30 text-[#5FD39A] bg-[#17B26A]/10' 
+                : 'border-transparent text-[#9AA8A0] hover:text-slate-100 hover:bg-[#9AA8A0]/10'
             }`}
             style={{ textDecoration: "none" }}
           >
@@ -983,13 +965,13 @@ function Header({ now, elapsed, isMobile }: { now:Date; elapsed:number; isMobile
           <span className="mn text-slate-400 text-[0.7rem] font-medium tracking-wider w-[64px] tabular-nums">{ts}</span>
         </div>
         <a 
-          href="https://github.com" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="jk bgi px-4 py-1.5 rounded-lg font-bold text-white text-[0.8rem] transition-all bg-gradient-to-r from-indigo-500 to-indigo-600 shadow-lg hover:shadow-indigo-500/25 shrink-0"
+          href="https://chromewebstore.google.com/detail/clockroach/acnlacpclalmgflndfbgmnfdlgbgeeja"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="jk bgi px-4 py-1.5 rounded-lg font-bold text-[#0B1512] text-[0.8rem] transition-all bg-gradient-to-r from-indigo-500 to-indigo-600 shadow-lg hover:shadow-indigo-500/25 shrink-0"
           style={{ textDecoration: "none" }}
         >
-          Install Free ↗
+          Add to Chrome ↗
         </a>
       </div>
     </header>
@@ -1001,18 +983,19 @@ function Footer({ isMobile }: { isMobile:boolean }) {
   if (isMobile) return (
     <footer className="jk" style={{
       position:"fixed",bottom:0,left:0,right:0,zIndex:50,
-      background:"rgba(5,9,19,.97)",backdropFilter:"blur(20px)",
-      borderTop:"1px solid rgba(99,102,241,.11)",padding:"8px 16px",
+      background:"rgba(19,28,23,.97)",backdropFilter:"blur(20px)",
+      borderTop:"1px solid rgba(23,178,106,.11)",padding:"8px 16px",
     }}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
         <div className="mn text-slate-600" style={{fontSize:".62rem"}}>
-          © 2025 Clockroach ·{" "}
-          <a href="https://theblackit.com" target="_blank" rel="noopener noreferrer" style={{color:"#6366f1",textDecoration:"none"}}>theblackit.com</a>
+          © 2026 Clockroach · Updated Dec 2026 ·{" "}
+          <a href="https://theblackit.com" target="_blank" rel="noopener noreferrer" style={{color:"#17B26A",textDecoration:"none"}}>theblackit.com</a>
         </div>
         <div className="mn text-slate-600" style={{display:"flex",gap:14,fontSize:".62rem"}}>
           <a href="/privacy" style={{textDecoration:"none",color:"inherit"}}>Privacy</a>
-          <a href="/setup" style={{textDecoration:"none",color:"inherit"}}>Docs</a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",color:"inherit"}}>GitHub</a>
+          <a href="/pricing" style={{textDecoration:"none",color:"inherit"}}>Pricing for companies</a>
+          <a href="/setup" style={{textDecoration:"none",color:"inherit"}}>Self-hosted setup</a>
+          <a href="https://github.com/shithins/Clockroach" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",color:"inherit"}}>Clockroach on GitHub</a>
         </div>
       </div>
     </footer>
@@ -1021,29 +1004,35 @@ function Footer({ isMobile }: { isMobile:boolean }) {
     <footer className="jk" style={{
       position:"fixed",bottom:0,left:0,right:0,zIndex:50,
       height:FTR,display:"flex",alignItems:"center",justifyContent:"space-between",padding:"0 28px",
-      background:"rgba(5,9,19,.94)",backdropFilter:"blur(20px)",
-      borderTop:"1px solid rgba(99,102,241,.11)",
+      background:"rgba(19,28,23,.94)",backdropFilter:"blur(20px)",
+      borderTop:"1px solid rgba(23,178,106,.11)",
     }}>
       <div className="mn text-slate-600" style={{fontSize:".65rem",display:"flex",alignItems:"center",gap:5}}>
-        <span>© 2025 Clockroach</span><span style={{color:"#334155"}}>·</span>
+        <span>© 2026 Clockroach</span><span style={{color:"#3A4A42"}}>·</span>
+        <span>Updated Dec 2026</span><span style={{color:"#3A4A42"}}>·</span>
         <span>A product by{" "}
-          <a href="https://theblackit.com" target="_blank" rel="noopener noreferrer" style={{color:"#6366f1",textDecoration:"none"}}>theblackit.com</a>
+          <a href="https://theblackit.com" target="_blank" rel="noopener noreferrer" style={{color:"#17B26A",textDecoration:"none"}}>theblackit.com</a>
         </span>
       </div>
       <div className="mn text-slate-600" style={{display:"flex",gap:18,fontSize:".65rem"}}>
         <a href="/privacy" style={{textDecoration:"none",color:"inherit"}}>Privacy</a>
-        <a href="/setup" style={{textDecoration:"none",color:"inherit"}}>Docs</a>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",color:"inherit"}}>GitHub</a>
-        <a href="#" style={{textDecoration:"none",color:"inherit"}}>Chrome Store</a>
+        <a href="/pricing" style={{textDecoration:"none",color:"inherit"}}>Pricing for companies</a>
+        <a href="/setup" style={{textDecoration:"none",color:"inherit"}}>Self-hosted setup</a>
+        <a href="https://github.com/shithins/Clockroach" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",color:"inherit"}}>Clockroach on GitHub</a>
+        <a href="/setup" style={{textDecoration:"none",color:"inherit"}}>Install free tracker</a>
       </div>
     </footer>
   );
 }
 
+const starHash = (i:number, salt:number) => {
+  const value = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
+  return value - Math.floor(value);
+};
 const STARS = Array.from({length:60},(_,i)=>({
-  id:i,x:Math.random()*100,y:Math.random()*100,
-  r:Math.random()*1.4+.3,d:Math.random()*4,dur:2.5+Math.random()*2.5,
-  c:i%5===0?"#a5b4fc":i%7===0?"#34d399":"#f1f5f9",
+  id:i,x:starHash(i,1)*100,y:starHash(i,2)*100,
+  r:starHash(i,3)*1.4+.3,d:starHash(i,4)*4,dur:2.5+starHash(i,5)*2.5,
+  c:i%5===0?"#D9A066":i%7===0?"#4FD08A":"#F4F0E8",
 }));
 function Stars() {
   return (
@@ -1080,21 +1069,10 @@ export default function ClockroachSite() {
   const { scrollYProgress } = useScroll();
   const clockRot  = useTransform(scrollYProgress, [0,1], [0,-(NS-1)*STEP]);
 
-  // Declare motion values at the very top to prevent Temporal Dead Zone closures ReferenceErrors
-  const roachMX  = useMotionValue(-100);
-  const roachMY  = useMotionValue(-100);
-  const roachRot = useMotionValue(-90);
-
-  // Declare refs at the top
-  const roachTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
-
   const [active,   setActive]   = useState(0);
   const [elapsed,  setElapsed]  = useState(0);
-  const [now,      setNow]      = useState(new Date());
+  const [now,      setNow]      = useState(() => new Date(0));
   const [scrolling,setScrolling]= useState(false);
-  const [roachMoving, setRoachMoving] = useState(false);
-  const [mouseActive, setMouseActive] = useState(false);
-  const [hoveringInteractive, setHoveringInteractive] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(()=>{
@@ -1103,60 +1081,6 @@ export default function ClockroachSite() {
     window.addEventListener("resize",fn);
     return ()=>window.removeEventListener("resize",fn);
   },[]);
-
-  // Track pointer movements for custom cursor
-  useEffect(() => {
-    if (isMobile) return;
-
-    const handlePointerMove = (e: PointerEvent) => {
-      setMouseActive(true);
-      
-      const mx = e.clientX;
-      const my = e.clientY;
-      
-      // Calculate delta from previous state to orient rotation
-      const cx = roachMX.get();
-      const cy = roachMY.get();
-      const dx = mx - cx;
-      const dy = my - cy;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      
-      if (dist > 1.5) {
-        const targetAngle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
-        const currentRot = roachRot.get();
-        let diff = targetAngle - currentRot;
-        while (diff < -180) diff += 360;
-        while (diff > 180) diff -= 360;
-        
-        // Fast, highly responsive rotation transition
-        animate(roachRot, currentRot + diff, { duration: 0.12, ease: "easeOut" });
-        setRoachMoving(true);
-      }
-      
-      // Map instantly to prevent cursor lag
-      roachMX.set(mx);
-      roachMY.set(my);
-      
-      // Stop leg animation when mouse stops moving
-      clearTimeout(roachTimeoutRef.current);
-      roachTimeoutRef.current = setTimeout(() => {
-        setRoachMoving(false);
-      }, 100);
-    };
-
-    const handlePointerLeave = () => {
-      setMouseActive(false);
-      setRoachMoving(false);
-    };
-
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    document.addEventListener("pointerleave", handlePointerLeave);
-    return () => {
-      window.removeEventListener("pointermove", handlePointerMove);
-      document.removeEventListener("pointerleave", handlePointerLeave);
-      clearTimeout(roachTimeoutRef.current);
-    };
-  }, [isMobile, roachMX, roachMY, roachRot]);
 
   // Update active section state based on scroll position in viewport
   useEffect(() => {
@@ -1188,23 +1112,14 @@ export default function ClockroachSite() {
   }, []);
 
   useEffect(()=>{const t=setInterval(()=>setElapsed(e=>e+1),1000);return()=>clearInterval(t);},[]);
-  useEffect(()=>{const t=setInterval(()=>setNow(new Date()),1000);  return()=>clearInterval(t);},[]);
-
-  // Event handler for interactive element hovers
-  const handlePointerOver = useCallback((e: React.PointerEvent) => {
-    if (isMobile) return;
-    const target = e.target as HTMLElement;
-    const isInteractive = target.closest("a, button, input, select, [role='button']") !== null;
-    setHoveringInteractive(isInteractive);
-  }, [isMobile]);
+  useEffect(()=>{setNow(new Date()); const t=setInterval(()=>setNow(new Date()),1000);  return()=>clearInterval(t);},[]);
 
   const sec = SECTIONS[active];
   const mfh = isMobile ? FTR : FTR;
 
   return (
     <div 
-      onPointerOver={handlePointerOver}
-      className={`w-full min-h-screen relative bg-[#07091a] font-['Plus_Jakarta_Sans'] ${!isMobile ? "custom-cursor-active" : ""}`}
+      className="w-full min-h-screen relative bg-[#0B1512] font-['Plus_Jakarta_Sans']"
       style={{ overflowY: "visible" }}
     >
       <Stars/>
@@ -1219,7 +1134,7 @@ export default function ClockroachSite() {
 
       {/* Grid background */}
       <div style={{position:"fixed",inset:0,zIndex:1,opacity:.6,
-        backgroundImage:"linear-gradient(rgba(99,102,241,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.04) 1px,transparent 1px)",
+        backgroundImage:"linear-gradient(rgba(23,178,106,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(23,178,106,.04) 1px,transparent 1px)",
         backgroundSize:"52px 52px",pointerEvents:"none"}}/>
 
       {/* Persistent Left Panel (Fixed Semicircle Clock) */}
@@ -1234,9 +1149,9 @@ export default function ClockroachSite() {
             
             {/* Ticking pill above the clock center */}
             <div style={{position:"absolute",left:CR*.22,top:-36,zIndex:12}}>
-              <div className="mn" style={{padding:"8px 16px",borderRadius:12,textAlign:"center",background:"rgba(7,11,22,.82)",backdropFilter:"blur(18px)",border:"1px solid rgba(16,185,129,.3)",boxShadow:"0 0 24px rgba(16,185,129,.12)"}}>
-                <div style={{fontSize:".58rem",letterSpacing:"0.14em",color:"#475569",marginBottom:3}}>TIME ON SITE</div>
-                <div style={{fontSize:"1.05rem",fontWeight:700,color:"#34d399",letterSpacing:"0.08em",textShadow:"0 0 14px rgba(16,185,129,.75)"}}>{hms(elapsed)}</div>
+              <div className="mn" style={{padding:"8px 16px",borderRadius:12,textAlign:"center",background:"rgba(11,21,18,.82)",backdropFilter:"blur(18px)",border:"1px solid rgba(23,178,106,.3)",boxShadow:"0 0 24px rgba(23,178,106,.12)"}}>
+                <div style={{fontSize:".58rem",letterSpacing:"0.14em",color:"#5F6B63",marginBottom:3}}>TIME ON SITE</div>
+                <div style={{fontSize:"1.05rem",fontWeight:700,color:"#4FD08A",letterSpacing:"0.08em",textShadow:"0 0 14px rgba(23,178,106,.75)"}}>{hms(elapsed)}</div>
               </div>
             </div>
           </div>
@@ -1245,7 +1160,7 @@ export default function ClockroachSite() {
           <div style={{position:"absolute",left:CR-2,top:"50%",transform:"translateY(-50%)",zIndex:15}}>
             <svg width="20" height="42" viewBox="0 0 20 42">
               <polygon points="20,0 20,42 2,21" fill={sec.accent} opacity=".9"/>
-              <polygon points="20,8 20,34 10,21" fill="rgba(5,9,20,.75)"/>
+              <polygon points="20,8 20,34 10,21" fill="rgba(11,21,18,.75)"/>
             </svg>
           </div>
           <motion.div style={{position:"absolute",left:CR-2,top:"50%",transform:"translateY(-50%)",width:2,height:56,marginTop:-28,zIndex:14}}
@@ -1262,31 +1177,6 @@ export default function ClockroachSite() {
             </AnimatePresence>
           </div>
         </div>
-      )}
-
-      {/* Floating Roach Entity (GPU Bound Custom Cursor) */}
-      {!isMobile && mouseActive && (
-        <motion.div
-          style={{
-            position: "fixed",
-            left: 0,
-            top: 0,
-            zIndex: 99999, // Render on top of everything
-            pointerEvents: "none",
-            x: roachMX,
-            y: roachMY,
-            rotate: roachRot,
-            transformOrigin: "12px -0.6px", // Lock origin to the very tip of the arrowhead pointer! (-2 / 125 * 37.4 = -0.6px)
-            marginLeft: -12,
-            marginTop: 0.6, // Reverse offset to map pointer precisely
-          }}
-          animate={{
-            scale: hoveringInteractive ? 1.25 : 1.0,
-          }}
-          transition={{ duration: 0.15 }}
-        >
-          <Roach run={roachMoving || hoveringInteractive} sz={24} isCursor={true}/>
-        </motion.div>
       )}
 
       {/* Floating Side Pill navigation for sections */}
@@ -1312,13 +1202,13 @@ export default function ClockroachSite() {
                 style={{ background: "none", border: "none", padding: 0, cursor: "pointer" }}
               >
                 <span 
-                  className="mn font-bold text-[0.62rem] tracking-widest text-[#f1f5f9] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                  className="mn font-bold text-[0.62rem] tracking-widest text-[#F4F0E8] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
                   style={{
                     marginRight: 12,
                     padding: "4px 8px",
                     borderRadius: 6,
-                    background: "rgba(9, 14, 28, 0.8)",
-                    border: "1px solid rgba(99, 102, 241, 0.2)",
+                    background: "rgba(19,28,23, 0.8)",
+                    border: "1px solid rgba(23,178,106, 0.2)",
                     pointerEvents: "none",
                     textShadow: on ? `0 0 10px ${s.accent}` : "none"
                   }}
@@ -1329,7 +1219,7 @@ export default function ClockroachSite() {
                   width: on ? 10 : 6, 
                   height: on ? 10 : 6, 
                   borderRadius: "50%", 
-                  background: on ? s.accent : "rgba(100,116,139,.35)", 
+                  background: on ? s.accent : "rgba(154,168,160,.35)", 
                   boxShadow: on ? `0 0 10px ${s.accent}` : "none", 
                   transition: "all 0.3s"
                 }}/>
@@ -1343,7 +1233,7 @@ export default function ClockroachSite() {
       {isMobile && (
         <div style={{position:"fixed",bottom:12,left:0,right:0,display:"flex",justifyContent:"center",gap:8,zIndex:40}}>
           {SECTIONS.map((s,i)=>(
-            <button key={s.id} onClick={()=>goTo(i)} style={{width:i===active?22:7,height:7,borderRadius:999,cursor:"pointer",border:"none",padding:0,background:i===active?s.accent:"rgba(100,116,139,.3)",transition:"all .35s"}}/>
+            <button key={s.id} onClick={()=>goTo(i)} style={{width:i===active?22:7,height:7,borderRadius:999,cursor:"pointer",border:"none",padding:0,background:i===active?s.accent:"rgba(154,168,160,.3)",transition:"all .35s"}}/>
           ))}
         </div>
       )}
@@ -1406,7 +1296,7 @@ export default function ClockroachSite() {
           <span className="mn text-slate-600" style={{fontSize:".65rem",letterSpacing:"0.14em"}}>SCROLL TO EXPLORE</span>
           <motion.div animate={{y:[0,7,0]}} transition={{repeat:Infinity,duration:1.4,ease:"easeInOut"}}>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M5 8l5 5 5-5" stroke="#475569" strokeWidth="1.5" strokeLinecap="round"/>
+              <path d="M5 8l5 5 5-5" stroke="#5F6B63" strokeWidth="1.5" strokeLinecap="round"/>
             </svg>
           </motion.div>
         </motion.div>
