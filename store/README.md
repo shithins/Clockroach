@@ -9,6 +9,7 @@ Generated with headless Chrome from `slides.html` and `promo.html`.
 | `screenshot-3.png` | 1280×800 | Side panel / always-on surfaces |
 | `screenshot-4.png` | 1280×800 | One-link onboarding |
 | `promo-440x280.png` | 440×280 | Promo tile |
+| `store-icon-128.png` | 128×128 | Flattened store icon (no alpha) |
 
 Regenerate:
 

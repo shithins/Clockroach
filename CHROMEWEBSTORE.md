@@ -65,7 +65,7 @@ database or private spreadsheet.
 
 | Asset | Dimensions | Status | Filename |
 |---|---|---|---|
-| Store icon | 128×128 PNG | Ready | `icons/icon-128.png` |
+| Store icon | 128×128 PNG, flattened (no transparency) | Ready | `store/store-icon-128.png` |
 | Screenshot 1 | 1280×800 | Ready | `store/screenshot-1.png` — tracker + privacy |
 | Screenshot 2 | 1280×800 | Ready | `store/screenshot-2.png` — manager reports |
 | Screenshot 3 | 1280×800 | Ready | `store/screenshot-3.png` — side panel surfaces |
